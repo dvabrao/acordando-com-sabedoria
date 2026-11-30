@@ -18,31 +18,26 @@ class DailyNotificationReceiver : BroadcastReceiver() {
         when (type) {
             "prayer_morning" -> {
                 AlarmScheduler.rescheduleType(context, "prayer_morning")
-                if (!AlarmScheduler.isPrayed(context, AlarmScheduler.todayKey(), "morning")) {
-                    showNow(
-                        context, "🙏 Momento de Oração da Manhã",
-                        "Reserve um instante de paz para rezar e começar o dia com sabedoria.",
-                        AlarmScheduler.RC_PRAYER_MORNING, "morning"
-                    )
-                }
+                ringIfNeeded(context, "morning")
             }
+            "prayer_morning_snooze" -> ringIfNeeded(context, "morning")
             "prayer_evening" -> {
                 AlarmScheduler.rescheduleType(context, "prayer_evening")
-                ringEveningIfNeeded(context)
+                ringIfNeeded(context, "evening")
             }
-            "prayer_evening_snooze" -> ringEveningIfNeeded(context)
+            "prayer_evening_snooze" -> ringIfNeeded(context, "evening")
             else -> {
                 AlarmScheduler.rescheduleType(context, "quote")
                 val quote = pickDailyQuote(context, category)
-                showNow(context, "☀️ Bom dia! Frase do Dia", quote, AlarmScheduler.RC_QUOTE, "quote")
+                showNow(context, "☀️ Acordando com Sabedoria", quote, AlarmScheduler.RC_QUOTE, "quote")
             }
         }
     }
 
-    private fun ringEveningIfNeeded(context: Context) {
-        // Já rezou hoje? Então não toca: durma em paz.
-        if (AlarmScheduler.isPrayed(context, AlarmScheduler.todayKey(), "evening")) return
-        showEveningAlarm(context)
+    private fun ringIfNeeded(context: Context, slot: String) {
+        // Já rezou? Então o alarme não toca.
+        if (AlarmScheduler.isPrayed(context, AlarmScheduler.todayKey(), slot)) return
+        showPrayerAlarm(context, slot)
     }
 
     private fun pickDailyQuote(context: Context, category: String): String {
@@ -61,13 +56,27 @@ class DailyNotificationReceiver : BroadcastReceiver() {
             val idx = (cal.get(Calendar.YEAR) * 366 + cal.get(Calendar.DAY_OF_YEAR)) % pool.size
             pool[idx]
         } catch (e: Exception) {
-            "Bom dia! Abra o Acordando com Sabedoria para ler sua frase de hoje."
+            "Bom dia! Abra o app Bom Dia, Graças a Deus para ler sua frase de hoje."
         }
     }
 
     companion object {
         const val NOTIF_EVENING_ALARM = 303
         const val NOTIF_GOODNIGHT = 304
+        const val NOTIF_MORNING_ALARM = 305
+        const val NOTIF_GOODMORNING = 306
+
+        fun isWeekend(): Boolean {
+            val d = Calendar.getInstance().get(Calendar.DAY_OF_WEEK)
+            return d == Calendar.SATURDAY || d == Calendar.SUNDAY
+        }
+
+        /** Texto do botão "Rezado" conforme o horário e o dia. */
+        fun prayedLabel(slot: String): String = when {
+            slot == "evening" -> "🙏 Rezado, posso dormir em paz"
+            isWeekend() -> "🙏 Rezado, pode começar o dia!"
+            else -> "🙏 Rezado, vamos trabalhar!"
+        }
 
         fun openAppIntent(context: Context, open: String, reqCode: Int): PendingIntent {
             val i = Intent(context, MainActivity::class.java).apply {
@@ -95,33 +104,44 @@ class DailyNotificationReceiver : BroadcastReceiver() {
             nm.notify(notifId, notif)
         }
 
-        /** Alarme da oração antes de dormir: toca até marcar "Rezado" ou adiar. */
-        fun showEveningAlarm(context: Context) {
+        private fun alarmNotifId(slot: String) = if (slot == "morning") NOTIF_MORNING_ALARM else NOTIF_EVENING_ALARM
+
+        /** Alarme de oração (manhã ou noite): toca até marcar "Rezado" ou adiar. */
+        fun showPrayerAlarm(context: Context, slot: String) {
             AlarmScheduler.createNotificationChannel(context)
+            val morning = slot == "morning"
+            val base = if (morning) 960 else 950
 
             val fullScreen = PendingIntent.getActivity(
-                context, 950,
+                context, base,
                 Intent(context, PrayerAlarmActivity::class.java).apply {
+                    putExtra("slot", slot)
                     flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION
                 },
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             val prayedPi = PendingIntent.getBroadcast(
-                context, 951,
-                Intent(context, PrayerActionReceiver::class.java).setAction(PrayerActionReceiver.ACTION_PRAYED),
+                context, base + 1,
+                Intent(context, PrayerActionReceiver::class.java)
+                    .setAction(PrayerActionReceiver.ACTION_PRAYED).putExtra("slot", slot),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             val snoozePi = PendingIntent.getBroadcast(
-                context, 952,
-                Intent(context, PrayerActionReceiver::class.java).setAction(PrayerActionReceiver.ACTION_SNOOZE),
+                context, base + 2,
+                Intent(context, PrayerActionReceiver::class.java)
+                    .setAction(PrayerActionReceiver.ACTION_SNOOZE).putExtra("slot", slot),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
 
-            val body = "Hora de agradecer pelo dia e entregar a noite a Deus. " +
-                    "Depois da oração, toque em \"Rezado\"."
+            val title = if (morning) "🌅 Bom dia, graças a Deus! Hora de rezar" else "🌙 Oração antes de dormir"
+            val body = if (morning)
+                "Ofereça o seu dia a Deus antes de começar. Depois da oração, toque em \"Rezado\"."
+            else
+                "Hora de agradecer pelo dia e entregar a noite a Deus. Depois da oração, toque em \"Rezado\"."
+
             val notif = NotificationCompat.Builder(context, AlarmScheduler.CHANNEL_ALARM_ID)
                 .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-                .setContentTitle("🌙 Oração antes de dormir")
+                .setContentTitle(title)
                 .setContentText(body)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(body))
                 .setCategory(NotificationCompat.CATEGORY_ALARM)
@@ -132,43 +152,53 @@ class DailyNotificationReceiver : BroadcastReceiver() {
                 .setTimeoutAfter(10 * 60_000L) // para de tocar sozinho após 10 min
                 .setFullScreenIntent(fullScreen, true)
                 .setContentIntent(fullScreen)
-                .addAction(0, "🙏 Rezado, posso dormir em paz", prayedPi)
+                .addAction(0, prayedLabel(slot), prayedPi)
                 .addAction(0, "⏰ Adiar ${AlarmScheduler.SNOOZE_MINUTES} min", snoozePi)
                 .build()
             notif.flags = notif.flags or Notification.FLAG_INSISTENT // repete o som até agir
 
             val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            nm.notify(NOTIF_EVENING_ALARM, notif)
+            nm.notify(alarmNotifId(slot), notif)
         }
 
-        fun stopEveningAlarm(context: Context) {
+        fun stopPrayerAlarm(context: Context, slot: String) {
             val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            nm.cancel(NOTIF_EVENING_ALARM)
+            nm.cancel(alarmNotifId(slot))
         }
 
-        /** Marca a oração da noite como feita, desliga o alarme e deseja boa noite (sem som). */
-        fun markEveningPrayed(context: Context) {
-            AlarmScheduler.setPrayed(context, AlarmScheduler.todayKey(), "evening", true)
-            AlarmScheduler.cancelSnooze(context)
-            stopEveningAlarm(context)
-            val body = "Oração registrada na sua meta de hoje. Durma em paz: Deus cuida de você e da sua família. 🌙"
+        /** Marca a oração como feita, desliga o alarme e manda uma mensagem curta (sem som). */
+        fun markPrayed(context: Context, slot: String) {
+            AlarmScheduler.setPrayed(context, AlarmScheduler.todayKey(), slot, true)
+            AlarmScheduler.cancelSnooze(context, slot)
+            stopPrayerAlarm(context, slot)
+            val morning = slot == "morning"
+            val title = if (morning) prayedLabel("morning") else "🙏 Rezado! Boa noite"
+            val body = if (morning)
+                "Oração da manhã registrada na sua meta. Que Deus abençoe o seu dia! ☀️"
+            else
+                "Oração registrada na sua meta de hoje. Durma em paz: Deus cuida de você e da sua família. 🌙"
+            val id = if (morning) NOTIF_GOODMORNING else NOTIF_GOODNIGHT
             val n = NotificationCompat.Builder(context, AlarmScheduler.CHANNEL_ID)
                 .setSmallIcon(android.R.drawable.star_on)
-                .setContentTitle("🙏 Rezado! Boa noite")
+                .setContentTitle(title)
                 .setContentText(body)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(body))
                 .setSilent(true)
                 .setAutoCancel(true)
                 .setTimeoutAfter(60_000L)
-                .setContentIntent(openAppIntent(context, "metas", NOTIF_GOODNIGHT))
+                .setContentIntent(openAppIntent(context, if (morning) "metas_manha" else "metas", id))
                 .build()
             val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            nm.notify(NOTIF_GOODNIGHT, n)
+            nm.notify(id, n)
         }
 
-        fun snoozeEvening(context: Context) {
-            stopEveningAlarm(context)
-            AlarmScheduler.scheduleSnooze(context)
+        fun snooze(context: Context, slot: String) {
+            stopPrayerAlarm(context, slot)
+            AlarmScheduler.scheduleSnooze(context, slot)
         }
+
+        // Compatibilidade com a v2.0.1
+        fun showEveningAlarm(context: Context) = showPrayerAlarm(context, "evening")
+        fun stopEveningAlarm(context: Context) = stopPrayerAlarm(context, "evening")
     }
 }

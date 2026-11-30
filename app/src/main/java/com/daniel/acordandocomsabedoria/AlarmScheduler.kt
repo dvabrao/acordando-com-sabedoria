@@ -28,6 +28,7 @@ object AlarmScheduler {
     const val RC_PRAYER_MORNING = 102
     const val RC_PRAYER_EVENING = 103
     const val RC_SNOOZE = 104
+    const val RC_SNOOZE_MORNING = 105
 
     const val SNOOZE_MINUTES = 10
 
@@ -46,7 +47,7 @@ object AlarmScheduler {
                 ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
             val alarm = NotificationChannel(
                 CHANNEL_ALARM_ID,
-                "Alarme da Oração antes de Dormir",
+                "Alarmes de Oração (manhã e noite)",
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
                 description = "Toca como alarme até você marcar \"Rezado\" ou adiar"
@@ -147,20 +148,24 @@ object AlarmScheduler {
             set(Calendar.MILLISECOND, 0)
             if (!after(Calendar.getInstance())) add(Calendar.DAY_OF_YEAR, 1)
         }
-        setExact(context, am, cal.timeInMillis, pi, type == "prayer_evening")
+        setExact(context, am, cal.timeInMillis, pi, type == "prayer_evening" || type == "prayer_morning")
     }
 
-    /** Adiar o alarme da noite por alguns minutos. */
-    fun scheduleSnooze(context: Context) {
+    private fun snoozePending(context: Context, slot: String): PendingIntent =
+        if (slot == "morning") pendingFor(context, RC_SNOOZE_MORNING, "prayer_morning_snooze", "")
+        else pendingFor(context, RC_SNOOZE, "prayer_evening_snooze", "")
+
+    /** Adiar o alarme da oração (manhã ou noite) por alguns minutos. */
+    fun scheduleSnooze(context: Context, slot: String = "evening") {
         val am = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        val pi = pendingFor(context, RC_SNOOZE, "prayer_evening_snooze", "")
+        val pi = snoozePending(context, slot)
         am.cancel(pi)
         setExact(context, am, System.currentTimeMillis() + SNOOZE_MINUTES * 60_000L, pi, true)
     }
 
-    fun cancelSnooze(context: Context) {
+    fun cancelSnooze(context: Context, slot: String = "evening") {
         val am = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        am.cancel(pendingFor(context, RC_SNOOZE, "prayer_evening_snooze", ""))
+        am.cancel(snoozePending(context, slot))
     }
 
     private fun setExact(context: Context, am: AlarmManager, at: Long, pi: PendingIntent, asAlarmClock: Boolean) {

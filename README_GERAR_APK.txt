@@ -1,5 +1,6 @@
 ================================================================
-ACORDANDO COM SABEDORIA — VERSÃO 2.0.1 (PROJETO ANDROID / APK)
+BOM DIA, GRAÇAS A DEUS — VERSÃO 2.1.0
+(frases do dia: Acordando com Sabedoria) (PROJETO ANDROID / APK)
 ================================================================
 
 Este pacote contém o projeto Android completo (Kotlin + WebView +
@@ -15,7 +16,8 @@ AlarmManager nativo), já configurado com:
   "Oração antes de dormir" (até com o celular bloqueado), com os botões
   "Rezado, posso dormir em paz" (marca a meta e desliga) e "Adiar 10 min".
   Se a oração da noite já foi marcada no app, o alarme não toca naquela noite.
-- Lembrete opcional da Oração da Manhã
+- ALARME da oração da manhã com "Rezado, vamos trabalhar!" (seg a sex)
+  ou "Rezado, pode começar o dia!" (sábado e domingo) e "Adiar 10 min".
 - Meta diária com confirmação, contador de sequência e sugestão proativa
 - Aba Sobre com versão 2.0.0 e e-mail para elogios/sugestões (dvabrao@gmail.com)
 

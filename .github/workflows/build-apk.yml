@@ -32,21 +32,21 @@ jobs:
           VER=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
           echo "ver=$VER" >> "$GITHUB_OUTPUT"
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk "dist/AcordandoComSabedoria-v$VER.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "dist/BomDiaGracasADeus-v$VER.apk"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: AcordandoComSabedoria-v${{ steps.apk.outputs.ver }}
+          name: BomDiaGracasADeus-v${{ steps.apk.outputs.ver }}
           path: dist/*.apk
 
       - name: Publicar versão (link para baixar no celular)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.apk.outputs.ver }}
-          name: Acordando com Sabedoria v${{ steps.apk.outputs.ver }}
+          name: Bom Dia, Graças a Deus v${{ steps.apk.outputs.ver }}
           body: |
             Baixe o arquivo .apk abaixo pelo celular e toque nele para instalar.
-            Novidades da v2.0.1: alarme da oração antes de dormir com "Rezado, posso dormir em paz" e "Adiar 10 min"; frase da manhã no horário exato; 2.000 frases realmente únicas.
+            Novidades da v2.1.0: novo nome "Bom Dia, Graças a Deus" (frases do dia: Acordando com Sabedoria); alarme da oração da manhã com "Rezado, vamos trabalhar!" (seg a sex) e "Rezado, pode começar o dia!" (fim de semana), além do alarme da noite com "Rezado, posso dormir em paz".
           files: dist/*.apk
           make_latest: true
           overwrite_files: true

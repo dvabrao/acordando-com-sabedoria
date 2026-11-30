@@ -15,14 +15,30 @@ import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
-/** Tela do alarme da oração da noite (aparece até com a tela bloqueada). */
+/** Tela do alarme de oração — manhã ou noite (aparece até com a tela bloqueada). */
 class PrayerAlarmActivity : AppCompatActivity() {
+
+    private var slot = "evening"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         showOverLockScreen()
+        slot = intent?.getStringExtra("slot") ?: "evening"
+        buildScreen()
+    }
 
-        val dp = { v: Int -> TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt() }
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        slot = intent.getStringExtra("slot") ?: "evening"
+        buildScreen()
+    }
+
+    private fun dp(v: Int) =
+        TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
+
+    private fun buildScreen() {
+        val morning = slot == "morning"
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -30,18 +46,20 @@ class PrayerAlarmActivity : AppCompatActivity() {
             setPadding(dp(24), dp(48), dp(24), dp(32))
             background = GradientDrawable(
                 GradientDrawable.Orientation.TOP_BOTTOM,
-                intArrayOf(Color.parseColor("#0F1F38"), Color.parseColor("#22406B"))
+                if (morning) intArrayOf(Color.parseColor("#F7B267"), Color.parseColor("#F4845F"), Color.parseColor("#3D5A80"))
+                else intArrayOf(Color.parseColor("#0F1F38"), Color.parseColor("#22406B"))
             )
         }
 
         fun text(s: String, size: Float, bold: Boolean = false, color: String = "#FFFFFF", top: Int = 0) =
             TextView(this).apply {
-                this.text = s
+                text = s
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, size)
                 setTextColor(Color.parseColor(color))
                 gravity = Gravity.CENTER
                 if (bold) setTypeface(typeface, Typeface.BOLD)
                 setLineSpacing(0f, 1.25f)
+                setShadowLayer(4f, 0f, 1f, Color.parseColor("#55000000"))
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
                 ).apply { topMargin = dp(top) }
@@ -62,30 +80,44 @@ class PrayerAlarmActivity : AppCompatActivity() {
                 setOnClickListener { onClick() }
             }
 
-        root.addView(text("🌙", 56f))
-        root.addView(text("Oração antes de dormir", 26f, bold = true, top = 8))
-        root.addView(text("Agradeça pelo dia que passou e entregue a noite a Deus.", 16f, color = "#C9D6EA", top = 8))
+        if (morning) {
+            root.addView(text("🌅", 56f))
+            root.addView(text("Bom dia, graças a Deus!", 26f, bold = true, top = 8))
+            root.addView(text("Antes de começar, ofereça o seu dia a Deus.", 16f, color = "#FFF4E6", top = 8))
+            root.addView(text(
+                "Senhor, eu vos ofereço este dia:\n" +
+                        "meu trabalho, minhas alegrias e preocupações.\n" +
+                        "Guiai os meus passos, protegei a minha família\n" +
+                        "e fazei de mim instrumento do vosso amor.\nAmém.",
+                18f, color = "#FFFFFF", top = 28
+            ))
+        } else {
+            root.addView(text("🌙", 56f))
+            root.addView(text("Oração antes de dormir", 26f, bold = true, top = 8))
+            root.addView(text("Agradeça pelo dia que passou e entregue a noite a Deus.", 16f, color = "#C9D6EA", top = 8))
+            root.addView(text(
+                "Santo Anjo do Senhor, meu zeloso guardador,\n" +
+                        "se a ti me confiou a piedade divina,\n" +
+                        "sempre me rege, me guarda, me governa e ilumina.\nAmém.",
+                18f, color = "#FFF6DD", top = 28
+            ))
+        }
 
-        val prayer = "Santo Anjo do Senhor, meu zeloso guardador,\n" +
-                "se a ti me confiou a piedade divina,\n" +
-                "sempre me rege, me guarda, me governa e ilumina.\nAmém."
-        root.addView(text(prayer, 18f, color = "#FFF6DD", top = 28))
-
-        root.addView(button("🙏  Rezado, posso dormir em paz", "#F2C14E", "#1B2B45", 36) {
-            DailyNotificationReceiver.markEveningPrayed(this)
-            finishWithGoodNight()
+        root.addView(button(DailyNotificationReceiver.prayedLabel(slot), "#F2C14E", "#1B2B45", 36) {
+            DailyNotificationReceiver.markPrayed(this, slot)
+            finishWithBlessing()
         })
         root.addView(button("📖  Abrir as orações no app", "#FFFFFF", "#1B2B45", 14) {
-            DailyNotificationReceiver.stopEveningAlarm(this)
-            AlarmScheduler.scheduleSnooze(this) // se não marcar "Rezado", lembra de novo em 10 min
+            DailyNotificationReceiver.stopPrayerAlarm(this, slot)
+            AlarmScheduler.scheduleSnooze(this, slot) // se não marcar "Rezado", lembra de novo em 10 min
             startActivity(Intent(this, MainActivity::class.java).apply {
-                putExtra("open", "evening")
+                putExtra("open", slot)
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             })
             finish()
         })
         root.addView(button("⏰  Adiar ${AlarmScheduler.SNOOZE_MINUTES} minutos", "#33FFFFFF", "#FFFFFF", 14) {
-            DailyNotificationReceiver.snoozeEvening(this)
+            DailyNotificationReceiver.snooze(this, slot)
             finish()
         })
 
@@ -95,13 +127,18 @@ class PrayerAlarmActivity : AppCompatActivity() {
         })
     }
 
-    private fun finishWithGoodNight() {
+    private fun finishWithBlessing() {
+        val morning = slot == "morning"
+        val msg = if (morning) {
+            if (DailyNotificationReceiver.isWeekend()) "🙏\n\nRezado!\nPode começar o dia.\nDeus abençoe!"
+            else "🙏\n\nRezado!\nVamos trabalhar.\nDeus abençoe o seu dia!"
+        } else "🙏\n\nRezado!\nDurma em paz.\nDeus cuida de você."
         setContentView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setBackgroundColor(Color.parseColor("#0F1F38"))
+            setBackgroundColor(Color.parseColor(if (morning) "#F4845F" else "#0F1F38"))
             addView(TextView(this@PrayerAlarmActivity).apply {
-                text = "🙏\n\nRezado!\nDurma em paz.\nDeus cuida de você."
+                text = msg
                 setTextColor(Color.WHITE)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f)
                 gravity = Gravity.CENTER

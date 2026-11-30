@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Acordando com Sabedoria – v2.0.1</title>
+  <title>Bom Dia, Graças a Deus – v2.1.0</title>
   <style>
     :root {
       --bg: #f6f3ec;
@@ -945,7 +945,7 @@
       <div id="notifBanner" class="notif-banner" role="alert">
         <div style="font-size:1.3rem;">🌅</div>
         <div style="flex:1;min-width:0;">
-          <strong id="notifTitle" style="font-size:0.84rem;display:block;">Acordando com Sabedoria</strong>
+          <strong id="notifTitle" style="font-size:0.84rem;display:block;">Bom Dia, Graças a Deus</strong>
           <p id="notifBody" style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;"></p>
         </div>
         <button id="closeNotifBtn" class="mini-btn" type="button">✕</button>
@@ -956,8 +956,8 @@
         <div class="brand-wrap">
           <div class="brand-icon">🌅</div>
           <div class="brand-text">
-            <h1>Acordando com Sabedoria</h1>
-            <p id="headerSub">2.000 frases • 34 orações • v2.0.1</p>
+            <h1>Bom Dia, Graças a Deus</h1>
+            <p id="headerSub">2.000 frases • 34 orações • v2.1.0</p>
           </div>
         </div>
         <div class="header-btns">
@@ -970,6 +970,10 @@
       <main class="app-content" id="appContent">
         <!-- TAB 1: FRASES -->
         <section id="tab-frases" class="tab-panel active">
+          <div class="section-title" style="margin:2px 2px 10px;">
+            <div style="font-size:1.05rem;font-weight:800;color:var(--primary);">📖 Acordando com Sabedoria</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">Coletânea de 2.000 frases do dia: Bom Dia, fé, Bíblia, motivação e família</div>
+          </div>
           <div id="proactiveHomeSlot"></div>
 
           <div class="hero-card">
@@ -1103,8 +1107,8 @@
 
             <div class="setting-row">
               <div class="setting-label">
-                <strong>🙏 Lembrete de Oração (Manhã)</strong>
-                <span>Opcional • Para começar o dia rezando</span>
+                <strong>🌅 Alarme da Oração da Manhã</strong>
+                <span>Toca como alarme até você tocar em "🙏 Rezado, vamos trabalhar!" (seg a sex) ou "🙏 Rezado, pode começar o dia!" (sáb e dom), ou adiar 10 min.</span>
               </div>
               <div class="setting-controls">
                 <input id="morningPrayerTime" class="time-input" type="time" value="07:30" />
@@ -1132,7 +1136,8 @@
             <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
               <button id="saveRemindersBtn" class="btn-sm btn-primary" type="button" style="flex:1;">💾 Salvar Horários</button>
               <button id="testNotifBtn" class="btn-sm btn-soft" type="button">🔔 Testar Frase</button>
-              <button id="testAlarmBtn" class="btn-sm btn-soft" type="button">🌙 Testar Alarme</button>
+              <button id="testMorningAlarmBtn" class="btn-sm btn-soft" type="button">🌅 Testar Alarme Manhã</button>
+              <button id="testAlarmBtn" class="btn-sm btn-soft" type="button">🌙 Testar Alarme Noite</button>
             </div>
           </div>
         </section>
@@ -1141,10 +1146,11 @@
         <section id="tab-sobre" class="tab-panel">
           <div class="card" style="text-align:center;">
             <div class="brand-icon" style="width:56px;height:56px;font-size:1.7rem;margin:0 auto 10px;">🌅</div>
-            <h2 style="font-size:1.12rem;">Acordando com Sabedoria</h2>
+            <h2 style="font-size:1.12rem;">Bom Dia, Graças a Deus</h2>
+            <p style="font-size:0.85rem;font-weight:700;color:var(--primary);margin-top:2px;">Frases do dia: <em>Acordando com Sabedoria</em></p>
             <p style="font-size:0.82rem;color:var(--text-muted);margin-top:2px;">Inspirações diárias, momentos de oração e paz em família</p>
             <div style="display:inline-block;margin-top:10px;padding:5px 14px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-size:0.8rem;font-weight:800;">
-              Versão 2.0.1 • Atualizado em 30/11/2026
+              Versão 2.1.0 • Atualizado em 30/11/2026
             </div>
 
             <div class="stats-grid">
@@ -1167,7 +1173,7 @@
             <h2>💌 Elogios ou Sugestões</h2>
             <p class="card-desc">Tem uma frase especial, sugestão de melhoria ou elogio? Fale diretamente com o criador do aplicativo:</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a id="feedbackMailLink" href="mailto:dvabrao@gmail.com?subject=Acordando%20com%20Sabedoria%20(v2.0.1)%20-%20Elogios%20ou%20Sugest%C3%B5es" class="btn-sm btn-primary" style="text-decoration:none;text-align:center;flex:1;">✉️ Enviar E-mail</a>
+              <a id="feedbackMailLink" href="mailto:dvabrao@gmail.com?subject=Bom%20Dia%2C%20Gra%C3%A7as%20a%20Deus%20(v2.1.0)%20-%20Elogios%20ou%20Sugest%C3%B5es" class="btn-sm btn-primary" style="text-decoration:none;text-align:center;flex:1;">✉️ Enviar E-mail</a>
               <button id="copyEmailBtn" class="btn-sm btn-soft" type="button">📋 Copiar e-mail</button>
             </div>
             <p style="font-size:0.75rem;color:var(--text-muted);margin-top:8px;">Contato: <strong>dvabrao@gmail.com</strong></p>
@@ -1175,6 +1181,7 @@
 
           <div class="card">
             <h2>📋 Histórico de Versões</h2>
+            <p class="card-desc" style="margin-bottom:6px;"><strong>v2.1.0 (30/11/2026):</strong> Novo nome <em>Bom Dia, Graças a Deus</em> (as frases do dia continuam como <em>Acordando com Sabedoria</em>); alarme também para a oração da manhã, com "🙏 Rezado, vamos trabalhar!" de segunda a sexta e "🙏 Rezado, pode começar o dia!" no fim de semana.</p>
             <p class="card-desc" style="margin-bottom:6px;"><strong>v2.0.1 (30/11/2026):</strong> Alarme da oração antes de dormir com o botão <em>"Rezado, posso dormir em paz"</em> e opção de adiar; frase da manhã no horário exato; o alarme não toca se a oração da noite já foi marcada; 44 versículos repetidos e 13 frases quase iguais substituídos por novos, garantindo 2.000 frases realmente únicas.</p>
             <p class="card-desc" style="margin-bottom:6px;"><strong>v2.0.0 (29/11/2026):</strong> Novo nome <em>Acordando com Sabedoria</em>, expansão para 2.000 frases únicas (incluindo categoria <em>Bom Dia</em>), nova aba <em>Momentos de Oração</em> com todas as orações da pasta pessoal + tradição católica, música cristã instrumental com modo silencioso, lembretes programáveis e meta diária de oração com sugestão proativa.</p>
             <p class="card-desc" style="margin-bottom:0;"><strong>v1.05 (26/11/2026):</strong> Coleção anterior com 1.199 frases em 8 categorias.</p>
@@ -1597,16 +1604,16 @@
 
     document.getElementById("copyFeaturedBtn").addEventListener("click", () => {
       if (!currentFeatured) return;
-      copyText(`"${currentFeatured.text}" — ${currentFeatured.author}\n\n(Acordando com Sabedoria)`, "Frase copiada!");
+      copyText(`"${currentFeatured.text}" — ${currentFeatured.author}\n\n(Acordando com Sabedoria • app Bom Dia, Graças a Deus)`, "Frase copiada!");
     });
 
     document.getElementById("shareFeaturedBtn").addEventListener("click", () => {
       if (!currentFeatured) return;
-      const msg = `"${currentFeatured.text}" — ${currentFeatured.author}\n\nEnviado pelo app Acordando com Sabedoria`;
+      const msg = `"${currentFeatured.text}" — ${currentFeatured.author}\n\nEnviado pelo app Bom Dia, Graças a Deus`;
       if (window.AndroidBridge && window.AndroidBridge.shareText) {
         window.AndroidBridge.shareText(msg);
       } else if (navigator.share) {
-        navigator.share({ title: "Acordando com Sabedoria", text: msg }).catch(() => {});
+        navigator.share({ title: "Bom Dia, Graças a Deus", text: msg }).catch(() => {});
       } else {
         copyText(msg, "Frase pronta para compartilhar!");
       }
@@ -2026,7 +2033,7 @@
         window.AndroidBridge.showTestNotification(q.text, q.author);
       }
       showNotificationPreview(
-        `Acordando com Sabedoria • ${reminderCfg.morningQuoteTime}`,
+        `☀️ Acordando com Sabedoria • ${reminderCfg.morningQuoteTime}`,
         `“${q.text}” — ${q.author}`
       );
     });
@@ -2090,14 +2097,36 @@
         switchTab("oracoes");
         const p = PRAYERS.find(x => x.id === "p22") || PRAYERS.find(x => /Noite/.test(x.title));
         if (p) setTimeout(() => openPrayerModal(p), 250);
-      } else if (what === "metas" || what === "morning") {
+      } else if (what === "morning") {
+        switchTab("oracoes");
+        const p = PRAYERS.find(x => x.id === "p21") || PRAYERS.find(x => /Manhã/.test(x.title));
+        if (p) setTimeout(() => openPrayerModal(p), 250);
+      } else if (what === "metas_manha") {
         switchTab("metas");
-        if (what === "metas") showGoodNight();
+        showNotificationPreview(morningPrayedLabel(), "Oração da manhã registrada na meta de hoje. Que Deus abençoe o seu dia! ☀️");
+      } else if (what === "metas") {
+        switchTab("metas");
+        showGoodNight();
       } else if (what === "quote") {
         switchTab("frases");
       }
     };
 
+    function morningPrayedLabel() {
+      const d = new Date().getDay();
+      return (d === 0 || d === 6) ? "🙏 Rezado, pode começar o dia!" : "🙏 Rezado, vamos trabalhar!";
+    }
+    document.getElementById("testMorningAlarmBtn").addEventListener("click", () => {
+      if (window.AndroidBridge && window.AndroidBridge.testPrayerAlarm) {
+        window.AndroidBridge.testPrayerAlarm("morning");
+        showToast("Alarme de teste da manhã disparado — veja a notificação 🌅");
+      } else {
+        showNotificationPreview(
+          `🌅 Oração da manhã • ${reminderCfg.morningPrayerTime}`,
+          `No celular, este aviso toca como alarme com os botões "${morningPrayedLabel()}" e "⏰ Adiar 10 min".`
+        );
+      }
+    });
     document.getElementById("testAlarmBtn").addEventListener("click", () => {
       if (window.AndroidBridge && window.AndroidBridge.testEveningAlarm) {
         window.AndroidBridge.testEveningAlarm();

@@ -98,23 +98,29 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun showTestNotification(text: String, author: String) {
             DailyNotificationReceiver.showNow(
-                this@MainActivity, "☀️ Bom dia! Frase do Dia", "“$text” — $author", 999, "quote"
+                this@MainActivity, "☀️ Acordando com Sabedoria", "“$text” — $author", 999, "quote"
             )
         }
 
         /** Testa o alarme da noite na hora (som + botões Rezado/Adiar). */
         @JavascriptInterface
         fun testEveningAlarm() {
-            DailyNotificationReceiver.showEveningAlarm(this@MainActivity)
+            DailyNotificationReceiver.showPrayerAlarm(this@MainActivity, "evening")
+        }
+
+        /** Testa o alarme da oração ("morning" ou "evening"). */
+        @JavascriptInterface
+        fun testPrayerAlarm(slot: String) {
+            DailyNotificationReceiver.showPrayerAlarm(this@MainActivity, if (slot == "morning") "morning" else "evening")
         }
 
         /** O app avisa quando a oração foi marcada/desmarcada (o alarme da noite não toca se já rezou). */
         @JavascriptInterface
         fun setPrayed(date: String, slot: String, value: Boolean) {
             AlarmScheduler.setPrayed(this@MainActivity, date, slot, value)
-            if (slot == "evening" && value && date == AlarmScheduler.todayKey()) {
-                AlarmScheduler.cancelSnooze(this@MainActivity)
-                DailyNotificationReceiver.stopEveningAlarm(this@MainActivity)
+            if (value && date == AlarmScheduler.todayKey() && (slot == "morning" || slot == "evening")) {
+                AlarmScheduler.cancelSnooze(this@MainActivity, slot)
+                DailyNotificationReceiver.stopPrayerAlarm(this@MainActivity, slot)
             }
         }
 

@@ -17,7 +17,12 @@ import android.webkit.WebViewClient
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import android.graphics.Color
+import android.widget.FrameLayout
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 
 class MainActivity : AppCompatActivity() {
 
@@ -28,16 +33,38 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Mantém a barra superior (hora, bateria) e os 3 botões inferiores do Android sempre visíveis
-        WindowCompat.setDecorFitsSystemWindows(window, true)
+        // Android 15+ desenha o app por baixo das barras do sistema.
+        // Aqui o conteúdo recebe um espaço exato acima dos 3 botões e abaixo da barra de hora/bateria.
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        val barColor = Color.parseColor("#111A2E")
+        @Suppress("DEPRECATION")
+        window.statusBarColor = barColor
+        @Suppress("DEPRECATION")
+        window.navigationBarColor = barColor
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+        }
 
         requestNotificationPermissionIfNeeded()
         AlarmScheduler.createNotificationChannel(this)
         AlarmScheduler.rescheduleAllFromPrefs(this)
 
         webView = WebView(this)
-        webView.fitsSystemWindows = true
-        setContentView(webView)
+        val container = FrameLayout(this).apply {
+            setBackgroundColor(barColor)
+            addView(webView, FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+            ))
+        }
+        ViewCompat.setOnApplyWindowInsetsListener(container) { v, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            WindowInsetsCompat.CONSUMED
+        }
+        setContentView(container)
 
         val settings: WebSettings = webView.settings
         settings.javaScriptEnabled = true

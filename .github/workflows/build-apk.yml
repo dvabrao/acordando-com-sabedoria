@@ -46,7 +46,7 @@ jobs:
           name: Bom Dia, Graças a Deus v${{ steps.apk.outputs.ver }}
           body: |
             Baixe o arquivo .apk abaixo pelo celular e toque nele para instalar.
-            Novidades da v2.1.0: novo nome "Bom Dia, Graças a Deus" (frases do dia: Acordando com Sabedoria); alarme da oração da manhã com "Rezado, vamos trabalhar!" (seg a sex) e "Rezado, pode começar o dia!" (fim de semana), além do alarme da noite com "Rezado, posso dormir em paz".
+            Novidades da v2.1.1: tela ajustada para os 3 botões do Android ficarem sempre visíveis no rodapé das orações. Da v2.1.0: novo nome "Bom Dia, Graças a Deus" (frases do dia: Acordando com Sabedoria); alarme da oração da manhã com "Rezado, vamos trabalhar!" (seg a sex) e "Rezado, pode começar o dia!" (fim de semana), além do alarme da noite com "Rezado, posso dormir em paz".
           files: dist/*.apk
           make_latest: true
           overwrite_files: true

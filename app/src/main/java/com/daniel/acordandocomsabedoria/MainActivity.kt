@@ -1,0 +1,180 @@
+package com.daniel.acordandocomsabedoria
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.app.NotificationManager
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.provider.Settings
+import android.webkit.JavascriptInterface
+import android.webkit.WebResourceRequest
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var webView: WebView
+    private var pageLoaded = false
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        // Mantém a barra superior (hora, bateria) e os 3 botões inferiores do Android sempre visíveis
+        WindowCompat.setDecorFitsSystemWindows(window, true)
+
+        requestNotificationPermissionIfNeeded()
+        AlarmScheduler.createNotificationChannel(this)
+        AlarmScheduler.rescheduleAllFromPrefs(this)
+
+        webView = WebView(this)
+        webView.fitsSystemWindows = true
+        setContentView(webView)
+
+        val settings: WebSettings = webView.settings
+        settings.javaScriptEnabled = true
+        settings.domStorageEnabled = true
+        settings.mediaPlaybackRequiresUserGesture = false
+        settings.allowFileAccess = true
+
+        webView.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
+                val url = request?.url?.toString() ?: return false
+                if (url.startsWith("mailto:")) {
+                    startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse(url)))
+                    return true
+                }
+                return false
+            }
+
+            override fun onPageFinished(view: WebView?, url: String?) {
+                pageLoaded = true
+            }
+        }
+
+        webView.addJavascriptInterface(AndroidBridge(), "AndroidBridge")
+        val open = intent?.getStringExtra("open").orEmpty()
+        webView.loadUrl("file:///android_asset/index.html?android=1" + if (open.isNotEmpty()) "&open=$open" else "")
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        val open = intent.getStringExtra("open").orEmpty()
+        if (open.isNotEmpty() && pageLoaded) {
+            webView.evaluateJavascript("window.acsHandleOpen && window.acsHandleOpen('$open')", null)
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Traz para o app o que foi marcado direto na notificação ("Rezado")
+        if (pageLoaded) webView.evaluateJavascript("window.acsSyncNative && window.acsSyncNative()", null)
+    }
+
+    private fun requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED
+            ) {
+                ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1001)
+            }
+        }
+    }
+
+    inner class AndroidBridge {
+        @JavascriptInterface
+        fun saveSchedule(configJson: String) {
+            AlarmScheduler.saveAndSchedule(this@MainActivity, configJson)
+        }
+
+        @JavascriptInterface
+        fun showTestNotification(text: String, author: String) {
+            DailyNotificationReceiver.showNow(
+                this@MainActivity, "☀️ Bom dia! Frase do Dia", "“$text” — $author", 999, "quote"
+            )
+        }
+
+        /** Testa o alarme da noite na hora (som + botões Rezado/Adiar). */
+        @JavascriptInterface
+        fun testEveningAlarm() {
+            DailyNotificationReceiver.showEveningAlarm(this@MainActivity)
+        }
+
+        /** O app avisa quando a oração foi marcada/desmarcada (o alarme da noite não toca se já rezou). */
+        @JavascriptInterface
+        fun setPrayed(date: String, slot: String, value: Boolean) {
+            AlarmScheduler.setPrayed(this@MainActivity, date, slot, value)
+            if (slot == "evening" && value && date == AlarmScheduler.todayKey()) {
+                AlarmScheduler.cancelSnooze(this@MainActivity)
+                DailyNotificationReceiver.stopEveningAlarm(this@MainActivity)
+            }
+        }
+
+        /** Registros feitos pela notificação/tela do alarme, para o app sincronizar a meta. */
+        @JavascriptInterface
+        fun getPrayerLogs(): String = AlarmScheduler.getPrayerLogs(this@MainActivity).toString()
+
+        /** Situação das permissões que fazem o aviso chegar na hora certa. */
+        @JavascriptInterface
+        fun getPermissionStatus(): String {
+            val nm = getSystemService(NotificationManager::class.java)
+            val notifOk = nm?.areNotificationsEnabled() ?: true
+            val exactOk = AlarmScheduler.canScheduleExact(this@MainActivity)
+            val fullOk = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) nm?.canUseFullScreenIntent() ?: true else true
+            return "{\"notifications\":$notifOk,\"exact\":$exactOk,\"fullScreen\":$fullOk}"
+        }
+
+        @JavascriptInterface
+        fun openExactAlarmSettings() {
+            runOnUiThread {
+                try {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                        startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName")))
+                    }
+                } catch (e: Exception) { openAppSettings() }
+            }
+        }
+
+        @JavascriptInterface
+        fun openFullScreenSettings() {
+            runOnUiThread {
+                try {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                        startActivity(Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:$packageName")))
+                    } else openAppSettings()
+                } catch (e: Exception) { openAppSettings() }
+            }
+        }
+
+        @JavascriptInterface
+        fun openNotificationSettings() {
+            runOnUiThread {
+                try {
+                    startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName))
+                } catch (e: Exception) { openAppSettings() }
+            }
+        }
+
+        private fun openAppSettings() {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+        }
+
+        @JavascriptInterface
+        fun shareText(message: String) {
+            val sendIntent = Intent().apply {
+                action = Intent.ACTION_SEND
+                putExtra(Intent.EXTRA_TEXT, message)
+                type = "text/plain"
+            }
+            startActivity(Intent.createChooser(sendIntent, "Compartilhar frase"))
+        }
+    }
+}

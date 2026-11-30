@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.AcordandoComSabedoria" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:statusBarColor">#162E4D</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:fitsSystemWindows">true</item>
+    </style>
+</resources>

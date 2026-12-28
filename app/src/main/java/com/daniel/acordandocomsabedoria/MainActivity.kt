@@ -79,6 +79,10 @@ class MainActivity : AppCompatActivity() {
                     startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse(url)))
                     return true
                 }
+                if (url.startsWith("http://") || url.startsWith("https://")) {
+                    try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } catch (e: Exception) { }
+                    return true
+                }
                 return false
             }
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Bom Dia, Graças a Deus – v2.2.0</title>
+  <title>Bom Dia, Graças a Deus – v2.3.0</title>
   <meta name="claude:search" content="Aplicativo católico Bom Dia, Graças a Deus para o computador: frase do dia, orações, metas de oração e a seção Cantando Junto, com cantos gregorianos antigos tocados com arranjo e letra que acompanha a música, sílaba por sílaba. Visual em azul e dourado, com tema claro e escuro.">
   <style>
     :root {
@@ -969,6 +969,14 @@
     .cj-time { font-size: 0.8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
     .cj-msg { font-size: 0.8rem; color: var(--success); min-height: 1.2em; margin-top: 6px; }
     .cj-src { font-size: 0.72rem; color: var(--text-muted); margin-top: 6px; }
+    .cj-src a { color: inherit; text-decoration: underline; }
+    .cj-rec { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(212,175,55,0.10); border: 1px solid rgba(212,175,55,0.35); }
+    .cj-rec[hidden] { display: none; }
+    .cj-rec-h { font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+    .cj-rec audio { width: 100%; height: 40px; }
+    .cj-rec-note { font-size: 0.78rem; margin-top: 6px; }
+    .cj-rec-note:empty { display: none; }
+    .cj-item .cj-mic { font-size: 0.75rem; margin-left: 4px; }
     @media (prefers-reduced-motion: reduce) { .cj-lyrics { scroll-behavior: auto; } }
     @media (max-width: 899px) {
       .cj-main { order: -1; }
@@ -1008,6 +1016,19 @@
       .cj-lyrics { font-size: 1.6rem; height: 52vh; padding-inline: 14px; }
     }
 
+    /* v3.0.1: altura real da tela no celular (a barra do navegador não esconde mais as abas de baixo) */
+    @supports (height: 100dvh) {
+      .app-shell { height: calc(100dvh - 32px); }
+      @media (max-width: 500px) { .app-shell { height: 100dvh; } }
+      @media (min-width: 900px) { .app-shell { height: 100dvh; } }
+      body.native-android .app-shell { height: 100dvh; }
+    }
+    .bottom-tabs { position: relative; z-index: 5; }
+    .cj-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 2px 12px; }
+    .cj-quick button { border: 1px solid var(--gold); background: var(--gold-soft); color: var(--text); border-radius: 999px;
+      padding: 9px 14px; font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+    .cj-quick button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
   </style>
 </head>
 <body>
@@ -1039,7 +1060,7 @@
           <div class="brand-icon">🌅</div>
           <div class="brand-text">
             <h1>Bom Dia, Graças a Deus</h1>
-            <p id="headerSub">3.200 frases • 34 orações • 18 cantos • v2.2.0</p>
+            <p id="headerSub">3.200 frases • 34 orações • 18 cantos • v2.3.0</p>
           </div>
         </div>
         <div class="header-btns">
@@ -1163,6 +1184,12 @@
                 <span id="cjTime" class="cj-time">0:00</span>
                 <button id="cjMidi" class="btn-sm btn-soft" type="button">⬇ Baixar MIDI</button>
               </div>
+              <div id="cjRec" class="cj-rec" hidden>
+                <div class="cj-rec-h">🎤 Ouvir gravação cantada</div>
+                <audio id="cjAudio" controls preload="none"></audio>
+                <p id="cjRecNote" class="cj-rec-note"></p>
+                <p id="cjRecCredit" class="cj-src"></p>
+              </div>
               <div id="cjMsg" class="cj-msg"></div>
               <p id="cjSrc" class="cj-src"></p>
             </div>
@@ -1278,7 +1305,7 @@
             <p style="font-size:0.85rem;font-weight:700;color:var(--primary);margin-top:2px;">Frases do dia: <em>Acordando com Sabedoria</em></p>
             <p style="font-size:0.82rem;color:var(--text-muted);margin-top:2px;">Inspirações diárias, momentos de oração e paz em família</p>
             <div style="display:inline-block;margin-top:10px;padding:5px 14px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-size:0.8rem;font-weight:800;">
-              Versão 2.2.0 • Atualizado em 28/12/2026
+              Versão 2.3.0 • Atualizado em 28/12/2026
             </div>
 
             <div class="stats-grid">
@@ -1301,7 +1328,7 @@
             <h2>💌 Elogios ou Sugestões</h2>
             <p class="card-desc">Tem uma frase especial, sugestão de melhoria ou elogio? Fale diretamente com o criador do aplicativo:</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a id="feedbackMailLink" href="mailto:dvabrao@gmail.com?subject=Bom%20Dia%2C%20Gra%C3%A7as%20a%20Deus%20(v2.2.0)%20-%20Elogios%20ou%20Sugest%C3%B5es" class="btn-sm btn-primary" style="text-decoration:none;text-align:center;flex:1;">✉️ Enviar E-mail</a>
+              <a id="feedbackMailLink" href="mailto:dvabrao@gmail.com?subject=Bom%20Dia%2C%20Gra%C3%A7as%20a%20Deus%20(v2.3.0)%20-%20Elogios%20ou%20Sugest%C3%B5es" class="btn-sm btn-primary" style="text-decoration:none;text-align:center;flex:1;">✉️ Enviar E-mail</a>
               <button id="copyEmailBtn" class="btn-sm btn-soft" type="button">📋 Copiar e-mail</button>
             </div>
             <p style="font-size:0.75rem;color:var(--text-muted);margin-top:8px;">Contato: <strong>dvabrao@gmail.com</strong></p>
@@ -1309,6 +1336,7 @@
 
           <div class="card">
             <h2>📋 Histórico de Versões</h2>
+            <p class="card-desc" style="margin-bottom:6px;"><strong>v2.3.0 (28/12/2026):</strong> Gravações cantadas, com licença livre, em 6 cantos do <em>Cantando Junto</em> (precisa de internet), com o crédito de cada uma; atalhos para Orações e Cantos na tela inicial.</p>
             <p class="card-desc" style="margin-bottom:6px;"><strong>v2.2.0 (28/12/2026):</strong> 3.200 frases (1.200 novas, 300 delas bíblicas) e nova aba <em>Cantando Junto</em>, com 18 cantos gregorianos antigos, arranjo completo, letra que acompanha a música e tradução. A versão para computador (v3.0.0) tem o mesmo conteúdo.</p>
             <p class="card-desc" style="margin-bottom:6px;"><strong>v2.1.1 (30/11/2026):</strong> Ajuste de tela: o app e a janela das orações ficam sempre acima dos 3 botões do Android, deixando visíveis Copiar, Música e Confirmar que Rezei.</p>
             <p class="card-desc" style="margin-bottom:6px;"><strong>v2.1.0 (30/11/2026):</strong> Novo nome <em>Bom Dia, Graças a Deus</em> (as frases do dia continuam como <em>Acordando com Sabedoria</em>); alarme também para a oração da manhã, com "🙏 Rezado, vamos trabalhar!" de segunda a sexta e "🙏 Rezado, pode começar o dia!" no fim de semana.</p>
@@ -2557,6 +2585,49 @@
     setVolume(v) { this.master.gain.setTargetAtTime(v, this.ctx.currentTime, 0.05); }
   }
 
+
+  // ------------------------------------------------------------ gravações cantadas (Wikimedia Commons, licenças livres)
+  const C = 'https://upload.wikimedia.org/wikipedia/commons/';
+  const BYSA3 = ['CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR'];
+  const BYSA4 = ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR'];
+  const PD = ['Domínio público', ''];
+  const REC = {
+    alma: { mp3: C + 'transcoded/9/90/Alma_Redemptoris_Mater.ogg/Alma_Redemptoris_Mater.ogg.mp3', ogg: C + '9/90/Alma_Redemptoris_Mater.ogg',
+      by: 'Rick Dechance', lic: BYSA3, page: 'https://commons.wikimedia.org/wiki/File:Alma_Redemptoris_Mater.ogg', note: '' },
+    salve: { mp3: C + 'transcoded/4/46/Petits_Chanteurs_de_Passy_-_Salve_Regina_de_Hermann_Contract.ogg/Petits_Chanteurs_de_Passy_-_Salve_Regina_de_Hermann_Contract.ogg.mp3', ogg: C + '4/46/Petits_Chanteurs_de_Passy_-_Salve_Regina_de_Hermann_Contract.ogg',
+      by: 'Les Petits Chanteurs de Passy', lic: BYSA3, page: 'https://commons.wikimedia.org/wiki/File:Petits_Chanteurs_de_Passy_-_Salve_Regina_de_Hermann_Contract.ogg',
+      note: 'Esta gravação usa a melodia solene da Salve Rainha, mais longa e enfeitada que a melodia simples da letra acima.' },
+    avemaria: { mp3: C + 'transcoded/2/23/Schola_Gregoriana-Ave_Maria.ogg/Schola_Gregoriana-Ave_Maria.ogg.mp3', ogg: C + '2/23/Schola_Gregoriana-Ave_Maria.ogg',
+      by: 'Schola Gregoriana do Seminário Palotino de Ołtarzew (Polônia), regência do Pe. Dariusz Smolarek', lic: BYSA3, page: 'https://commons.wikimedia.org/wiki/File:Schola_Gregoriana-Ave_Maria.ogg', note: '' },
+    regina: { mp3: C + 'transcoded/c/c9/Regina_Caeli.wav/Regina_Caeli.wav.mp3', ogg: C + 'transcoded/c/c9/Regina_Caeli.wav/Regina_Caeli.wav.ogg',
+      by: 'Ferdinando Traversa', lic: BYSA4, page: 'https://commons.wikimedia.org/wiki/File:Regina_Caeli.wav', note: '' },
+    tantum: { mp3: C + 'transcoded/7/7f/Tantum_Ergo_I_Gregorian.ogg/Tantum_Ergo_I_Gregorian.ogg.mp3', ogg: C + '7/7f/Tantum_Ergo_I_Gregorian.ogg',
+      by: 'Gareth Hughes (recorte de Richardprins)', lic: BYSA3, page: 'https://commons.wikimedia.org/wiki/File:Tantum_Ergo_I_Gregorian.ogg', note: '' },
+    venicreator: { mp3: C + 'transcoded/0/01/Veni.creator.spiritus.ogg/Veni.creator.spiritus.ogg.mp3', ogg: C + '0/01/Veni.creator.spiritus.ogg',
+      by: 'Membeth', lic: PD, page: 'https://commons.wikimedia.org/wiki/File:Veni.creator.spiritus.ogg', note: 'Gravação curta: só o começo do hino.' }
+  };
+  const IN_ARTIFACT = !!(window.claude && typeof window.claude.use === 'function');
+  function showRec(c) {
+    const box = $('cjRec'); if (!box) return;
+    const a = $('cjAudio'); const r = REC[c.id];
+    try { a.pause(); } catch (e) {}
+    a.removeAttribute('src'); a.innerHTML = '';
+    if (!r) { box.hidden = true; try { a.load(); } catch (e) {} return; }
+    box.hidden = false;
+    let note = r.note || '';
+    if (IN_ARTIFACT) {
+      a.hidden = true;
+      note = (note ? note + ' ' : '') + 'Esta prévia não toca áudio da internet. Abra no site ou no app do celular para ouvir.';
+    } else {
+      a.hidden = false;
+      a.innerHTML = '<source src="' + r.mp3 + '" type="audio/mpeg"><source src="' + r.ogg + '" type="audio/ogg">';
+      try { a.load(); } catch (e) {}
+    }
+    $('cjRecNote').textContent = note;
+    const lic = r.lic[1] ? '<a href="' + r.lic[1] + '" target="_blank" rel="noopener">' + esc(r.lic[0]) + '</a>' : esc(r.lic[0]);
+    $('cjRecCredit').innerHTML = 'Gravação: ' + esc(r.by) + '. Licença: ' + lic + '. Fonte: <a href="' + r.page + '" target="_blank" rel="noopener">Wikimedia Commons</a>. Sem alterações. A gravação é separada do arranjo do Cantando Junto e precisa de internet.';
+  }
+
   // ------------------------------------------------------------ tocador
   const st = { cur: null, eng: null, playing: false, ev: [], evi: 0, t0: 0, off: 0, spu: 0.36, speed: 1, melody: true, timer: null, raf: 0, si: -1, vol: 0.8 };
   const BASE_SPU = 0.36;
@@ -2615,6 +2686,7 @@
     // volta um pouco para pegar acordes que já estão soando
     let k = st.evi; while (k > 0 && st.ev[k - 1][0] + 6 > st.off) k--; st.evi = k;
     st.playing = true;
+    try { const au = $('cjAudio'); au && !au.paused && au.pause(); } catch (e) {}
     clearInterval(st.timer); st.timer = setInterval(tick, 40); tick();
     cancelAnimationFrame(st.raf); st.raf = requestAnimationFrame(draw);
     $('cjPlay').textContent = '⏸ Pausar';
@@ -2691,7 +2763,7 @@
     const groups = [];
     DATA.forEach(c => { let g = groups.find(x => x.name === c.group); if (!g) groups.push(g = { name: c.group, items: [] }); g.items.push(c); });
     $('cjList').innerHTML = groups.map(g => `<div class="cj-group"><div class="cj-gname">${esc(g.name)}</div>${g.items.map(c =>
-      `<button type="button" class="cj-item" data-id="${c.id}"><strong>${esc(c.title)}</strong><span>${esc(c.when)}</span></button>`).join('')}</div>`).join('');
+      `<button type="button" class="cj-item" data-id="${c.id}"><strong>${esc(c.title)}${REC[c.id] ? '<span class="cj-mic" title="Tem gravação cantada">🎤</span>' : ''}</strong><span>${esc(c.when)}</span></button>`).join('')}</div>`).join('');
   }
   function choose(id, autoplay) {
     const c = DATA.find(x => x.id === id); if (!c) return;
@@ -2702,6 +2774,7 @@
     $('cjWhen').textContent = c.when;
     $('cjTr').textContent = c.tr;
     $('cjSrc').textContent = 'Melodia: canto gregoriano em domínio público' + (c.src.book ? ' (' + c.src.book + ')' : '') + (c.src.mode ? ', modo ' + c.src.mode : '') + '. Arranjo com coro, flauta, órgão, cordas, violoncelo e harpa.';
+    showRec(c);
     $('cjBar').style.width = '0%';
     $('cjTime').textContent = '0:00 / ' + fmt(c.end * BASE_SPU / st.speed);
     msg('');
@@ -2750,11 +2823,29 @@
     msg('Se o arquivo não baixou, os MIDIs também estão no seu Google Drive, na pasta Cantando Junto - MIDI.');
   }
 
+  function quickLinks() {
+    const home = $('tab-frases'); if (!home || $('cjQuick')) return;
+    const box = document.createElement('div'); box.id = 'cjQuick'; box.className = 'cj-quick';
+    box.innerHTML = '<button type="button" data-go="oracoes">🙏 Orações</button><button type="button" data-go="cantos">🎶 Cantando Junto</button>';
+    const slot = $('proactiveHomeSlot');
+    slot ? home.insertBefore(box, slot) : home.prepend(box);
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button[data-go]'); if (!b) return;
+      const tab = document.querySelector('.tab-btn[data-tab="' + b.dataset.go + '"]');
+      if (tab) { tab.click(); const c = $('appContent'); c && c.scrollTo({ top: 0 }); }
+    });
+  }
   function init() {
     if (!$('cjList')) return;
+    quickLinks();
     renderList();
     $('cjList').addEventListener('click', e => { const b = e.target.closest('.cj-item'); if (b) choose(b.dataset.id, false); });
     $('cjPlay').addEventListener('click', () => { st.playing ? pause() : play(); });
+    const au = $('cjAudio');
+    if (au) {
+      au.addEventListener('play', () => { if (st.playing) pause(); });
+      au.addEventListener('error', e => { const t = e.target; if (t !== au && t !== au.lastElementChild) return; if (st.cur && REC[st.cur.id]) $('cjRecNote').textContent = 'Não consegui carregar a gravação. Confira se há internet e tente de novo.'; }, true);
+    }
     $('cjRestart').addEventListener('click', () => { paint(-1, 0, true); play(0); });
     $('cjLyrics').addEventListener('click', e => {
       const s = e.target.closest('.cj-s'); if (!s || !st.cur) return;

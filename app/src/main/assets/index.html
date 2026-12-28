@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Bom Dia, Graças a Deus – v2.3.1</title>
-  <meta name="claude:search" content="Aplicativo católico Bom Dia, Graças a Deus para o computador: frase do dia, orações, metas de oração e a seção Cantando Junto, com cantos gregorianos antigos tocados com arranjo e letra que acompanha a música, sílaba por sílaba. Visual em azul e dourado, com tema claro e escuro.">
+  <title>Bom Dia, Graças a Deus – v2.4.0</title>
+  <meta name="claude:search" content="Aplicativo católico Bom Dia, Graças a Deus para o computador: frase do dia, orações, metas de oração e a seção Cantando Junto, com cantos antigos da Igreja em gravações cantadas de licença livre, com a letra em latim e a tradução em português. Visual em azul e dourado, com tema claro e escuro.">
   <style>
     :root {
       --bg: #f6f3ec;
@@ -936,7 +936,7 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* ===== v3.0.0: Cantando Junto ===== */
+    /* ===== v3.2.0: Cantando Junto com gravações ===== */
     .cj-head { margin: 2px 2px 12px; }
     .cj-wrap { display: grid; gap: 14px; }
     .cj-group { margin-bottom: 10px; }
@@ -947,45 +947,33 @@
     .cj-item span { display: block; font-size: 0.74rem; color: var(--text-muted); }
     .cj-item:hover { border-color: var(--gold); }
     .cj-item.active { background: var(--gold-soft); border-color: var(--gold); }
-    .cj-item:focus-visible, .cj-s:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .cj-item:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     .cj-note { margin-top: 6px; }
     .cj-main { display: flex; flex-direction: column; min-width: 0; }
-    .cj-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .cj-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px 10px; margin-bottom: 8px; }
     .cj-when { font-size: 0.8rem; color: var(--text-muted); }
-    .cj-tr { background: var(--surface-soft); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: 0.86rem; white-space: pre-line; color: var(--text); }
-    .cj-lyrics { position: relative; height: 46vh; min-height: 220px; overflow-y: auto; padding: 14px 6px 40vh; font-size: 1.25rem; line-height: 1.8;
-      font-family: Georgia, "Times New Roman", serif; color: var(--text); scroll-behavior: smooth; }
-    .cj-line { margin: 0 0 6px; }
-    .cj-w { white-space: nowrap; }
-    .cj-s { cursor: pointer; border-radius: 4px; transition: color .15s; }
-    .cj-s:hover { text-decoration: underline; text-decoration-color: var(--gold); }
-    .cj-s.sung { color: var(--gold); }
-    .cj-s.on { background-image: linear-gradient(90deg, var(--gold) var(--p, 0%), var(--text) var(--p, 0%));
-      -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 700; }
-    .cj-prog { height: 6px; background: var(--surface-soft); border-radius: 99px; overflow: hidden; margin: 10px 0; }
-    #cjBar { height: 100%; width: 0; background: var(--gold); }
-    .cj-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
     .cj-opt { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); }
-    .cj-time { font-size: 0.8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-    .cj-msg { font-size: 0.8rem; color: var(--success); min-height: 1.2em; margin-top: 6px; }
-    .cj-src { font-size: 0.72rem; color: var(--text-muted); margin-top: 6px; }
-    .cj-src a { color: inherit; text-decoration: underline; }
-    .cj-rec { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(212,175,55,0.10); border: 1px solid rgba(212,175,55,0.35); }
-    .cj-rec[hidden] { display: none; }
-    .cj-rec-h { font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
-    .cj-rec audio { width: 100%; height: 40px; }
+    .cj-rec { margin: 4px 0 12px; padding: 10px 12px; border-radius: 12px; background: rgba(212,175,55,0.10); border: 1px solid rgba(212,175,55,0.35); }
+    .cj-rec audio { width: 100%; height: 40px; display: block; }
+    .cj-rec audio[hidden] { display: none; }
     .cj-rec-note { font-size: 0.78rem; margin-top: 6px; }
     .cj-rec-note:empty { display: none; }
-    .cj-item .cj-mic { font-size: 0.75rem; margin-left: 4px; }
-    @media (prefers-reduced-motion: reduce) { .cj-lyrics { scroll-behavior: auto; } }
+    .cj-lyrics2 { display: grid; gap: 14px; font-family: Georgia, "Times New Roman", serif; }
+    .cj-st { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; padding-bottom: 12px; border-bottom: 1px dashed var(--border); }
+    .cj-st:last-child { border-bottom: none; }
+    .cj-la, .cj-pt { white-space: pre-line; line-height: 1.6; }
+    .cj-la { font-size: 1.05rem; color: var(--text); }
+    .cj-pt { font-size: 0.98rem; color: var(--text-muted); font-style: italic; }
+    .show-pt .cj-la, .show-la .cj-pt { display: none; }
+    .show-pt .cj-st, .show-la .cj-st { grid-template-columns: 1fr; }
+    .show-pt .cj-pt { font-style: normal; color: var(--text); font-size: 1.05rem; }
+    .cj-src { font-size: 0.72rem; color: var(--text-muted); margin-top: 10px; }
+    .cj-src a { color: inherit; text-decoration: underline; }
     @media (max-width: 899px) {
       .cj-main { order: -1; }
-      .cj-lyrics { height: 36vh; font-size: 1.15rem; padding-bottom: 30vh; }
-      .cj-ctrl { gap: 8px; }
-      .cj-opt { font-size: 0.76rem; }
+      .cj-st { grid-template-columns: 1fr; }
       .tab-btn { font-size: 0.62rem; }
     }
-    body.native-android #cjMidi { display: none; }
 
     /* ===== v3.0.0: versão para computador ===== */
     @media (min-width: 900px) {
@@ -1060,7 +1048,7 @@
           <div class="brand-icon">🌅</div>
           <div class="brand-text">
             <h1>Bom Dia, Graças a Deus</h1>
-            <p id="headerSub">3.200 frases • 34 orações • 6 cantos • v2.3.1</p>
+            <p id="headerSub">3.200 frases • 34 orações • 16 cantos • v2.4.0</p>
           </div>
         </div>
         <div class="header-btns">
@@ -1148,14 +1136,14 @@
         <section id="tab-cantos" class="tab-panel">
           <div class="cj-head">
             <div style="font-size:1.05rem;font-weight:800;color:var(--primary);">🎶 Cantando Junto</div>
-            <div style="font-size:0.8rem;color:var(--text-muted);">Cantos antigos da Igreja, com a letra acompanhando a música. Toque numa palavra para começar dali.</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">Cantos antigos da Igreja em gravações cantadas, com a letra e a tradução em português. As gravações precisam de internet.</div>
           </div>
           <div class="cj-wrap">
             <aside class="cj-side">
               <div id="cjList"></div>
               <div class="card cj-note">
                 <h2 style="font-size:0.92rem;">Por que só estes cantos?</h2>
-                <p class="card-desc" style="margin-bottom:0;">Estes cantos gregorianos são de domínio público e têm gravação cantada com licença livre, então podem vir com letra, música e gravação. Os cantos mais novos da missa, como os de compositores atuais e dos hinários de hoje, têm direitos autorais e por isso não estão aqui.</p>
+                <p class="card-desc" style="margin-bottom:0;">Estes cantos são de domínio público e as gravações têm licença livre, com o crédito de cada uma. Os cantos mais novos da missa, de compositores atuais e dos hinários de hoje, têm direitos autorais e por isso não estão aqui. As traduções foram feitas para este app.</p>
               </div>
             </aside>
             <div class="cj-main card">
@@ -1164,34 +1152,20 @@
                   <h2 id="cjTitle" style="font-size:1.15rem;margin:0;"></h2>
                   <span id="cjWhen" class="cj-when"></span>
                 </div>
-                <button id="cjTrBtn" class="mini-btn" type="button">Ver tradução</button>
-              </div>
-              <div id="cjTrBox" class="cj-tr" hidden><div id="cjTr"></div></div>
-              <div id="cjLyrics" class="cj-lyrics" aria-live="off"></div>
-              <div class="cj-prog"><div id="cjBar"></div></div>
-              <div class="cj-ctrl">
-                <button id="cjPlay" class="btn-sm btn-gold" type="button">▶ Tocar</button>
-                <button id="cjRestart" class="btn-sm btn-soft" type="button">⏮ Do começo</button>
-                <label class="cj-opt">Velocidade
-                  <select id="cjSpeed" class="time-input">
-                    <option value="0.85">Devagar</option>
-                    <option value="1" selected>Normal</option>
-                    <option value="1.15">Mais rápido</option>
+                <label class="cj-opt">Letra
+                  <select id="cjShow" class="time-input">
+                    <option value="both" selected>Latim e português</option>
+                    <option value="pt">Só português</option>
+                    <option value="la">Só latim</option>
                   </select>
                 </label>
-                <label class="cj-opt"><input id="cjMelody" type="checkbox"> Só acompanhamento (eu canto a melodia)</label>
-                <label class="cj-opt">Volume <input id="cjVol" type="range" min="0" max="1" step="0.05" value="0.8"></label>
-                <span id="cjTime" class="cj-time">0:00</span>
-                <button id="cjMidi" class="btn-sm btn-soft" type="button">⬇ Baixar MIDI</button>
               </div>
-              <div id="cjRec" class="cj-rec" hidden>
-                <div class="cj-rec-h">🎤 Ouvir gravação cantada</div>
+              <div id="cjRec" class="cj-rec">
                 <audio id="cjAudio" controls preload="none"></audio>
                 <p id="cjRecNote" class="cj-rec-note"></p>
-                <p id="cjRecCredit" class="cj-src"></p>
               </div>
-              <div id="cjMsg" class="cj-msg"></div>
-              <p id="cjSrc" class="cj-src"></p>
+              <div id="cjLyrics" class="cj-lyrics2 show-both"></div>
+              <p id="cjRecCredit" class="cj-src"></p>
             </div>
           </div>
         </section>
@@ -1305,7 +1279,7 @@
             <p style="font-size:0.85rem;font-weight:700;color:var(--primary);margin-top:2px;">Frases do dia: <em>Acordando com Sabedoria</em></p>
             <p style="font-size:0.82rem;color:var(--text-muted);margin-top:2px;">Inspirações diárias, momentos de oração e paz em família</p>
             <div style="display:inline-block;margin-top:10px;padding:5px 14px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-size:0.8rem;font-weight:800;">
-              Versão 2.3.1 • Atualizado em 28/12/2026
+              Versão 2.4.0 • Atualizado em 28/12/2026
             </div>
 
             <div class="stats-grid">
@@ -1318,7 +1292,7 @@
                 <span>Orações</span>
               </div>
               <div class="stat-box">
-                <strong>6</strong>
+                <strong>16</strong>
                 <span>Cantos</span>
               </div>
             </div>
@@ -1328,7 +1302,7 @@
             <h2>💌 Elogios ou Sugestões</h2>
             <p class="card-desc">Tem uma frase especial, sugestão de melhoria ou elogio? Fale diretamente com o criador do aplicativo:</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a id="feedbackMailLink" href="mailto:dvabrao@gmail.com?subject=Bom%20Dia%2C%20Gra%C3%A7as%20a%20Deus%20(v2.3.1)%20-%20Elogios%20ou%20Sugest%C3%B5es" class="btn-sm btn-primary" style="text-decoration:none;text-align:center;flex:1;">✉️ Enviar E-mail</a>
+              <a id="feedbackMailLink" href="mailto:dvabrao@gmail.com?subject=Bom%20Dia%2C%20Gra%C3%A7as%20a%20Deus%20(v2.4.0)%20-%20Elogios%20ou%20Sugest%C3%B5es" class="btn-sm btn-primary" style="text-decoration:none;text-align:center;flex:1;">✉️ Enviar E-mail</a>
               <button id="copyEmailBtn" class="btn-sm btn-soft" type="button">📋 Copiar e-mail</button>
             </div>
             <p style="font-size:0.75rem;color:var(--text-muted);margin-top:8px;">Contato: <strong>dvabrao@gmail.com</strong></p>
@@ -1336,6 +1310,7 @@
 
           <div class="card">
             <h2>📋 Histórico de Versões</h2>
+            <p class="card-desc" style="margin-bottom:6px;"><strong>v2.4.0 (28/12/2026):</strong> O <em>Cantando Junto</em> agora tem só gravações cantadas, sem o arranjo e os MIDIs, com a letra em latim e a tradução em português lado a lado; 16 cantos, 10 deles novos.</p>
             <p class="card-desc" style="margin-bottom:6px;"><strong>v2.3.1 (28/12/2026):</strong> O <em>Cantando Junto</em> fica só com os 6 cantos que têm gravação cantada.</p>
             <p class="card-desc" style="margin-bottom:6px;"><strong>v2.3.0 (28/12/2026):</strong> Gravações cantadas, com licença livre, em 6 cantos do <em>Cantando Junto</em> (precisa de internet), com o crédito de cada uma; atalhos para Orações e Cantos na tela inicial.</p>
             <p class="card-desc" style="margin-bottom:6px;"><strong>v2.2.0 (28/12/2026):</strong> 3.200 frases (1.200 novas, 300 delas bíblicas) e nova aba <em>Cantando Junto</em>, com 18 cantos gregorianos antigos, arranjo completo, letra que acompanha a música e tradução. A versão para computador (v3.0.0) tem o mesmo conteúdo.</p>
@@ -2322,299 +2297,33 @@
   </script>
 
   <!-- Cantando Junto -->
-  <script>window.CJ_DATA = [{"id":"salve","title":"Salve Regina","when":"Fim da missa, terço e devoção a Nossa Senhora","group":"Nossa Senhora","tr":"Salve, Rainha, mãe de misericórdia,\nvida, doçura e esperança nossa, salve!\nA vós bradamos, os degredados filhos de Eva.\nA vós suspiramos, gemendo e chorando neste vale de lágrimas.\nEia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei.\nE depois deste desterro mostrai-nos Jesus, bendito fruto do vosso ventre.\nÓ clemente, ó piedosa, ó doce sempre Virgem Maria.","src":{"book":"The Liber Usualis, 1961, p. 279","mode":"5"},"syl":[["Sal",1,0,4.0,5.0],["ve,",0,0,5.0,6.0],["Re",1,0,6.0,7.0],["gí",0,0,7.0,8.0],["na,",0,0,8.0,10.0],["ma",1,0,10.0,11.0],["ter",0,0,11.0,12.0],["mi",1,0,12.0,13.0],["se",0,0,13.0,14.0],["ri",0,0,14.0,15.0],["cór",0,0,15.0,16.0],["di",0,0,16.0,17.0],["æ:",0,0,17.0,19.0],["Vi",1,0,20.0,21.0],["ta,",0,0,21.0,22.0],["dul",1,0,22.0,23.0],["cé",0,0,23.0,25.0],["do,",0,0,25.0,27.0],["et",1,0,28.0,29.0],["spes",1,0,29.0,30.0],["nos",1,0,30.0,31.0],["tra,",0,0,31.0,32.0],["sal",1,0,32.0,34.0],["ve.",0,0,34.0,36.0],["Ad",1,1,38.2,39.2],["te",1,0,39.2,40.2],["cla",1,0,40.2,41.2],["má",0,0,41.2,42.2],["mus,",0,0,42.2,44.2],["éx",1,0,45.2,46.2],["su",0,0,46.2,47.2],["les,",0,0,47.2,48.2],["fí",1,0,48.2,49.2],["li",0,0,49.2,50.2],["i",0,0,50.2,51.2],["He",1,0,51.2,52.2],["væ.",0,0,52.2,54.2],["Ad",1,1,56.4,57.4],["te",1,0,57.4,58.4],["su",1,0,58.4,59.4],["spi",0,0,59.4,60.4],["rá",0,0,60.4,61.4],["mus,",0,0,61.4,62.8],["ge",1,0,63.8,64.8],["mén",0,0,64.8,65.8],["tes",0,0,65.8,66.8],["et",1,0,66.8,67.8],["flen",1,0,67.8,68.8],["tes",0,0,68.8,70.2],["in",1,0,71.2,72.2],["hac",1,0,72.2,73.2],["la",1,0,73.2,74.2],["cri",0,0,74.2,75.2],["má",0,0,75.2,76.2],["rum",0,0,76.2,77.2],["val",1,0,77.2,78.2],["le.",0,0,78.2,80.2],["E",1,1,82.4,83.4],["ia",0,0,83.4,84.4],["er",1,0,84.4,85.4],["go,",0,0,85.4,86.8],["Ad",1,0,86.8,87.8],["vo",0,0,87.8,88.8],["cá",0,0,88.8,89.8],["ta",0,0,89.8,90.8],["nos",1,0,90.8,91.8],["tra,",0,0,91.8,93.8],["il",1,0,94.8,95.8],["los",0,0,95.8,96.8],["tu",1,0,96.8,97.8],["os",0,0,97.8,99.2],["mi",1,0,99.2,100.2],["se",0,0,100.2,101.2],["ri",0,0,101.2,102.2],["cór",0,0,102.2,103.2],["des",0,0,103.2,104.2],["ó",1,0,104.2,105.2],["cu",0,0,105.2,106.2],["los",0,0,106.2,107.6],["ad",1,0,107.9,108.9],["nos",1,0,108.9,109.9],["con",1,0,109.9,110.9],["vér",0,0,110.9,112.9],["te.",0,0,112.9,114.9],["Et",1,1,117.1,118.1],["Je",1,0,118.1,120.1],["sum,",0,0,120.1,122.1],["be",1,0,122.1,123.1],["ne",0,0,123.1,124.1],["díc",0,0,124.1,125.1],["tum",0,0,125.1,126.1],["fruc",1,0,126.1,127.1],["tum",0,0,127.1,128.1],["ven",1,0,128.1,129.1],["tris",0,0,129.1,130.1],["tu",1,0,130.1,131.1],["i,",0,0,131.1,133.1],["no",1,0,134.1,135.1],["bis",0,0,135.1,136.5],["post",1,0,136.5,137.5],["hoc",1,0,137.5,138.5],["ex",1,0,138.5,139.5],["sí",0,0,139.5,140.5],["li",0,0,140.5,141.5],["um",0,0,141.5,142.9],["os",1,0,142.9,143.9],["tén",0,0,143.9,145.9],["de.",0,0,145.9,147.9],["O",1,1,150.1,153.6],["cle",1,0,153.6,155.6],["mens:",0,0,155.6,157.6],["O",1,1,159.8,165.3],["pi",1,0,165.3,167.3],["a:",0,0,167.3,169.3],["O",1,1,171.5,179.5],["dul",1,0,179.5,181.5],["cis",0,0,181.5,182.9],["Vir",1,0,183.9,184.9],["go",0,0,184.9,185.9],["Ma",1,0,185.9,186.9],["rí",0,0,186.9,188.9],["a.",0,0,188.9,192.4]],"mel":[[4.0,1.0,60],[5.0,1.0,64],[6.0,1.0,67],[7.0,1.0,69],[8.0,2.0,67],[10.0,1.0,69],[11.0,1.0,72],[12.0,1.0,71],[13.0,1.0,69],[14.0,1.0,67],[15.0,1.0,69],[16.0,1.0,67],[17.0,2.0,67],[20.0,1.0,72],[21.0,1.0,67],[22.0,1.0,69],[23.0,2.0,65],[25.0,2.0,62],[28.0,1.0,64],[29.0,1.0,65],[30.0,1.0,67],[31.0,1.0,64],[32.0,1.0,64],[33.0,1.0,62],[34.0,2.0,60],[38.2,1.0,67],[39.2,1.0,69],[40.2,1.0,71],[41.2,1.0,72],[42.2,2.0,67],[45.2,1.0,69],[46.2,1.0,71],[47.2,1.0,72],[48.2,1.0,71],[49.2,1.0,69],[50.2,1.0,67],[51.2,1.0,69],[52.2,2.0,67],[56.4,1.0,72],[57.4,1.0,67],[58.4,1.0,69],[59.4,1.0,65],[60.4,1.0,62],[61.4,1.4,64],[63.8,1.0,64],[64.8,1.0,67],[65.8,1.0,69],[66.8,1.0,72],[67.8,1.0,69],[68.8,1.4,67],[71.2,1.0,69],[72.2,1.0,67],[73.2,1.0,65],[74.2,1.0,64],[75.2,1.0,62],[76.2,1.0,64],[77.2,1.0,62],[78.2,2.0,60],[82.4,1.0,67],[83.4,1.0,69],[84.4,1.0,71],[85.4,1.4,72],[86.8,1.0,67],[87.8,1.0,69],[88.8,1.0,72],[89.8,1.0,71],[90.8,1.0,69],[91.8,2.0,67],[94.8,1.0,72],[95.8,1.0,67],[96.8,1.0,69],[97.8,1.4,65],[99.2,1.0,62],[100.2,1.0,64],[101.2,1.0,65],[102.2,1.0,67],[103.2,1.0,65],[104.2,1.0,69],[105.2,1.0,67],[106.2,1.4,67],[107.9,1.0,65],[108.9,1.0,64],[109.9,1.0,62],[110.9,1.0,64],[111.9,1.0,62],[112.9,2.0,60],[117.1,1.0,67],[118.1,1.0,69],[119.1,1.0,71],[120.1,2.0,72],[122.1,1.0,71],[123.1,1.0,67],[124.1,1.0,69],[125.1,1.0,67],[126.1,1.0,67],[127.1,1.0,69],[128.1,1.0,72],[129.1,1.0,71],[130.1,1.0,69],[131.1,2.0,67],[134.1,1.0,60],[135.1,1.4,67],[136.5,1.0,69],[137.5,1.0,72],[138.5,1.0,71],[139.5,1.0,69],[140.5,1.0,67],[141.5,1.4,64],[142.9,1.0,65],[143.9,1.0,64],[144.9,1.0,62],[145.9,2.0,60],[150.1,1.5,64],[151.6,1.0,65],[152.6,1.0,67],[153.6,2.0,64],[155.6,2.0,60],[159.8,1.5,67],[161.3,1.0,69],[162.3,1.0,71],[163.3,1.0,72],[164.3,1.0,71],[165.3,1.0,69],[166.3,1.0,67],[167.3,2.0,67],[171.5,3.0,72],[174.5,1.0,67],[175.5,1.0,69],[176.5,2.0,65],[178.5,1.0,62],[179.5,1.0,64],[180.5,1.0,65],[181.5,1.4,67],[183.9,1.0,60],[184.9,1.0,65],[185.9,1.0,64],[186.9,1.0,62],[187.9,1.0,60],[188.9,3.5,60]],"chords":[[0.0,4.0,48,[48,52,55]],[4.0,3.0,48,[48,52,55]],[7.0,3.0,48,[52,55,60]],[10.0,3.0,45,[52,57,60]],[13.0,3.0,45,[52,57,60]],[16.0,4.0,48,[52,55,60]],[20.0,3.0,48,[52,55,60]],[23.0,5.0,50,[50,53,57]],[28.0,3.0,48,[48,52,55]],[31.0,3.0,48,[48,52,55]],[34.0,4.2,48,[48,52,55]],[38.2,3.0,52,[52,55,59]],[41.2,4.0,48,[52,55,60]],[45.2,3.0,45,[52,57,60]],[48.2,3.0,40,[52,55,59]],[51.2,5.2,43,[50,55,59]],[56.4,3.0,48,[52,55,60]],[59.4,4.4,48,[52,55,60]],[63.8,3.0,48,[52,55,60]],[66.8,4.4,48,[52,55,60]],[71.2,3.0,41,[53,57,60]],[74.2,3.0,45,[52,57,60]],[77.2,5.2,48,[48,52,55]],[82.4,3.0,52,[52,55,59]],[85.4,3.4,48,[52,55,60]],[88.8,3.0,45,[52,57,60]],[91.8,3.0,48,[52,55,60]],[94.8,3.0,48,[52,55,60]],[97.8,3.4,50,[50,53,57]],[101.2,3.0,50,[50,53,57]],[104.2,3.7,43,[50,55,59]],[107.9,3.0,50,[50,53,57]],[110.9,6.2,48,[48,52,55]],[117.1,3.0,52,[52,55,59]],[120.1,3.0,48,[55,60,64]],[123.1,3.0,48,[55,60,64]],[126.1,3.0,48,[55,60,64]],[129.1,5.0,43,[55,59,62]],[134.1,3.4,48,[48,52,55]],[137.5,3.0,45,[52,57,60]],[140.5,3.4,48,[52,55,60]],[143.9,6.2,48,[48,52,55]],[150.1,3.5,48,[48,52,55]],[153.6,6.2,48,[48,52,55]],[159.8,5.5,52,[52,55,59]],[165.3,6.2,43,[50,55,59]],[171.5,3.0,48,[55,60,64]],[174.5,5.0,50,[50,53,57]],[179.5,4.4,48,[48,52,55]],[183.9,3.0,48,[48,52,55]],[186.9,8.0,48,[48,52,55]]],"end":193.4,"intro":4.0},{"id":"avemaria","title":"Ave Maria","when":"Devoção a Nossa Senhora","group":"Nossa Senhora","tr":"Ave Maria, cheia de graça, o Senhor é convosco.\nBendita sois vós entre as mulheres,\ne bendito é o fruto do vosso ventre, Jesus.\nSanta Maria, Mãe de Deus, rogai por nós, pecadores,\nagora e na hora de nossa morte. Amém.","src":{"book":"The Liber Usualis, 1961, p. 1861 & Chants of the Church, 1956, p. 86","mode":"1"},"syl":[["A",1,0,4.0,5.0],["ve",0,0,5.0,6.0],["Ma",1,0,6.0,7.0],["rí",0,0,7.0,10.0],["a,",0,0,10.0,12.0],["grá",1,0,12.5,13.5],["ti",0,0,13.5,14.5],["a",0,0,14.5,15.5],["ple",1,0,15.5,17.9],["na,",0,0,17.9,19.9],["Dó",1,0,20.4,21.4],["mi",0,0,21.4,22.4],["nus",0,0,22.4,23.4],["te",1,0,23.4,24.4],["cum,",0,0,24.4,26.4],["be",1,0,27.4,28.4],["ne",0,0,28.4,29.4],["díc",0,0,29.4,30.4],["ta",0,0,30.4,31.4],["tu",1,0,31.4,33.4],["in",1,0,33.9,35.9],["mu",1,0,35.9,36.9],["li",0,0,36.9,38.9],["é",0,0,38.9,39.9],["ri",0,0,39.9,41.9],["bus,",0,0,41.9,43.9],["et",1,0,44.9,45.9],["be",1,0,45.9,46.9],["ne",0,0,46.9,47.9],["díc",0,0,47.9,48.9],["tus",0,0,48.9,49.9],["fruc",1,0,49.9,50.9],["tus",0,0,50.9,51.9],["ven",1,0,51.9,52.9],["tris",0,0,52.9,53.9],["tu",1,0,53.9,54.9],["i,",0,0,54.9,56.9],["Je",1,0,56.9,58.9],["sus.",0,0,58.9,62.9],["Sanc",1,1,65.1,66.1],["ta",0,0,66.1,67.1],["Ma",1,0,67.1,68.1],["rí",0,0,68.1,70.1],["a,",0,0,70.1,72.1],["Ma",1,0,72.1,73.1],["ter",0,0,73.1,74.1],["De",1,0,74.1,76.1],["i,",0,0,76.1,78.1],["o",1,0,79.1,80.1],["ra",0,0,80.1,81.1],["pro",1,0,81.1,82.1],["no",1,0,82.1,84.1],["bis",0,0,84.1,85.1],["pec",1,0,85.1,86.1],["ca",0,0,86.1,88.1],["tó",0,0,88.1,90.1],["ri",0,0,90.1,91.1],["bus,",0,0,91.1,93.1],["nunc",1,0,94.1,95.1],["et",1,0,95.1,96.1],["in",1,0,96.1,98.1],["ho",1,0,98.1,101.1],["ra",0,0,101.1,102.1],["mor",1,0,102.1,103.1],["tis",0,0,103.1,104.1],["nos",1,0,104.1,106.1],["træ.",0,0,106.1,108.1],["A",1,0,108.1,110.1],["men.",0,0,110.1,113.6]],"mel":[[4.0,1.0,65],[5.0,1.0,60],[6.0,1.0,62],[7.0,1.0,62],[8.0,1.0,69],[9.0,1.0,70],[10.0,2.0,69],[12.5,1.0,69],[13.5,1.0,67],[14.5,1.0,65],[15.5,1.4,67],[16.9,1.0,69],[17.9,2.0,69],[20.4,1.0,69],[21.4,1.0,67],[22.4,1.0,65],[23.4,1.0,67],[24.4,2.0,62],[27.4,1.0,67],[28.4,1.0,67],[29.4,1.0,69],[30.4,1.0,67],[31.4,2.0,65],[33.9,1.0,64],[34.9,1.0,65],[35.9,1.0,67],[36.9,1.0,65],[37.9,1.0,64],[38.9,1.0,62],[39.9,1.0,60],[40.9,1.0,62],[41.9,2.0,62],[44.9,1.0,64],[45.9,1.0,60],[46.9,1.0,62],[47.9,1.0,65],[48.9,1.0,65],[49.9,1.0,64],[50.9,1.0,65],[51.9,1.0,67],[52.9,1.0,64],[53.9,1.0,67],[54.9,1.0,65],[55.9,1.0,64],[56.9,1.0,60],[57.9,1.0,62],[58.9,2.0,62],[60.9,2.0,65],[65.1,1.0,69],[66.1,1.0,67],[67.1,1.0,69],[68.1,1.0,72],[69.1,1.0,71],[70.1,2.0,67],[72.1,1.0,67],[73.1,1.0,65],[74.1,1.0,67],[75.1,1.0,69],[76.1,2.0,69],[79.1,1.0,69],[80.1,1.0,67],[81.1,1.0,65],[82.1,1.0,67],[83.1,1.0,65],[84.1,1.0,62],[85.1,1.0,65],[86.1,1.0,65],[87.1,1.0,64],[88.1,1.0,62],[89.1,1.0,64],[90.1,1.0,62],[91.1,2.0,60],[94.1,1.0,62],[95.1,1.0,60],[96.1,1.0,62],[97.1,1.0,65],[98.1,2.0,65],[100.1,1.0,67],[101.1,1.0,65],[102.1,1.0,64],[103.1,1.0,65],[104.1,1.0,67],[105.1,1.0,69],[106.1,1.0,65],[107.1,1.0,64],[108.1,2.0,62],[110.1,3.5,62]],"chords":[[0.0,4.0,50,[50,53,57]],[4.0,3.0,50,[50,53,57]],[7.0,3.0,50,[50,53,57]],[10.0,3.5,50,[53,57,62]],[13.5,4.4,43,[55,58,62]],[17.9,3.5,50,[53,57,62]],[21.4,3.0,43,[55,58,62]],[24.4,3.0,50,[50,53,57]],[27.4,3.0,43,[50,55,58]],[30.4,3.5,46,[50,53,58]],[33.9,3.0,48,[52,55,60]],[36.9,3.0,50,[50,53,57]],[39.9,5.0,50,[50,53,57]],[44.9,3.0,45,[48,52,57]],[47.9,3.0,41,[48,53,57]],[50.9,3.0,41,[48,53,57]],[53.9,3.0,48,[48,52,55]],[56.9,8.2,50,[50,53,57]],[65.1,3.0,50,[50,53,57]],[68.1,4.0,48,[52,55,60]],[72.1,4.0,48,[52,55,60]],[76.1,3.0,45,[52,57,60]],[79.1,3.0,41,[53,57,60]],[82.1,3.0,43,[50,55,58]],[85.1,3.0,46,[50,53,58]],[88.1,3.0,46,[50,53,58]],[91.1,3.0,48,[48,52,55]],[94.1,4.0,50,[50,53,57]],[98.1,3.0,50,[50,53,57]],[101.1,3.0,50,[50,53,57]],[104.1,4.0,50,[50,53,57]],[108.1,8.0,50,[50,53,57]]],"end":114.6,"intro":4.0},{"id":"alma","title":"Alma Redemptoris Mater","when":"Advento e Natal (até 2 de fevereiro)","group":"Nossa Senhora","tr":"Santa Mãe do Redentor, porta do céu sempre aberta,\nestrela do mar, socorrei o povo que cai e procura levantar-se.\nVós que gerastes, para espanto da natureza, o vosso santo Criador,\nVirgem antes e depois do parto, que ouvistes da boca de Gabriel aquele Ave,\ntende piedade de nós, pecadores.","src":{"book":"The Liber Usualis, 1961, p. 277 & Chants of the Church, 1956, p. 83 & Liber antiphonarius, 1960, p. 69","mode":"5"},"syl":[["Al",1,0,4.0,9.4],["ma",0,0,9.4,11.4],["Red",1,0,11.4,12.4],["emp",0,0,12.4,13.4],["tó",0,0,13.4,14.4],["ris",0,0,14.4,15.4],["Ma",1,0,15.4,16.4],["ter,",0,0,16.4,18.4],["quæ",1,0,19.4,20.4],["pér",1,0,20.4,21.4],["vi",0,0,21.4,22.4],["a",0,0,22.4,23.4],["cæ",1,0,23.4,24.4],["li",0,0,24.4,25.4],["por",1,0,25.4,26.4],["ta",0,0,26.4,27.4],["ma",1,0,27.4,28.4],["nes,",0,0,28.4,30.4],["Et",1,0,31.4,32.4],["stel",1,0,32.4,33.4],["la",0,0,33.4,34.4],["ma",1,0,34.4,35.4],["ris,",0,0,35.4,37.4],["suc",1,0,38.4,39.4],["cúr",0,0,39.4,40.4],["re",0,0,40.4,41.4],["ca",1,0,41.4,42.4],["dén",0,0,42.4,43.4],["ti",0,0,43.4,45.4],["súr",1,0,46.4,47.4],["ge",0,0,47.4,48.4],["re",0,0,48.4,49.4],["qui",1,0,49.4,50.4],["cu",1,0,50.4,51.4],["rat",0,0,51.4,52.4],["pó",1,0,52.4,53.4],["pu",0,0,53.4,54.4],["lo:",0,0,54.4,56.4],["Tu",1,1,57.9,58.9],["quæ",1,0,58.9,59.9],["ge",1,0,59.9,60.9],["nu",0,0,60.9,61.9],["ís",0,0,61.9,62.9],["ti,",0,0,62.9,64.3],["na",1,0,65.3,66.3],["tú",0,0,66.3,67.3],["ra",0,0,67.3,68.3],["mi",1,0,68.3,69.3],["rán",0,0,69.3,70.3],["te,",0,0,70.3,72.3],["tu",1,0,73.3,74.3],["um",0,0,74.3,75.3],["sanc",1,0,75.3,76.3],["tum",0,0,76.3,77.3],["Ge",1,0,77.3,78.3],["ni",0,0,78.3,79.3],["tó",0,0,79.3,81.3],["rem:",0,0,81.3,85.3],["Vir",1,1,86.8,87.8],["go",0,0,87.8,88.8],["pri",1,0,88.8,89.8],["us",0,0,89.8,91.2],["ac",1,0,91.2,92.2],["post",1,0,92.2,93.2],["é",0,0,93.2,94.2],["ri",0,0,94.2,95.2],["us,",0,0,95.2,97.2],["Ga",1,0,98.2,99.2],["bri",0,0,99.2,100.2],["é",0,0,100.2,101.2],["lis",0,0,101.2,102.2],["ab",1,0,102.2,103.2],["o",1,0,103.2,104.2],["re",0,0,104.2,105.6],["su",1,0,106.6,107.6],["mens",0,0,107.6,108.6],["il",1,0,108.6,109.6],["lud",0,0,109.6,110.6],["A",1,0,110.6,111.6],["ve,",0,0,111.6,113.6],["pec",1,0,114.6,115.6],["ca",0,0,115.6,116.6],["tó",0,0,116.6,117.6],["rum",0,0,117.6,119.6],["mi",1,0,119.6,120.6],["se",0,0,120.6,121.6],["ré",0,0,121.6,123.6],["re.",0,0,123.6,127.1]],"mel":[[4.0,1.4,58],[5.4,1.0,62],[6.4,1.0,63],[7.4,1.0,65],[8.4,1.0,67],[9.4,2.0,65],[11.4,1.0,65],[12.4,1.0,65],[13.4,1.0,67],[14.4,1.0,69],[15.4,1.0,70],[16.4,2.0,65],[19.4,1.0,62],[20.4,1.0,62],[21.4,1.0,62],[22.4,1.0,63],[23.4,1.0,62],[24.4,1.0,60],[25.4,1.0,62],[26.4,1.0,63],[27.4,1.0,67],[28.4,2.0,65],[31.4,1.0,67],[32.4,1.0,70],[33.4,1.0,69],[34.4,1.0,67],[35.4,2.0,65],[38.4,1.0,62],[39.4,1.0,63],[40.4,1.0,62],[41.4,1.0,60],[42.4,1.0,62],[43.4,2.0,65],[46.4,1.0,62],[47.4,1.0,63],[48.4,1.0,65],[49.4,1.0,67],[50.4,1.0,70],[51.4,1.0,69],[52.4,1.0,72],[53.4,1.0,70],[54.4,2.0,70],[57.9,1.0,70],[58.9,1.0,69],[59.9,1.0,70],[60.9,1.0,70],[61.9,1.0,72],[62.9,1.4,65],[65.3,1.0,70],[66.3,1.0,69],[67.3,1.0,67],[68.3,1.0,65],[69.3,1.0,63],[70.3,2.0,62],[73.3,1.0,62],[74.3,1.0,62],[75.3,1.0,67],[76.3,1.0,65],[77.3,1.0,63],[78.3,1.0,62],[79.3,1.0,60],[80.3,1.0,62],[81.3,2.0,63],[83.3,2.0,62],[86.8,1.0,70],[87.8,1.0,69],[88.8,1.0,67],[89.8,1.4,65],[91.2,1.0,67],[92.2,1.0,65],[93.2,1.0,62],[94.2,1.0,63],[95.2,2.0,65],[98.2,1.0,67],[99.2,1.0,67],[100.2,1.0,70],[101.2,1.0,67],[102.2,1.0,65],[103.2,1.0,63],[104.2,1.4,62],[106.6,1.0,63],[107.6,1.0,62],[108.6,1.0,65],[109.6,1.0,65],[110.6,1.0,67],[111.6,2.0,65],[114.6,1.0,70],[115.6,1.0,69],[116.6,1.0,70],[117.6,1.0,67],[118.6,1.0,65],[119.6,1.0,67],[120.6,1.0,63],[121.6,1.0,62],[122.6,1.0,60],[123.6,3.5,58]],"chords":[[0.0,4.0,46,[46,50,53]],[4.0,5.4,46,[46,50,53]],[9.4,3.0,46,[50,53,58]],[12.4,3.0,50,[50,53,57]],[15.4,4.0,46,[50,53,58]],[19.4,3.0,46,[50,53,58]],[22.4,3.0,48,[48,51,55]],[25.4,3.0,43,[46,50,55]],[28.4,3.0,46,[50,53,58]],[31.4,3.0,43,[50,55,58]],[34.4,4.0,46,[50,53,58]],[38.4,3.0,46,[50,53,58]],[41.4,5.0,41,[48,53,57]],[46.4,3.0,50,[50,53,57]],[49.4,3.0,43,[50,55,58]],[52.4,5.5,46,[53,58,62]],[57.9,3.0,46,[53,58,62]],[60.9,4.4,46,[53,58,62]],[65.3,3.0,43,[55,58,62]],[68.3,5.0,46,[50,53,58]],[73.3,3.0,43,[50,55,58]],[76.3,3.0,46,[50,53,58]],[79.3,7.5,46,[50,53,58]],[86.8,3.0,43,[50,55,58]],[89.8,3.4,46,[50,53,58]],[93.2,5.0,46,[50,53,58]],[98.2,3.0,43,[50,55,58]],[101.2,3.0,39,[51,55,58]],[104.2,2.4,46,[50,53,58]],[106.6,3.0,46,[50,53,58]],[109.6,5.0,46,[50,53,58]],[114.6,3.0,46,[53,58,62]],[117.6,3.0,43,[55,58,62]],[120.6,3.0,48,[48,51,55]],[123.6,6.0,46,[46,50,53]]],"end":128.1,"intro":4.0},{"id":"regina","title":"Regina Caeli","when":"Tempo Pascal (no lugar do Angelus)","group":"Nossa Senhora","tr":"Rainha do céu, alegrai-vos, aleluia!\nPorque aquele que merecestes trazer em vosso seio, aleluia,\nressuscitou como disse, aleluia!\nRogai a Deus por nós, aleluia!","src":{"book":"The Liber Usualis, 1961, p. 278 & Chants of the Church, 1956, p. 132 & Liber antiphonarius, 1960, p. 69.1","mode":"6"},"syl":[["Re",1,0,4.0,5.0],["gí",0,0,5.0,6.0],["na",0,0,6.0,7.0],["cæ",1,0,7.0,8.0],["li",0,0,8.0,10.0],["læ",1,0,10.0,11.0],["tá",0,0,11.0,12.0],["re,",0,0,12.0,13.4],["al",1,0,13.4,14.4],["le",0,0,14.4,15.4],["lú",0,0,15.4,16.4],["ia:",0,0,16.4,18.4],["Qui",1,0,19.4,20.4],["a",0,0,20.4,21.8],["quem",1,0,21.8,22.8],["me",1,0,22.8,23.8],["ru",0,0,23.8,24.8],["ís",0,0,24.8,25.8],["ti",0,0,25.8,26.8],["por",1,0,26.8,27.8],["tá",0,0,27.8,28.8],["re,",0,0,28.8,30.2],["al",1,0,30.2,31.2],["le",0,0,31.2,32.2],["lú",0,0,32.2,33.2],["ia:",0,0,33.2,35.2],["Re",1,1,36.7,37.7],["sur",0,0,37.7,38.7],["ré",0,0,38.7,39.7],["xit,",0,0,39.7,41.1],["sic",1,0,41.1,42.1],["ut",0,0,42.1,43.1],["di",1,0,43.1,44.1],["xit,",0,0,44.1,45.5],["al",1,0,45.5,46.5],["le",0,0,46.5,47.5],["lú",0,0,47.5,48.5],["ia:",0,0,48.5,50.5],["O",1,0,51.5,52.5],["ra",0,0,52.5,53.5],["pro",1,0,53.5,54.5],["no",1,0,54.5,55.5],["bis",0,0,55.5,56.5],["De",1,0,56.5,57.5],["um,",0,0,57.5,59.5],["al",1,0,59.5,60.5],["le",0,0,60.5,61.5],["lú",0,0,61.5,63.5],["ia.",0,0,63.5,67.0]],"mel":[[4.0,1.0,63],[5.0,1.0,65],[6.0,1.0,63],[7.0,1.0,65],[8.0,2.0,67],[10.0,1.0,68],[11.0,1.0,67],[12.0,1.4,65],[13.4,1.0,68],[14.4,1.0,67],[15.4,1.0,65],[16.4,2.0,63],[19.4,1.0,63],[20.4,1.4,70],[21.8,1.0,70],[22.8,1.0,72],[23.8,1.0,70],[24.8,1.0,68],[25.8,1.0,67],[26.8,1.0,63],[27.8,1.0,65],[28.8,1.4,67],[30.2,1.0,68],[31.2,1.0,67],[32.2,1.0,65],[33.2,2.0,63],[36.7,1.0,70],[37.7,1.0,70],[38.7,1.0,72],[39.7,1.4,70],[41.1,1.0,70],[42.1,1.0,63],[43.1,1.0,65],[44.1,1.4,63],[45.5,1.0,65],[46.5,1.0,67],[47.5,1.0,68],[48.5,2.0,70],[51.5,1.0,70],[52.5,1.0,63],[53.5,1.0,65],[54.5,1.0,68],[55.5,1.0,67],[56.5,1.0,65],[57.5,2.0,63],[59.5,1.0,62],[60.5,1.0,65],[61.5,2.0,65],[63.5,3.5,63]],"chords":[[0.0,4.0,39,[51,55,58]],[4.0,3.0,39,[51,55,58]],[7.0,3.0,39,[51,55,58]],[10.0,3.4,41,[53,56,60]],[13.4,3.0,41,[53,56,60]],[16.4,3.0,39,[51,55,58]],[19.4,3.4,39,[51,55,58]],[22.8,3.0,44,[51,56,60]],[25.8,3.0,48,[51,55,60]],[28.8,3.4,48,[51,55,60]],[32.2,4.5,51,[51,55,58]],[36.7,3.0,51,[55,58,63]],[39.7,3.4,51,[51,55,58]],[43.1,3.4,46,[50,53,58]],[46.5,5.0,51,[51,55,58]],[51.5,3.0,51,[51,55,58]],[54.5,3.0,41,[53,56,60]],[57.5,3.0,44,[51,56,60]],[60.5,3.0,41,[53,56,60]],[63.5,6.0,39,[51,55,58]]],"end":68.0,"intro":4.0},{"id":"tantum","title":"Tantum ergo","when":"Bênção do Santíssimo e adoração","group":"Eucaristia","tr":"1. Diante de tão grande Sacramento, prostrados o adoremos.\nQue a antiga lei dê lugar ao novo rito.\nQue a fé venha suprir a fraqueza dos sentidos.\n2. Ao Pai e ao Filho, louvor e júbilo,\nsaudação, honra, poder e bênção.\nAo que procede de ambos, igual louvor. Amém.","src":{"book":"Graduale Romanum, 1961, p. 158* & The Liber Usualis, 1961, p. 954","mode":"3"},"syl":[["Tan",1,0,4.0,5.0],["tum",0,0,5.0,6.0],["er",1,0,6.0,7.0],["go",0,0,7.0,9.0],["Sa",1,0,9.0,10.0],["cra",0,0,10.0,11.0],["mén",0,0,11.0,13.0],["tum",0,0,13.0,15.0],["Ve",1,1,15.5,17.5],["ne",0,0,17.5,18.5],["ré",0,0,18.5,19.5],["mur",0,0,19.5,20.5],["cér",1,0,20.5,21.5],["nu",0,0,21.5,22.5],["i:",0,0,22.5,26.5],["Et",1,1,28.0,29.0],["an",1,0,29.0,30.0],["tí",0,0,30.0,31.0],["quum",0,0,31.0,32.0],["do",1,0,32.0,33.0],["cu",0,0,33.0,34.0],["mén",0,0,34.0,35.0],["tum",0,0,35.0,37.0],["No",1,1,37.5,38.5],["vo",0,0,38.5,39.5],["ce",1,0,39.5,40.5],["dat",0,0,40.5,41.5],["rí",1,0,41.5,42.5],["tu",0,0,42.5,43.5],["i:",0,0,43.5,47.5],["Præ",1,1,49.0,50.0],["stet",0,0,50.0,51.0],["fi",1,0,51.0,52.0],["des",0,0,52.0,53.0],["sup",1,0,53.0,54.0],["ple",0,0,54.0,55.0],["mén",0,0,55.0,56.0],["tum",0,0,56.0,58.0],["Sén",1,1,58.5,59.5],["su",0,0,59.5,60.5],["um",0,0,60.5,61.5],["de",1,0,61.5,63.5],["féc",0,0,63.5,65.5],["tu",0,0,65.5,66.5],["i.",0,0,66.5,68.5],["2. Ge",1,1,70.7,71.7],["ni",0,0,71.7,72.7],["tó",0,0,72.7,73.7],["ri,",0,0,73.7,75.7],["Ge",1,0,75.7,76.7],["ni",0,0,76.7,77.7],["tó",0,0,77.7,79.7],["que",0,0,79.7,81.7],["Laus",1,1,82.2,84.2],["et",1,0,84.2,85.2],["ju",1,0,85.2,86.2],["bi",0,0,86.2,87.2],["lá",0,0,87.2,88.2],["ti",0,0,88.2,89.2],["o,",0,0,89.2,93.2],["Sa",1,1,94.7,95.7],["lus,",0,0,95.7,96.7],["ho",1,0,96.7,97.7],["nor,",0,0,97.7,98.7],["vir",1,0,98.7,99.7],["tus",0,0,99.7,100.7],["quo",1,0,100.7,101.7],["que",0,0,101.7,103.7],["Sit",1,1,104.2,105.2],["et",1,0,105.2,106.2],["be",1,0,106.2,107.2],["ne",0,0,107.2,108.2],["díc",0,0,108.2,109.2],["ti",0,0,109.2,110.2],["o:",0,0,110.2,114.2],["Pro",1,1,115.7,116.7],["ce",0,0,116.7,117.7],["dén",0,0,117.7,118.7],["ti",0,0,118.7,119.7],["ab",1,0,119.7,120.7],["u",1,0,120.7,121.7],["tró",0,0,121.7,122.7],["que",0,0,122.7,124.7],["Com",1,1,125.2,126.2],["par",0,0,126.2,127.2],["sit",1,0,127.2,128.2],["lau",1,0,128.2,130.2],["dá",0,0,130.2,132.2],["ti",0,0,132.2,133.2],["o.",0,0,133.2,135.2],["A",1,1,137.4,140.4],["men.",0,0,140.4,145.9]],"mel":[[4.0,1.0,62],[5.0,1.0,62],[6.0,1.0,63],[7.0,1.0,62],[8.0,1.0,60],[9.0,1.0,65],[10.0,1.0,65],[11.0,1.0,67],[12.0,1.0,70],[13.0,2.0,70],[15.5,1.0,70],[16.5,1.0,72],[17.5,1.0,70],[18.5,1.0,70],[19.5,1.0,69],[20.5,1.0,67],[21.5,1.0,70],[22.5,1.0,69],[23.5,1.0,67],[24.5,2.0,65],[28.0,1.0,65],[29.0,1.0,67],[30.0,1.0,70],[31.0,1.0,69],[32.0,1.0,67],[33.0,1.0,65],[34.0,1.0,67],[35.0,2.0,65],[37.5,1.0,67],[38.5,1.0,69],[39.5,1.0,65],[40.5,1.0,65],[41.5,1.0,62],[42.5,1.0,67],[43.5,2.0,67],[45.5,2.0,60],[49.0,1.0,62],[50.0,1.0,65],[51.0,1.0,65],[52.0,1.0,62],[53.0,1.0,65],[54.0,1.0,67],[55.0,1.0,67],[56.0,2.0,65],[58.5,1.0,67],[59.5,1.0,69],[60.5,1.0,65],[61.5,1.0,67],[62.5,1.0,65],[63.5,1.0,63],[64.5,1.0,62],[65.5,1.0,60],[66.5,2.0,62],[70.7,1.0,62],[71.7,1.0,62],[72.7,1.0,63],[73.7,1.0,62],[74.7,1.0,60],[75.7,1.0,65],[76.7,1.0,65],[77.7,1.0,67],[78.7,1.0,70],[79.7,2.0,70],[82.2,1.0,70],[83.2,1.0,72],[84.2,1.0,70],[85.2,1.0,70],[86.2,1.0,69],[87.2,1.0,67],[88.2,1.0,70],[89.2,1.0,69],[90.2,1.0,67],[91.2,2.0,65],[94.7,1.0,65],[95.7,1.0,67],[96.7,1.0,70],[97.7,1.0,69],[98.7,1.0,67],[99.7,1.0,65],[100.7,1.0,67],[101.7,2.0,65],[104.2,1.0,67],[105.2,1.0,69],[106.2,1.0,65],[107.2,1.0,65],[108.2,1.0,62],[109.2,1.0,67],[110.2,2.0,67],[112.2,2.0,60],[115.7,1.0,62],[116.7,1.0,65],[117.7,1.0,65],[118.7,1.0,62],[119.7,1.0,65],[120.7,1.0,67],[121.7,1.0,67],[122.7,2.0,65],[125.2,1.0,67],[126.2,1.0,69],[127.2,1.0,65],[128.2,1.0,67],[129.2,1.0,65],[130.2,1.0,63],[131.2,1.0,62],[132.2,1.0,60],[133.2,2.0,62],[137.4,1.0,62],[138.4,1.0,63],[139.4,1.0,62],[140.4,2.0,60],[142.4,3.5,62]],"chords":[[0.0,4.0,50,[50,53,57]],[4.0,3.0,50,[50,53,57]],[7.0,3.0,50,[50,53,57]],[10.0,3.0,46,[50,53,58]],[13.0,4.5,46,[53,58,62]],[17.5,3.0,46,[53,58,62]],[20.5,7.5,43,[55,58,62]],[28.0,3.0,46,[53,58,62]],[31.0,3.0,50,[53,57,62]],[34.0,3.5,50,[53,57,62]],[37.5,3.0,50,[53,57,62]],[40.5,3.0,50,[50,53,57]],[43.5,5.5,48,[48,51,55]],[49.0,3.0,46,[46,50,53]],[52.0,3.0,46,[46,50,53]],[55.0,3.5,46,[50,53,58]],[58.5,3.0,50,[50,53,57]],[61.5,4.0,43,[50,55,58]],[65.5,5.2,50,[50,53,57]],[70.7,3.0,50,[50,53,57]],[73.7,3.0,50,[50,53,57]],[76.7,3.0,46,[50,53,58]],[79.7,4.5,46,[53,58,62]],[84.2,3.0,46,[53,58,62]],[87.2,7.5,43,[55,58,62]],[94.7,3.0,46,[53,58,62]],[97.7,3.0,50,[53,57,62]],[100.7,3.5,50,[53,57,62]],[104.2,3.0,50,[53,57,62]],[107.2,3.0,50,[50,53,57]],[110.2,5.5,48,[48,51,55]],[115.7,3.0,46,[46,50,53]],[118.7,3.0,46,[46,50,53]],[121.7,3.5,46,[50,53,58]],[125.2,3.0,50,[50,53,57]],[128.2,4.0,43,[50,55,58]],[132.2,5.2,50,[50,53,57]],[137.4,3.0,50,[50,53,57]],[140.4,8.0,50,[50,53,57]]],"end":146.9,"intro":4.0},{"id":"venicreator","title":"Veni Creator Spiritus","when":"Pentecostes, Crisma e pedidos ao Espírito Santo","group":"Espírito Santo","tr":"1. Vinde, Espírito Criador, visitai as almas dos vossos fiéis;\nenchei de graça do alto os corações que criastes.\n2. Vós sois chamado o Consolador, dom do Deus Altíssimo,\nfonte viva, fogo, amor e unção espiritual.\n3. Vós, com vossos sete dons, sois o dedo da mão do Pai;\nprometido pelo Pai, pondes palavras em nossos lábios.\n4. Acendei luz nos sentidos, derramai amor nos corações;\nfortalecei sempre com vossa força a fraqueza do nosso corpo.\n5. Afastai para longe o inimigo, dai-nos logo a paz;\nconvosco à frente como guia, evitaremos todo mal.\n6. Por vós conheçamos o Pai e também o Filho,\ne em vós, Espírito de ambos, creiamos em todo tempo.\n7. Glória a Deus Pai, e ao Filho que ressuscitou dos mortos,\ne ao Consolador, pelos séculos dos séculos. Amém.","src":{"book":"Graduale Romanum, 1961, p. 150* & The Liber Usualis, 1961, p. 885 & Chants of the Church, 1956, p. 157 & Liber antiphonarius, 1960, p. 500","mode":"8"},"syl":[["Ve",1,0,4.0,5.0],["ni",0,0,5.0,6.0],["Cre",1,0,6.0,8.0],["á",0,0,8.0,9.0],["tor",0,0,9.0,11.0],["Spí",1,0,11.0,12.0],["ri",0,0,12.0,13.0],["tus,",0,0,13.0,15.0],["Men",1,0,16.0,17.0],["tes",0,0,17.0,18.0],["tu",1,0,18.0,19.0],["ó",0,0,19.0,20.0],["rum",0,0,20.0,22.0],["ví",1,0,22.0,23.0],["si",0,0,23.0,24.0],["ta:",0,0,24.0,26.0],["Im",1,1,27.5,28.5],["ple",0,0,28.5,30.5],["su",1,0,30.5,32.5],["pér",0,0,32.5,34.5],["na",0,0,34.5,36.5],["grá",1,0,36.5,37.5],["ti",0,0,37.5,38.5],["a",0,0,38.5,40.5],["Quæ",1,0,41.5,43.5],["tu",1,0,43.5,44.5],["cre",1,0,44.5,46.5],["ás",0,0,46.5,47.5],["ti",0,0,47.5,50.5],["péc",1,0,50.5,51.5],["to",0,0,51.5,52.5],["ra.",0,0,52.5,54.5],["2. Qui",1,1,56.7,57.7],["dí",1,0,57.7,58.7],["ce",0,0,58.7,60.7],["ris",0,0,60.7,61.7],["Pa",1,0,61.7,63.7],["rá",0,0,63.7,64.7],["cli",0,0,64.7,65.7],["tus,",0,0,65.7,67.7],["Al",1,0,68.7,69.7],["tís",0,0,69.7,70.7],["si",0,0,70.7,71.7],["mi",0,0,71.7,72.7],["do",1,0,72.7,74.7],["num",0,0,74.7,75.7],["De",1,0,75.7,76.7],["i,",0,0,76.7,78.7],["Fons",1,1,80.2,81.2],["vi",1,0,81.2,83.2],["vus,",0,0,83.2,85.2],["i",1,0,85.2,87.2],["gnis,",0,0,87.2,89.2],["cá",1,0,89.2,90.2],["ri",0,0,90.2,91.2],["tas,",0,0,91.2,93.2],["Et",1,0,94.2,96.2],["spi",1,0,96.2,97.2],["ri",0,0,97.2,99.2],["tá",0,0,99.2,100.2],["lis",0,0,100.2,103.2],["únc",1,0,103.2,104.2],["ti",0,0,104.2,105.2],["o.",0,0,105.2,107.2],["3. Tu",1,1,109.4,110.4],["sep",1,0,110.4,111.4],["ti",0,0,111.4,113.4],["fór",0,0,113.4,114.4],["mis",0,0,114.4,116.4],["mú",1,0,116.4,117.4],["ne",0,0,117.4,118.4],["re,",0,0,118.4,120.4],["Dí",1,0,121.4,122.4],["gi",0,0,122.4,123.4],["tus",0,0,123.4,124.4],["pa",1,0,124.4,125.4],["tér",0,0,125.4,126.4],["næ",0,0,126.4,128.4],["déx",1,0,128.4,129.4],["te",0,0,129.4,130.4],["ræ,",0,0,130.4,132.4],["Tu",1,1,133.9,134.9],["ri",1,0,134.9,136.9],["te",0,0,136.9,138.9],["pro",1,0,138.9,140.9],["mís",0,0,140.9,142.9],["sum",0,0,142.9,143.9],["Pa",1,0,143.9,144.9],["tris,",0,0,144.9,146.9],["Ser",1,0,147.9,149.9],["mó",0,0,149.9,150.9],["ne",0,0,150.9,152.9],["di",1,0,152.9,153.9],["tans",0,0,153.9,156.9],["gút",1,0,156.9,157.9],["tu",0,0,157.9,158.9],["ra.",0,0,158.9,160.9],["4. Ac",1,1,163.1,164.1],["cén",0,0,164.1,165.1],["de",0,0,165.1,167.1],["lu",1,0,167.1,168.1],["men",0,0,168.1,170.1],["sén",1,0,170.1,171.1],["si",0,0,171.1,172.1],["bus,",0,0,172.1,174.1],["In",1,0,175.1,176.1],["fún",0,0,176.1,177.1],["de",0,0,177.1,178.1],["a",1,0,178.1,179.1],["mó",0,0,179.1,180.1],["rem",0,0,180.1,182.1],["cór",1,0,182.1,183.1],["di",0,0,183.1,184.1],["bus,",0,0,184.1,186.1],["In",1,1,187.6,188.6],["fír",0,0,188.6,190.6],["ma",0,0,190.6,192.6],["nos",1,0,192.6,194.6],["tri",0,0,194.6,196.6],["cór",1,0,196.6,197.6],["po",0,0,197.6,198.6],["ris",0,0,198.6,200.6],["Vir",1,0,201.6,203.6],["tú",0,0,203.6,204.6],["te",0,0,204.6,206.6],["fir",1,0,206.6,207.6],["mans",0,0,207.6,210.6],["pér",1,0,210.6,211.6],["pe",0,0,211.6,212.6],["ti.",0,0,212.6,214.6],["5. Hos",1,1,216.8,217.8],["tem",0,0,217.8,218.8],["re",1,0,218.8,220.8],["pél",0,0,220.8,221.8],["las",0,0,221.8,223.8],["lón",1,0,223.8,224.8],["gi",0,0,224.8,225.8],["us,",0,0,225.8,227.8],["Pa",1,0,228.8,229.8],["cém",0,0,229.8,230.8],["que",0,0,230.8,231.8],["do",1,0,231.8,232.8],["nes",0,0,232.8,234.8],["pró",1,0,234.8,235.8],["ti",0,0,235.8,236.8],["nus:",0,0,236.8,238.8],["Duc",1,1,240.3,241.3],["tó",0,0,241.3,243.3],["re",0,0,243.3,245.3],["sic",1,0,245.3,247.3],["te",1,0,247.3,249.3],["prǽ",1,0,249.3,250.3],["vi",0,0,250.3,251.3],["o,",0,0,251.3,253.3],["Vi",1,0,254.3,256.3],["té",0,0,256.3,257.3],["mus",0,0,257.3,259.3],["om",1,0,259.3,260.3],["ne",0,0,260.3,263.3],["nó",1,0,263.3,264.3],["xi",0,0,264.3,265.3],["um.",0,0,265.3,267.3],["6. Per",1,1,269.5,270.5],["te",1,0,270.5,271.5],["sci",1,0,271.5,273.5],["á",0,0,273.5,274.5],["mus",0,0,274.5,276.5],["da",1,0,276.5,277.5],["Pa",1,0,277.5,278.5],["trem,",0,0,278.5,280.5],["Nos",1,0,281.5,282.5],["cá",0,0,282.5,283.5],["mus",0,0,283.5,284.5],["at",1,0,284.5,285.5],["que",0,0,285.5,287.5],["Fí",1,0,287.5,288.5],["li",0,0,288.5,289.5],["um,",0,0,289.5,291.5],["Te",1,1,293.0,294.0],["que",0,0,294.0,295.0],["u",1,0,295.0,296.0],["tri",0,0,296.0,298.0],["ús",0,0,298.0,300.0],["que",0,0,300.0,302.0],["Spí",1,0,302.0,303.0],["ri",0,0,303.0,304.0],["tum",0,0,304.0,306.0],["Cre",1,0,307.0,309.0],["dá",0,0,309.0,310.0],["mus",0,0,310.0,312.0],["om",1,0,312.0,313.0],["ni",0,0,313.0,316.0],["tém",1,0,316.0,317.0],["po",0,0,317.0,318.0],["re.",0,0,318.0,320.0],["7. De",1,1,322.2,323.2],["o",0,0,323.2,324.2],["Pa",1,0,324.2,326.2],["tri",0,0,326.2,327.2],["sit",1,0,327.2,329.2],["gló",1,0,329.2,330.2],["ri",0,0,330.2,331.2],["a,",0,0,331.2,333.2],["Et",1,0,334.2,335.2],["Fí",1,0,335.2,336.2],["li",0,0,336.2,337.2],["o,",0,0,337.2,338.2],["qui",1,0,338.2,339.2],["a",1,0,339.2,340.2],["mór",1,0,340.2,341.2],["tu",0,0,341.2,342.2],["is",0,0,342.2,344.2],["Sur",1,1,345.7,346.7],["ré",0,0,346.7,348.7],["xit,",0,0,348.7,350.7],["ac",1,0,350.7,352.7],["Pa",1,0,352.7,354.7],["rá",0,0,354.7,355.7],["cli",0,0,355.7,356.7],["to,",0,0,356.7,358.7],["In",1,0,359.7,361.7],["sæ",1,0,361.7,362.7],["cu",0,0,362.7,364.7],["ló",0,0,364.7,365.7],["rum",0,0,365.7,368.7],["sǽ",1,0,368.7,369.7],["cu",0,0,369.7,370.7],["la.",0,0,370.7,372.7],["A",1,1,374.9,377.9],["men.",0,0,377.9,383.4]],"mel":[[4.0,1.0,63],[5.0,1.0,65],[6.0,1.0,63],[7.0,1.0,61],[8.0,1.0,63],[9.0,1.0,65],[10.0,1.0,63],[11.0,1.0,68],[12.0,1.0,70],[13.0,2.0,68],[16.0,1.0,68],[17.0,1.0,63],[18.0,1.0,65],[19.0,1.0,68],[20.0,1.0,70],[21.0,1.0,68],[22.0,1.0,70],[23.0,1.0,72],[24.0,2.0,70],[27.5,1.0,68],[28.5,1.0,70],[29.5,1.0,72],[30.5,1.0,68],[31.5,1.0,67],[32.5,1.0,65],[33.5,1.0,63],[34.5,1.0,68],[35.5,1.0,70],[36.5,1.0,63],[37.5,1.0,65],[38.5,2.0,68],[41.5,1.0,67],[42.5,1.0,68],[43.5,1.0,65],[44.5,1.0,63],[45.5,1.0,61],[46.5,1.0,65],[47.5,1.0,65],[48.5,1.0,67],[49.5,1.0,65],[50.5,1.0,63],[51.5,1.0,61],[52.5,2.0,63],[56.7,1.0,63],[57.7,1.0,65],[58.7,1.0,63],[59.7,1.0,61],[60.7,1.0,63],[61.7,1.0,65],[62.7,1.0,63],[63.7,1.0,68],[64.7,1.0,70],[65.7,2.0,68],[68.7,1.0,68],[69.7,1.0,63],[70.7,1.0,65],[71.7,1.0,68],[72.7,1.0,70],[73.7,1.0,68],[74.7,1.0,70],[75.7,1.0,72],[76.7,2.0,70],[80.2,1.0,68],[81.2,1.0,70],[82.2,1.0,72],[83.2,1.0,68],[84.2,1.0,67],[85.2,1.0,65],[86.2,1.0,63],[87.2,1.0,68],[88.2,1.0,70],[89.2,1.0,63],[90.2,1.0,65],[91.2,2.0,68],[94.2,1.0,67],[95.2,1.0,68],[96.2,1.0,65],[97.2,1.0,63],[98.2,1.0,61],[99.2,1.0,65],[100.2,1.0,65],[101.2,1.0,67],[102.2,1.0,65],[103.2,1.0,63],[104.2,1.0,61],[105.2,2.0,63],[109.4,1.0,63],[110.4,1.0,65],[111.4,1.0,63],[112.4,1.0,61],[113.4,1.0,63],[114.4,1.0,65],[115.4,1.0,63],[116.4,1.0,68],[117.4,1.0,70],[118.4,2.0,68],[121.4,1.0,68],[122.4,1.0,68],[123.4,1.0,63],[124.4,1.0,65],[125.4,1.0,68],[126.4,1.0,70],[127.4,1.0,68],[128.4,1.0,70],[129.4,1.0,72],[130.4,2.0,70],[133.9,1.0,68],[134.9,1.0,70],[135.9,1.0,72],[136.9,1.0,68],[137.9,1.0,67],[138.9,1.0,65],[139.9,1.0,63],[140.9,1.0,68],[141.9,1.0,70],[142.9,1.0,63],[143.9,1.0,65],[144.9,2.0,68],[147.9,1.0,67],[148.9,1.0,68],[149.9,1.0,65],[150.9,1.0,63],[151.9,1.0,61],[152.9,1.0,65],[153.9,1.0,65],[154.9,1.0,67],[155.9,1.0,65],[156.9,1.0,63],[157.9,1.0,61],[158.9,2.0,63],[163.1,1.0,63],[164.1,1.0,65],[165.1,1.0,63],[166.1,1.0,61],[167.1,1.0,63],[168.1,1.0,65],[169.1,1.0,63],[170.1,1.0,68],[171.1,1.0,70],[172.1,2.0,68],[175.1,1.0,68],[176.1,1.0,63],[177.1,1.0,65],[178.1,1.0,65],[179.1,1.0,68],[180.1,1.0,70],[181.1,1.0,68],[182.1,1.0,70],[183.1,1.0,72],[184.1,2.0,70],[187.6,1.0,68],[188.6,1.0,70],[189.6,1.0,72],[190.6,1.0,68],[191.6,1.0,67],[192.6,1.0,65],[193.6,1.0,63],[194.6,1.0,68],[195.6,1.0,70],[196.6,1.0,63],[197.6,1.0,65],[198.6,2.0,68],[201.6,1.0,67],[202.6,1.0,68],[203.6,1.0,65],[204.6,1.0,63],[205.6,1.0,61],[206.6,1.0,65],[207.6,1.0,65],[208.6,1.0,67],[209.6,1.0,65],[210.6,1.0,63],[211.6,1.0,61],[212.6,2.0,63],[216.8,1.0,63],[217.8,1.0,65],[218.8,1.0,63],[219.8,1.0,61],[220.8,1.0,63],[221.8,1.0,65],[222.8,1.0,63],[223.8,1.0,68],[224.8,1.0,70],[225.8,2.0,68],[228.8,1.0,68],[229.8,1.0,63],[230.8,1.0,65],[231.8,1.0,68],[232.8,1.0,70],[233.8,1.0,68],[234.8,1.0,70],[235.8,1.0,72],[236.8,2.0,70],[240.3,1.0,68],[241.3,1.0,70],[242.3,1.0,72],[243.3,1.0,68],[244.3,1.0,67],[245.3,1.0,65],[246.3,1.0,63],[247.3,1.0,68],[248.3,1.0,70],[249.3,1.0,63],[250.3,1.0,65],[251.3,2.0,68],[254.3,1.0,67],[255.3,1.0,68],[256.3,1.0,65],[257.3,1.0,63],[258.3,1.0,61],[259.3,1.0,65],[260.3,1.0,65],[261.3,1.0,67],[262.3,1.0,65],[263.3,1.0,63],[264.3,1.0,61],[265.3,2.0,63],[269.5,1.0,63],[270.5,1.0,65],[271.5,1.0,63],[272.5,1.0,61],[273.5,1.0,63],[274.5,1.0,65],[275.5,1.0,63],[276.5,1.0,68],[277.5,1.0,70],[278.5,2.0,68],[281.5,1.0,68],[282.5,1.0,63],[283.5,1.0,65],[284.5,1.0,68],[285.5,1.0,70],[286.5,1.0,68],[287.5,1.0,70],[288.5,1.0,72],[289.5,2.0,70],[293.0,1.0,68],[294.0,1.0,70],[295.0,1.0,72],[296.0,1.0,68],[297.0,1.0,67],[298.0,1.0,65],[299.0,1.0,63],[300.0,1.0,68],[301.0,1.0,70],[302.0,1.0,63],[303.0,1.0,65],[304.0,2.0,68],[307.0,1.0,67],[308.0,1.0,68],[309.0,1.0,65],[310.0,1.0,63],[311.0,1.0,61],[312.0,1.0,65],[313.0,1.0,65],[314.0,1.0,67],[315.0,1.0,65],[316.0,1.0,63],[317.0,1.0,61],[318.0,2.0,63],[322.2,1.0,63],[323.2,1.0,65],[324.2,1.0,63],[325.2,1.0,61],[326.2,1.0,63],[327.2,1.0,65],[328.2,1.0,63],[329.2,1.0,68],[330.2,1.0,70],[331.2,2.0,68],[334.2,1.0,68],[335.2,1.0,63],[336.2,1.0,65],[337.2,1.0,68],[338.2,1.0,70],[339.2,1.0,68],[340.2,1.0,70],[341.2,1.0,72],[342.2,2.0,70],[345.7,1.0,68],[346.7,1.0,70],[347.7,1.0,72],[348.7,1.0,68],[349.7,1.0,67],[350.7,1.0,65],[351.7,1.0,63],[352.7,1.0,68],[353.7,1.0,70],[354.7,1.0,63],[355.7,1.0,65],[356.7,2.0,68],[359.7,1.0,67],[360.7,1.0,68],[361.7,1.0,65],[362.7,1.0,63],[363.7,1.0,61],[364.7,1.0,65],[365.7,1.0,65],[366.7,1.0,67],[367.7,1.0,65],[368.7,1.0,63],[369.7,1.0,61],[370.7,2.0,63],[374.9,1.0,63],[375.9,1.0,65],[376.9,1.0,63],[377.9,2.0,61],[379.9,3.5,63]],"chords":[[0.0,4.0,39,[51,55,58]],[4.0,4.0,39,[51,55,58]],[8.0,3.0,39,[51,55,58]],[11.0,5.0,44,[51,56,60]],[16.0,3.0,44,[51,56,60]],[19.0,3.0,44,[51,56,60]],[22.0,5.5,39,[55,58,63]],[27.5,3.0,44,[56,60,63]],[30.5,4.0,44,[51,56,60]],[34.5,3.0,44,[51,56,60]],[37.5,4.0,41,[53,56,60]],[41.5,3.0,41,[53,56,60]],[44.5,3.0,49,[49,53,56]],[47.5,3.0,49,[49,53,56]],[50.5,6.2,51,[51,55,58]],[56.7,4.0,51,[51,55,58]],[60.7,3.0,51,[51,55,58]],[63.7,5.0,44,[51,56,60]],[68.7,3.0,44,[51,56,60]],[71.7,3.0,44,[51,56,60]],[74.7,5.5,39,[55,58,63]],[80.2,3.0,44,[56,60,63]],[83.2,4.0,44,[51,56,60]],[87.2,3.0,44,[51,56,60]],[90.2,4.0,41,[53,56,60]],[94.2,3.0,41,[53,56,60]],[97.2,3.0,49,[49,53,56]],[100.2,3.0,49,[49,53,56]],[103.2,6.2,51,[51,55,58]],[109.4,4.0,51,[51,55,58]],[113.4,3.0,51,[51,55,58]],[116.4,5.0,44,[51,56,60]],[121.4,3.0,44,[51,56,60]],[124.4,4.0,41,[53,56,60]],[128.4,5.5,46,[53,58,61]],[133.9,3.0,41,[53,56,60]],[136.9,4.0,41,[53,56,60]],[140.9,3.0,44,[51,56,60]],[143.9,4.0,41,[53,56,60]],[147.9,3.0,41,[53,56,60]],[150.9,3.0,49,[49,53,56]],[153.9,3.0,49,[49,53,56]],[156.9,6.2,51,[51,55,58]],[163.1,4.0,51,[51,55,58]],[167.1,3.0,51,[51,55,58]],[170.1,5.0,44,[51,56,60]],[175.1,3.0,44,[51,56,60]],[178.1,4.0,41,[53,56,60]],[182.1,5.5,46,[53,58,61]],[187.6,3.0,41,[53,56,60]],[190.6,4.0,41,[53,56,60]],[194.6,3.0,44,[51,56,60]],[197.6,4.0,41,[53,56,60]],[201.6,3.0,41,[53,56,60]],[204.6,3.0,49,[49,53,56]],[207.6,3.0,49,[49,53,56]],[210.6,6.2,51,[51,55,58]],[216.8,4.0,51,[51,55,58]],[220.8,3.0,51,[51,55,58]],[223.8,5.0,44,[51,56,60]],[228.8,3.0,44,[51,56,60]],[231.8,3.0,44,[51,56,60]],[234.8,5.5,39,[55,58,63]],[240.3,3.0,44,[56,60,63]],[243.3,4.0,44,[51,56,60]],[247.3,3.0,44,[51,56,60]],[250.3,4.0,41,[53,56,60]],[254.3,3.0,41,[53,56,60]],[257.3,3.0,49,[49,53,56]],[260.3,3.0,49,[49,53,56]],[263.3,6.2,51,[51,55,58]],[269.5,4.0,51,[51,55,58]],[273.5,3.0,51,[51,55,58]],[276.5,5.0,44,[51,56,60]],[281.5,3.0,44,[51,56,60]],[284.5,3.0,44,[51,56,60]],[287.5,5.5,39,[55,58,63]],[293.0,3.0,44,[56,60,63]],[296.0,4.0,44,[51,56,60]],[300.0,3.0,44,[51,56,60]],[303.0,4.0,41,[53,56,60]],[307.0,3.0,41,[53,56,60]],[310.0,3.0,49,[49,53,56]],[313.0,3.0,49,[49,53,56]],[316.0,6.2,51,[51,55,58]],[322.2,4.0,51,[51,55,58]],[326.2,3.0,51,[51,55,58]],[329.2,5.0,44,[51,56,60]],[334.2,3.0,44,[51,56,60]],[337.2,3.0,44,[51,56,60]],[340.2,5.5,39,[55,58,63]],[345.7,3.0,44,[56,60,63]],[348.7,4.0,44,[51,56,60]],[352.7,3.0,44,[51,56,60]],[355.7,4.0,41,[53,56,60]],[359.7,3.0,41,[53,56,60]],[362.7,3.0,49,[49,53,56]],[365.7,3.0,49,[49,53,56]],[368.7,6.2,51,[51,55,58]],[374.9,3.0,51,[51,55,58]],[377.9,8.0,51,[51,55,58]]],"end":384.4,"intro":4.0}];</script>
+  <script>window.CJ_DATA = [{"id":"kyrie","group":"Missa","title":"Kyrie (Missa Orbis Factor)","when":"Ato penitencial da Missa","rec":{"mp3":"https://upload.wikimedia.org/wikipedia/commons/transcoded/b/ba/Kyrie_XI.ogg/Kyrie_XI.ogg.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/b/ba/Kyrie_XI.ogg","page":"https://commons.wikimedia.org/wiki/File:Kyrie_XI.ogg","by":"Paterm","lic":["CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR"],"note":""},"la":["Kyrie, eleison.\nKyrie, eleison.\nKyrie, eleison.","Christe, eleison.\nChriste, eleison.\nChriste, eleison.","Kyrie, eleison.\nKyrie, eleison.\nKyrie, eleison."],"pt":["Senhor, tende piedade de nós.\nSenhor, tende piedade de nós.\nSenhor, tende piedade de nós.","Cristo, tende piedade de nós.\nCristo, tende piedade de nós.\nCristo, tende piedade de nós.","Senhor, tende piedade de nós.\nSenhor, tende piedade de nós.\nSenhor, tende piedade de nós."]},{"id":"pater","group":"Missa","title":"Pater Noster (Pai Nosso)","when":"Rito da comunhão","rec":{"mp3":"https://upload.wikimedia.org/wikipedia/commons/transcoded/a/af/Schola_Gregoriana-Pater_Noster.ogg/Schola_Gregoriana-Pater_Noster.ogg.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/a/af/Schola_Gregoriana-Pater_Noster.ogg","page":"https://commons.wikimedia.org/wiki/File:Schola_Gregoriana-Pater_Noster.ogg","by":"Schola Gregoriana do Seminário Palotino de Ołtarzew (Polônia), regência do Pe. Dariusz Smolarek","lic":["CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR"],"note":""},"la":["Pater noster, qui es in caelis,\nsanctificetur nomen tuum.\nAdveniat regnum tuum.\nFiat voluntas tua, sicut in caelo et in terra.","Panem nostrum quotidianum da nobis hodie,\net dimitte nobis debita nostra,\nsicut et nos dimittimus debitoribus nostris.\nEt ne nos inducas in tentationem,\nsed libera nos a malo."],"pt":["Pai nosso, que estais nos céus,\nsantificado seja o vosso nome.\nVenha a nós o vosso reino.\nSeja feita a vossa vontade, assim na terra como no céu.","O pão nosso de cada dia nos dai hoje,\nperdoai-nos as nossas ofensas,\nassim como nós perdoamos a quem nos tem ofendido.\nE não nos deixeis cair em tentação,\nmas livrai-nos do mal."]},{"id":"salve","group":"Nossa Senhora","title":"Salve Regina (Salve Rainha)","when":"Depois das Completas e no fim do terço","rec":{"mp3":"https://upload.wikimedia.org/wikipedia/commons/transcoded/4/46/Petits_Chanteurs_de_Passy_-_Salve_Regina_de_Hermann_Contract.ogg/Petits_Chanteurs_de_Passy_-_Salve_Regina_de_Hermann_Contract.ogg.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/4/46/Petits_Chanteurs_de_Passy_-_Salve_Regina_de_Hermann_Contract.ogg","page":"https://commons.wikimedia.org/wiki/File:Petits_Chanteurs_de_Passy_-_Salve_Regina_de_Hermann_Contract.ogg","by":"Les Petits Chanteurs de Passy","lic":["CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR"],"note":"Esta gravação usa a melodia solene da Salve Rainha, mais longa e enfeitada."},"la":["Salve, Regina, mater misericordiae,\nvita, dulcedo, et spes nostra, salve.","Ad te clamamus, exsules filii Hevae.\nAd te suspiramus, gementes et flentes\nin hac lacrimarum valle.","Eia ergo, advocata nostra,\nillos tuos misericordes oculos ad nos converte.\nEt Iesum, benedictum fructum ventris tui,\nnobis post hoc exsilium ostende.","O clemens, o pia, o dulcis Virgo Maria."],"pt":["Salve, Rainha, mãe de misericórdia,\nvida, doçura e esperança nossa, salve!","A vós bradamos, os degredados filhos de Eva.\nA vós suspiramos, gemendo e chorando\nneste vale de lágrimas.","Eia, pois, advogada nossa,\nesses vossos olhos misericordiosos a nós volvei.\nE depois deste desterro mostrai-nos Jesus,\nbendito fruto do vosso ventre.","Ó clemente, ó piedosa, ó doce sempre Virgem Maria."]},{"id":"avemaria","group":"Nossa Senhora","title":"Ave Maria","when":"Festas de Nossa Senhora e oração pessoal","rec":{"mp3":"https://upload.wikimedia.org/wikipedia/commons/transcoded/2/23/Schola_Gregoriana-Ave_Maria.ogg/Schola_Gregoriana-Ave_Maria.ogg.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/2/23/Schola_Gregoriana-Ave_Maria.ogg","page":"https://commons.wikimedia.org/wiki/File:Schola_Gregoriana-Ave_Maria.ogg","by":"Schola Gregoriana do Seminário Palotino de Ołtarzew (Polônia), regência do Pe. Dariusz Smolarek","lic":["CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR"],"note":""},"la":["Ave Maria, gratia plena, Dominus tecum.\nBenedicta tu in mulieribus,\net benedictus fructus ventris tui, Iesus.","Sancta Maria, Mater Dei,\nora pro nobis peccatoribus,\nnunc et in hora mortis nostrae. Amen."],"pt":["Ave Maria, cheia de graça, o Senhor é convosco.\nBendita sois vós entre as mulheres,\ne bendito é o fruto do vosso ventre, Jesus.","Santa Maria, Mãe de Deus,\nrogai por nós, pecadores,\nagora e na hora da nossa morte. Amém."]},{"id":"alma","group":"Nossa Senhora","title":"Alma Redemptoris Mater","when":"Do Advento até 2 de fevereiro","rec":{"mp3":"https://upload.wikimedia.org/wikipedia/commons/transcoded/9/90/Alma_Redemptoris_Mater.ogg/Alma_Redemptoris_Mater.ogg.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/9/90/Alma_Redemptoris_Mater.ogg","page":"https://commons.wikimedia.org/wiki/File:Alma_Redemptoris_Mater.ogg","by":"Rick Dechance","lic":["CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR"],"note":""},"la":["Alma Redemptoris Mater, quae pervia caeli porta manes,\net stella maris, succurre cadenti,\nsurgere qui curat, populo.","Tu quae genuisti, natura mirante, tuum sanctum Genitorem,\nVirgo prius ac posterius,\nGabrielis ab ore sumens illud Ave,\npeccatorum miserere."],"pt":["Santa Mãe do Redentor, porta do céu sempre aberta,\nestrela do mar, socorrei o povo\nque cai e procura levantar-se.","Vós que gerastes, para espanto da natureza, o vosso santo Criador,\nVirgem antes e depois do parto,\nque ouvistes da boca de Gabriel aquele Ave,\ntende piedade de nós, pecadores."]},{"id":"regina","group":"Nossa Senhora","title":"Regina Caeli (Rainha do Céu)","when":"Tempo da Páscoa","rec":{"mp3":"https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c9/Regina_Caeli.wav/Regina_Caeli.wav.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c9/Regina_Caeli.wav/Regina_Caeli.wav.ogg","page":"https://commons.wikimedia.org/wiki/File:Regina_Caeli.wav","by":"Ferdinando Traversa","lic":["CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR"],"note":""},"la":["Regina caeli, laetare, alleluia.\nQuia quem meruisti portare, alleluia,\nresurrexit, sicut dixit, alleluia.\nOra pro nobis Deum, alleluia."],"pt":["Rainha do céu, alegrai-vos, aleluia.\nPorque aquele que merecestes trazer em vosso seio, aleluia,\nressuscitou como disse, aleluia.\nRogai a Deus por nós, aleluia."]},{"id":"ladainha","group":"Nossa Senhora","title":"Ladainha de Nossa Senhora (Pirenópolis, Goiás)","when":"Novenas e festas de Nossa Senhora","rec":{"mp3":"https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6c/Piren%C3%B3polis_-_Novena_do_Divino_-_Ladainha.ogg/Piren%C3%B3polis_-_Novena_do_Divino_-_Ladainha.ogg.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/6/6c/Piren%C3%B3polis_-_Novena_do_Divino_-_Ladainha.ogg","page":"https://commons.wikimedia.org/wiki/File:Piren%C3%B3polis_-_Novena_do_Divino_-_Ladainha.ogg","by":"Coro e Orquestra Nossa Senhora do Rosário, Pirenópolis (GO), Novena do Divino de 2007","lic":["CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR"],"note":"Gravação brasileira, com coro e orquestra, de uma ladainha antiga de autor desconhecido. Ela pode cantar as invocações numa ordem um pouco diferente da letra abaixo."},"la":["Kyrie, eleison. Christe, eleison. Kyrie, eleison.\nChriste, audi nos. Christe, exaudi nos.","Pater de caelis, Deus, miserere nobis.\nFili, Redemptor mundi, Deus, miserere nobis.\nSpiritus Sancte, Deus, miserere nobis.\nSancta Trinitas, unus Deus, miserere nobis.","Sancta Maria, ora pro nobis.\nSancta Dei Genitrix, ora pro nobis.\nSancta Virgo virginum, ora pro nobis.\nMater Christi, ora pro nobis.\nMater purissima, ora pro nobis.\nMater amabilis, ora pro nobis.\nVirgo prudentissima, ora pro nobis.\nVirgo fidelis, ora pro nobis.","Speculum iustitiae, ora pro nobis.\nSedes sapientiae, ora pro nobis.\nRosa mystica, ora pro nobis.\nTurris Davidica, ora pro nobis.\nDomus aurea, ora pro nobis.\nFoederis arca, ora pro nobis.\nIanua caeli, ora pro nobis.\nStella matutina, ora pro nobis.","Salus infirmorum, ora pro nobis.\nRefugium peccatorum, ora pro nobis.\nConsolatrix afflictorum, ora pro nobis.\nAuxilium christianorum, ora pro nobis.\nRegina angelorum, ora pro nobis.\nRegina sanctorum omnium, ora pro nobis.\nRegina pacis, ora pro nobis.","Agnus Dei, qui tollis peccata mundi, parce nobis, Domine.\nAgnus Dei, qui tollis peccata mundi, exaudi nos, Domine.\nAgnus Dei, qui tollis peccata mundi, miserere nobis."],"pt":["Senhor, tende piedade de nós. Cristo, tende piedade de nós. Senhor, tende piedade de nós.\nCristo, ouvi-nos. Cristo, atendei-nos.","Deus Pai do céu, tende piedade de nós.\nDeus Filho, Redentor do mundo, tende piedade de nós.\nDeus Espírito Santo, tende piedade de nós.\nSantíssima Trindade, que sois um só Deus, tende piedade de nós.","Santa Maria, rogai por nós.\nSanta Mãe de Deus, rogai por nós.\nSanta Virgem das virgens, rogai por nós.\nMãe de Cristo, rogai por nós.\nMãe puríssima, rogai por nós.\nMãe amável, rogai por nós.\nVirgem prudentíssima, rogai por nós.\nVirgem fiel, rogai por nós.","Espelho de justiça, rogai por nós.\nSede da sabedoria, rogai por nós.\nRosa mística, rogai por nós.\nTorre de Davi, rogai por nós.\nCasa de ouro, rogai por nós.\nArca da aliança, rogai por nós.\nPorta do céu, rogai por nós.\nEstrela da manhã, rogai por nós.","Saúde dos enfermos, rogai por nós.\nRefúgio dos pecadores, rogai por nós.\nConsoladora dos aflitos, rogai por nós.\nAuxílio dos cristãos, rogai por nós.\nRainha dos anjos, rogai por nós.\nRainha de todos os santos, rogai por nós.\nRainha da paz, rogai por nós.","Cordeiro de Deus, que tirais o pecado do mundo, perdoai-nos, Senhor.\nCordeiro de Deus, que tirais o pecado do mundo, ouvi-nos, Senhor.\nCordeiro de Deus, que tirais o pecado do mundo, tende piedade de nós."]},{"id":"pange","group":"Eucaristia","title":"Pange Lingua","when":"Quinta-feira Santa e procissão do Santíssimo","rec":{"mp3":"https://upload.wikimedia.org/wikipedia/commons/transcoded/0/01/Pange_Lingua_Latin_in_Latin.ogg/Pange_Lingua_Latin_in_Latin.ogg.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/0/01/Pange_Lingua_Latin_in_Latin.ogg","page":"https://commons.wikimedia.org/wiki/File:Pange_Lingua_Latin_in_Latin.ogg","by":"Gareth Hughes","lic":["CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR"],"note":""},"la":["Pange, lingua, gloriosi\nCorporis mysterium,\nSanguinisque pretiosi,\nquem in mundi pretium\nfructus ventris generosi\nRex effudit gentium.","Nobis datus, nobis natus\nex intacta Virgine,\net in mundo conversatus,\nsparso verbi semine,\nsui moras incolatus\nmiro clausit ordine.","In supremae nocte cenae\nrecumbens cum fratribus,\nobservata lege plene\ncibis in legalibus,\ncibum turbae duodenae\nse dat suis manibus.","Verbum caro, panem verum\nverbo carnem efficit:\nfitque sanguis Christi merum,\net si sensus deficit,\nad firmandum cor sincerum\nsola fides sufficit.","Tantum ergo Sacramentum\nveneremur cernui:\net antiquum documentum\nnovo cedat ritui:\npraestet fides supplementum\nsensuum defectui.","Genitori, Genitoque\nlaus et iubilatio,\nsalus, honor, virtus quoque\nsit et benedictio:\nprocedenti ab utroque\ncompar sit laudatio. Amen."],"pt":["Canta, ó língua, o mistério\ndo Corpo glorioso\ne do Sangue precioso\nque, para resgatar o mundo,\no Rei dos povos, fruto de um ventre nobre,\nderramou.","Dado a nós, nascido para nós\nda Virgem intocada,\nviveu neste mundo\nespalhando a semente da Palavra,\ne terminou sua morada entre nós\nde um modo admirável.","Na noite da última ceia,\nà mesa com os irmãos,\ndepois de cumprir a Lei\ncom as comidas prescritas,\naos doze ele se dá\ncomo alimento, com as próprias mãos.","O Verbo feito carne, com sua palavra,\nfaz do pão verdadeiro a sua carne,\ne o vinho se torna o Sangue de Cristo.\nSe os sentidos não alcançam,\npara firmar o coração sincero\nbasta a fé.","Tão grande Sacramento\nadoremos, inclinados,\ne a antiga lei\nceda lugar ao novo rito.\nQue a fé supra\no que falta aos sentidos.","Ao Pai e ao Filho\nlouvor e júbilo,\nsalvação, honra e poder\ne também bênção.\nE ao que procede de ambos\nigual louvor. Amém."]},{"id":"tantum","group":"Eucaristia","title":"Tantum Ergo","when":"Adoração e bênção do Santíssimo","rec":{"mp3":"https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7f/Tantum_Ergo_I_Gregorian.ogg/Tantum_Ergo_I_Gregorian.ogg.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/7/7f/Tantum_Ergo_I_Gregorian.ogg","page":"https://commons.wikimedia.org/wiki/File:Tantum_Ergo_I_Gregorian.ogg","by":"Gareth Hughes (recorte de Richardprins)","lic":["CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR"],"note":""},"la":["Tantum ergo Sacramentum\nveneremur cernui:\net antiquum documentum\nnovo cedat ritui:\npraestet fides supplementum\nsensuum defectui.","Genitori, Genitoque\nlaus et iubilatio,\nsalus, honor, virtus quoque\nsit et benedictio:\nprocedenti ab utroque\ncompar sit laudatio. Amen."],"pt":["Tão grande Sacramento\nadoremos, inclinados,\ne a antiga lei\nceda lugar ao novo rito.\nQue a fé supra\no que falta aos sentidos.","Ao Pai e ao Filho\nlouvor e júbilo,\nsalvação, honra e poder\ne também bênção.\nE ao que procede de ambos\nigual louvor. Amém."]},{"id":"venicreator","group":"Espírito Santo","title":"Veni Creator Spiritus","when":"Pentecostes, Crisma e começo de encontros","rec":{"mp3":"https://upload.wikimedia.org/wikipedia/commons/transcoded/0/01/Veni.creator.spiritus.ogg/Veni.creator.spiritus.ogg.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/0/01/Veni.creator.spiritus.ogg","page":"https://commons.wikimedia.org/wiki/File:Veni.creator.spiritus.ogg","by":"Membeth","lic":["Domínio público",""],"note":"Gravação curta: canta só a primeira estrofe."},"la":["Veni, Creator Spiritus,\nmentes tuorum visita,\nimple superna gratia\nquae tu creasti pectora.","Qui diceris Paraclitus,\naltissimi donum Dei,\nfons vivus, ignis, caritas,\net spiritalis unctio.","Accende lumen sensibus,\ninfunde amorem cordibus,\ninfirma nostri corporis\nvirtute firmans perpeti.","Deo Patri sit gloria,\net Filio, qui a mortuis\nsurrexit, ac Paraclito,\nin saeculorum saecula. Amen."],"pt":["Vinde, Espírito Criador,\nvisitai as almas dos vossos,\nenchei da graça do alto\nos corações que criastes.","Vós sois chamado o Consolador,\ndom do Deus altíssimo,\nfonte viva, fogo, caridade\ne unção espiritual.","Acendei a luz em nossos sentidos,\nderramai o amor em nossos corações,\ne a fraqueza do nosso corpo\nfortalecei com vigor sem fim.","Glória a Deus Pai,\ne ao Filho, que dos mortos\nressuscitou, e ao Consolador,\npelos séculos dos séculos. Amém."]},{"id":"venisancte","group":"Espírito Santo","title":"Veni Sancte Spiritus","when":"Sequência da Missa de Pentecostes","rec":{"mp3":"https://upload.wikimedia.org/wikipedia/commons/transcoded/9/96/Veni.sancte.spiritus.ogg/Veni.sancte.spiritus.ogg.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/9/96/Veni.sancte.spiritus.ogg","page":"https://commons.wikimedia.org/wiki/File:Veni.sancte.spiritus.ogg","by":"Membeth","lic":["Domínio público",""],"note":""},"la":["Veni, Sancte Spiritus,\net emitte caelitus\nlucis tuae radium.","Veni, pater pauperum,\nveni, dator munerum,\nveni, lumen cordium.","Consolator optime,\ndulcis hospes animae,\ndulce refrigerium.","In labore requies,\nin aestu temperies,\nin fletu solatium.","O lux beatissima,\nreple cordis intima\ntuorum fidelium.","Sine tuo numine\nnihil est in homine,\nnihil est innoxium.","Lava quod est sordidum,\nriga quod est aridum,\nsana quod est saucium.","Flecte quod est rigidum,\nfove quod est frigidum,\nrege quod est devium.","Da tuis fidelibus,\nin te confidentibus,\nsacrum septenarium.","Da virtutis meritum,\nda salutis exitum,\nda perenne gaudium. Amen. Alleluia."],"pt":["Vinde, Espírito Santo,\ne enviai do céu\num raio da vossa luz.","Vinde, pai dos pobres,\nvinde, doador dos dons,\nvinde, luz dos corações.","Consolador perfeito,\ndoce hóspede da alma,\ndoce alívio.","No trabalho, descanso;\nno calor, frescor;\nno pranto, consolo.","Ó luz felicíssima,\nenchei o mais íntimo do coração\ndos vossos fiéis.","Sem a vossa força\nnada há no ser humano,\nnada há de inocente.","Lavai o que está sujo,\nregai o que está seco,\ncurai o que está ferido.","Dobrai o que está duro,\naquecei o que está frio,\nguiai o que está desviado.","Dai aos vossos fiéis,\nque em vós confiam,\nos sete dons sagrados.","Dai o mérito da virtude,\ndai o fim da salvação,\ndai a alegria eterna. Amém. Aleluia."]},{"id":"rorate","group":"Advento e Natal","title":"Rorate Caeli (Introito)","when":"4º domingo do Advento","rec":{"mp3":"https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4f/Rorate.ogg/Rorate.ogg.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/4/4f/Rorate.ogg","page":"https://commons.wikimedia.org/wiki/File:Rorate.ogg","by":"Membeth","lic":["Domínio público",""],"note":""},"la":["Rorate, caeli, desuper,\net nubes pluant iustum:\naperiatur terra,\net germinet Salvatorem.","Caeli enarrant gloriam Dei:\net opera manuum eius annuntiat firmamentum."],"pt":["Céus, derramai lá do alto o orvalho,\ne as nuvens chovam o Justo;\nabra-se a terra\ne faça brotar o Salvador.","Os céus proclamam a glória de Deus,\ne o firmamento anuncia a obra de suas mãos."]},{"id":"puerest","group":"Advento e Natal","title":"Puer Natus Est (Introito)","when":"Missa do dia de Natal","rec":{"mp3":"https://upload.wikimedia.org/wikipedia/commons/transcoded/4/44/Puer.natus.est.ogg/Puer.natus.est.ogg.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/4/44/Puer.natus.est.ogg","page":"https://commons.wikimedia.org/wiki/File:Puer.natus.est.ogg","by":"Membeth","lic":["Domínio público",""],"note":""},"la":["Puer natus est nobis,\net filius datus est nobis:\ncuius imperium super humerum eius:\net vocabitur nomen eius,\nmagni consilii Angelus.","Cantate Domino canticum novum:\nquia mirabilia fecit."],"pt":["Um menino nasceu para nós,\num filho nos foi dado;\no poder repousa sobre os seus ombros,\ne o seu nome será\nMensageiro do grande conselho.","Cantai ao Senhor um canto novo,\nporque ele fez maravilhas."]},{"id":"ecce","group":"Quaresma e Páscoa","title":"Ecce Lignum Crucis","when":"Sexta-feira Santa, adoração da Cruz","rec":{"mp3":"https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ea/Ecce.lignum.Crucis.ogg/Ecce.lignum.Crucis.ogg.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/e/ea/Ecce.lignum.Crucis.ogg","page":"https://commons.wikimedia.org/wiki/File:Ecce.lignum.Crucis.ogg","by":"Membeth","lic":["Domínio público",""],"note":""},"la":["Ecce lignum Crucis,\nin quo salus mundi pependit.","Venite, adoremus."],"pt":["Eis o lenho da Cruz,\ndo qual pendeu a salvação do mundo.","Vinde, adoremos."]},{"id":"crux","group":"Quaresma e Páscoa","title":"Crux Fidelis","when":"Sexta-feira Santa, adoração da Cruz","rec":{"mp3":"https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f8/Crux_fidelis_%28Graduale_1974%29.ogg/Crux_fidelis_%28Graduale_1974%29.ogg.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/f/f8/Crux_fidelis_%28Graduale_1974%29.ogg","page":"https://commons.wikimedia.org/wiki/File:Crux_fidelis_%28Graduale_1974%29.ogg","by":"Adabo60ge","lic":["CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR"],"note":"Gravação curta: canta o começo do hino."},"la":["Crux fidelis, inter omnes\narbor una nobilis:\nnulla silva talem profert,\nfronde, flore, germine.","Dulce lignum, dulces clavos,\ndulce pondus sustinet."],"pt":["Cruz fiel, entre todas\na única árvore nobre:\nnenhuma floresta produz outra igual\nem folhas, flores e frutos.","Doce lenho, doces cravos,\nque sustentam tão doce peso."]},{"id":"victimae","group":"Quaresma e Páscoa","title":"Victimae Paschali Laudes","when":"Sequência da Missa de Páscoa","rec":{"mp3":"https://upload.wikimedia.org/wikipedia/commons/transcoded/2/24/Ostersequenz.ogg/Ostersequenz.ogg.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/2/24/Ostersequenz.ogg","page":"https://commons.wikimedia.org/wiki/File:Ostersequenz.ogg","by":"Membeth","lic":["Domínio público",""],"note":""},"la":["Victimae paschali laudes\nimmolent Christiani.","Agnus redemit oves:\nChristus innocens Patri\nreconciliavit peccatores.","Mors et vita duello\nconflixere mirando:\ndux vitae mortuus,\nregnat vivus.","Dic nobis, Maria,\nquid vidisti in via?","Sepulcrum Christi viventis,\net gloriam vidi resurgentis:","Angelicos testes,\nsudarium et vestes.","Surrexit Christus spes mea:\npraecedet suos in Galilaeam.","Scimus Christum surrexisse\na mortuis vere:\ntu nobis, victor Rex, miserere. Amen. Alleluia."],"pt":["À Vítima pascal\nofereçam os cristãos sacrifícios de louvor.","O Cordeiro resgatou as ovelhas;\nCristo, o inocente,\nreconciliou os pecadores com o Pai.","A morte e a vida travaram\num duelo admirável:\no Senhor da vida estava morto,\ne agora vivo reina.","Dize-nos, Maria,\no que viste no caminho?","Vi o sepulcro de Cristo vivo\ne a glória do Ressuscitado.","Vi os anjos, testemunhas,\no sudário e as vestes.","Ressuscitou Cristo, minha esperança;\nele vos precede na Galileia.","Sabemos que Cristo ressuscitou\nverdadeiramente dos mortos.\nTu, Rei vitorioso, tem piedade de nós. Amém. Aleluia."]}];</script>
   <script>
-/* Cantando Junto — núcleo: monta o arranjo a partir da melodia e dos acordes
-   e grava arquivo MIDI. Funciona no navegador e no Node. */
-(function (root) {
-  // instrumentos: 0 voz (coro), 1 flauta, 2 órgão, 3 cordas, 4 violoncelo (baixo), 5 harpa
-  const GM = [52, 73, 19, 48, 42, 46];
-  const INST_NAMES = ['Coro (melodia)', 'Flauta', 'Órgão', 'Cordas', 'Violoncelo', 'Harpa'];
-
-  function expand(ch, opts) {
-    opts = opts || {};
-    const melody = opts.melody !== false;
-    const ev = []; // [t, d, inst, note, vel]
-    if (melody) {
-      for (const [t, d, n] of ch.mel) {
-        ev.push([t, d, 0, n, 92]);
-        ev.push([t, d, 1, n, 50]);
-      }
-    } else {
-      // só uma nota de referência no começo, para dar o tom
-      const f = ch.mel[0];
-      ev.push([1.0, 2.6, 1, f[2], 48]);
-    }
-    if (melody) {
-      const f = ch.mel[0];
-      ev.push([1.0, 2.6, 1, f[2], 40]);
-    }
-    ch.chords.forEach(([t, d, bass, v], i) => {
-      for (const n of v) ev.push([t, d, 2, n, 46]);
-      for (const n of v) ev.push([t, d, 3, n + 12, 38]);
-      ev.push([t, d, 3, bass + 12, 36]);
-      ev.push([t, d, 4, bass, 66]);
-      if (d >= 2 || i === 0 || i === ch.chords.length - 1) {
-        const arp = [bass + 12, v[0], v[1], v[2], v[0] + 12];
-        arp.forEach((n, k) => ev.push([t + k * 0.22, Math.min(4, d + 1), 5, n, 42 - k * 2]));
-      }
-    });
-    ev.sort((a, b) => a[0] - b[0] || a[2] - b[2]);
-    return ev;
-  }
-
-  // ---------------------------------------------------------------- MIDI
-  function vlq(n) {
-    const b = [n & 0x7f];
-    while ((n >>= 7)) b.unshift((n & 0x7f) | 0x80);
-    return b;
-  }
-  function utf8(s) {
-    if (typeof TextEncoder !== 'undefined') return Array.from(new TextEncoder().encode(s));
-    const e = unescape(encodeURIComponent(s)); const a = [];
-    for (let i = 0; i < e.length; i++) a.push(e.charCodeAt(i));
-    return a;
-  }
-  function track(events) { // events: [tick, bytes[]]
-    events.sort((a, b) => a[0] - b[0] || (a[2] || 0) - (b[2] || 0));
-    const out = [];
-    let last = 0;
-    for (const e of events) {
-      out.push(...vlq(Math.max(0, e[0] - last)), ...e[1]);
-      last = e[0];
-    }
-    out.push(0, 0xff, 0x2f, 0);
-    const len = out.length;
-    return [0x4d, 0x54, 0x72, 0x6b, (len >>> 24) & 255, (len >>> 16) & 255, (len >>> 8) & 255, len & 255, ...out];
-  }
-  function toMidi(ch, opts) {
-    opts = opts || {};
-    const spu = opts.secPerUnit || 0.36;
-    const PPQ = 480, TPU = 240; // unidade = colcheia
-    const ev = expand(ch, opts);
-    const tk = u => Math.round(u * TPU);
-    const tracks = [];
-    const usq = Math.round(spu * 2 * 1e6);
-    const title = utf8(ch.title);
-    const copy = utf8('Canto gregoriano (domínio público). Arranjo: Cantando Junto — Bom Dia, Graças a Deus');
-    tracks.push(track([
-      [0, [0xff, 0x03, ...vlq(title.length), ...title]],
-      [0, [0xff, 0x01, ...vlq(copy.length), ...copy]],
-      [0, [0xff, 0x51, 0x03, (usq >> 16) & 255, (usq >> 8) & 255, usq & 255]],
-      [0, [0xff, 0x58, 0x04, 2, 3, 24, 8]],
-    ]));
-    for (let inst = 0; inst < 6; inst++) {
-      const ch_ = inst; // canal = instrumento
-      const name = utf8(INST_NAMES[inst]);
-      const list = [
-        [0, [0xff, 0x03, ...vlq(name.length), ...name]],
-        [0, [0xc0 | ch_, GM[inst]]],
-        [0, [0xb0 | ch_, 7, [100, 70, 80, 72, 92, 76][inst]]],
-        [0, [0xb0 | ch_, 10, [64, 70, 56, 76, 52, 44][inst]]],
-        [0, [0xb0 | ch_, 91, 70]],
-      ];
-      for (const [t, d, i, n, v] of ev) {
-        if (i !== inst) continue;
-        const a = tk(t), b = Math.max(a + 1, tk(t + d) - (inst <= 1 ? 6 : 2));
-        list.push([a, [0x90 | ch_, n, v], 1]);
-        list.push([b, [0x80 | ch_, n, 0], 0]);
-      }
-      if (inst === 0 && opts.melody !== false) {
-        // letra (eventos de letra, para tocadores que mostram a letra)
-        for (const s of ch.syl) {
-          const txt = utf8((s[1] ? ' ' : '') + s[0]);
-          list.push([tk(s[3]), [0xff, 0x05, ...vlq(txt.length), ...txt], 2]);
-        }
-      }
-      tracks.push(track(list));
-    }
-    const head = [0x4d, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 1, 0, tracks.length, (PPQ >> 8) & 255, PPQ & 255];
-    const bytes = head.concat(...tracks);
-    return new Uint8Array(bytes);
-  }
-
-  const api = { expand, toMidi, GM, INST_NAMES };
-  if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  else root.CJCore = api;
-})(typeof window !== 'undefined' ? window : globalThis);
-
-  </script>
-  <script>
-/* Cantando Junto — tocador (som gerado no navegador) e letra que acompanha */
 (function () {
+  'use strict';
   const DATA = window.CJ_DATA || [];
-  const Core = window.CJCore;
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const mtof = n => 440 * Math.pow(2, (n - 69) / 12);
-
-  // ------------------------------------------------------------ som
-  class Engine {
-    constructor() {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      this.ctx = new AC();
-      const c = this.ctx;
-      this.master = c.createGain(); this.master.gain.value = 0.8;
-      const comp = c.createDynamicsCompressor();
-      comp.threshold.value = -16; comp.ratio.value = 3; comp.attack.value = 0.01; comp.release.value = 0.25;
-      this.master.connect(comp); comp.connect(c.destination);
-      this.dry = c.createGain(); this.dry.gain.value = 0.82; this.dry.connect(this.master);
-      this.wet = c.createGain(); this.wet.gain.value = 0.42; this.wet.connect(this.master);
-      this.rev = c.createConvolver(); this.rev.buffer = this.impulse(3.4, 2.6); this.rev.connect(this.wet);
-      this.bus = [];
-      const lp = [3600, 4200, 5200, 2600, 1100, 6000];
-      const vol = [0.34, 0.16, 0.12, 0.10, 0.22, 0.22];
-      for (let i = 0; i < 6; i++) {
-        const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp[i]; f.Q.value = 0.5;
-        const g = c.createGain(); g.gain.value = vol[i];
-        f.connect(g); g.connect(this.dry); g.connect(this.rev);
-        this.bus.push(f);
-      }
-      this.organWave = c.createPeriodicWave(new Float32Array([0, 1, 0.55, 0.22, 0.32, 0.05, 0.12, 0.02, 0.15]), new Float32Array(9));
-      this.mono = [this.makeVoice(), this.makeFlute()];
-      this.active = new Set();
-    }
-    impulse(sec, decay) {
-      const c = this.ctx, len = Math.floor(c.sampleRate * sec), b = c.createBuffer(2, len, c.sampleRate);
-      for (let ch = 0; ch < 2; ch++) {
-        const d = b.getChannelData(ch);
-        for (let i = 0; i < len; i++) {
-          const x = i / len;
-          d[i] = (Math.random() * 2 - 1) * Math.pow(1 - x, decay) * (i < 300 ? i / 300 : 1);
-        }
-      }
-      return b;
-    }
-    makeVoice() { // coro "aah": dois osciladores e filtros de formante
-      const c = this.ctx;
-      const env = c.createGain(); env.gain.value = 0;
-      const sum = c.createGain(); sum.gain.value = 1;
-      const forms = [[730, 1, 7], [1100, 0.55, 9], [2650, 0.22, 11], [350, 0.35, 3]];
-      for (const [f, g, q] of forms) {
-        const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q;
-        const gg = c.createGain(); gg.gain.value = g * 3;
-        sum.connect(bp); bp.connect(gg); gg.connect(env);
-      }
-      const oscs = [];
-      for (const det of [-8, 7, 0]) {
-        const o = c.createOscillator(); o.type = det === 0 ? 'triangle' : 'sawtooth'; o.detune.value = det;
-        const g = c.createGain(); g.gain.value = det === 0 ? 0.6 : 0.35;
-        o.connect(g); g.connect(sum); o.start(); oscs.push(o);
-      }
-      const lfo = c.createOscillator(); lfo.frequency.value = 5.2;
-      const lg = c.createGain(); lg.gain.value = 11;
-      lfo.connect(lg); oscs.forEach(o => lg.connect(o.detune)); lfo.start();
-      env.connect(this.bus[0]);
-      return { oscs, env, peak: 0.9 };
-    }
-    makeFlute() {
-      const c = this.ctx;
-      const env = c.createGain(); env.gain.value = 0;
-      const oscs = [];
-      for (const [type, g] of [['sine', 0.8], ['triangle', 0.25]]) {
-        const o = c.createOscillator(); o.type = type;
-        const gg = c.createGain(); gg.gain.value = g;
-        o.connect(gg); gg.connect(env); o.start(); oscs.push(o);
-      }
-      const lfo = c.createOscillator(); lfo.frequency.value = 4.8;
-      const lg = c.createGain(); lg.gain.value = 7;
-      lfo.connect(lg); oscs.forEach(o => lg.connect(o.detune)); lfo.start();
-      env.connect(this.bus[1]);
-      return { oscs, env, peak: 0.8 };
-    }
-    monoNote(i, t, dur, note, vel, legatoFromPrev, gapAfter) {
-      const v = this.mono[i], g = v.env.gain, f = mtof(note);
-      const pk = v.peak * (vel / 100);
-      v.oscs.forEach(o => {
-        o.frequency.cancelScheduledValues(t);
-        if (legatoFromPrev) o.frequency.setTargetAtTime(f, t, 0.018);
-        else o.frequency.setValueAtTime(f, t);
-      });
-      if (legatoFromPrev) {
-        g.setTargetAtTime(pk * 0.72, t, 0.012);
-        g.setTargetAtTime(pk, t + 0.04, 0.03);
-      } else {
-        g.setTargetAtTime(pk, t, 0.035);
-      }
-      if (gapAfter) g.setTargetAtTime(0, t + dur - 0.03, 0.06);
-    }
-    polyNote(i, t, dur, note, vel) {
-      const c = this.ctx, f = mtof(note), a = vel / 127;
-      const env = c.createGain(); env.gain.value = 0;
-      const nodes = [];
-      let stopAt;
-      if (i === 2) { // órgão
-        const o = c.createOscillator(); o.setPeriodicWave(this.organWave); o.frequency.value = f; o.connect(env); nodes.push(o);
-        env.gain.setValueAtTime(0, t); env.gain.linearRampToValueAtTime(a, t + 0.06);
-        env.gain.setValueAtTime(a, t + dur); env.gain.linearRampToValueAtTime(0, t + dur + 0.3);
-        stopAt = t + dur + 0.35;
-      } else if (i === 3) { // cordas
-        for (const det of [-7, 6]) {
-          const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = det; o.connect(env); nodes.push(o);
-        }
-        env.gain.setValueAtTime(0, t); env.gain.linearRampToValueAtTime(a * 0.5, t + 0.45);
-        env.gain.setValueAtTime(a * 0.5, t + dur); env.gain.linearRampToValueAtTime(0, t + dur + 0.9);
-        stopAt = t + dur + 1.0;
-      } else if (i === 4) { // violoncelo
-        const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.connect(env); nodes.push(o);
-        const o2 = c.createOscillator(); o2.type = 'sine'; o2.frequency.value = f; o2.connect(env); nodes.push(o2);
-        env.gain.setValueAtTime(0, t); env.gain.linearRampToValueAtTime(a * 0.6, t + 0.12);
-        env.gain.setValueAtTime(a * 0.6, t + dur); env.gain.linearRampToValueAtTime(0, t + dur + 0.5);
-        stopAt = t + dur + 0.55;
-      } else { // harpa
-        const o = c.createOscillator(); o.type = 'triangle'; o.frequency.value = f; o.connect(env); nodes.push(o);
-        const o2 = c.createOscillator(); o2.type = 'sine'; o2.frequency.value = f * 2;
-        const g2 = c.createGain(); g2.gain.value = 0.25; o2.connect(g2); g2.connect(env); nodes.push(o2);
-        env.gain.setValueAtTime(0, t); env.gain.linearRampToValueAtTime(a, t + 0.004);
-        env.gain.exponentialRampToValueAtTime(0.0008, t + 2.6);
-        stopAt = t + 2.7;
-      }
-      env.connect(this.bus[i]);
-      nodes.forEach(o => { o.start(t); o.stop(stopAt); });
-      const rec = { env, nodes, stopAt };
-      this.active.add(rec);
-      nodes[0].onended = () => { this.active.delete(rec); try { env.disconnect(); } catch (e) {} };
-    }
-    silence() {
-      const now = this.ctx.currentTime;
-      for (const v of this.mono) { v.env.gain.cancelScheduledValues(now); v.env.gain.setTargetAtTime(0, now, 0.04); v.oscs.forEach(o => o.frequency.cancelScheduledValues(now)); }
-      for (const r of this.active) {
-        try { r.env.gain.cancelScheduledValues(now); r.env.gain.setTargetAtTime(0, now, 0.05); r.nodes.forEach(o => o.stop(now + 0.3)); } catch (e) {}
-      }
-      this.active.clear();
-    }
-    setVolume(v) { this.master.gain.setTargetAtTime(v, this.ctx.currentTime, 0.05); }
-  }
-
-
-  // ------------------------------------------------------------ gravações cantadas (Wikimedia Commons, licenças livres)
-  const C = 'https://upload.wikimedia.org/wikipedia/commons/';
-  const BYSA3 = ['CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR'];
-  const BYSA4 = ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR'];
-  const PD = ['Domínio público', ''];
-  const REC = {
-    alma: { mp3: C + 'transcoded/9/90/Alma_Redemptoris_Mater.ogg/Alma_Redemptoris_Mater.ogg.mp3', ogg: C + '9/90/Alma_Redemptoris_Mater.ogg',
-      by: 'Rick Dechance', lic: BYSA3, page: 'https://commons.wikimedia.org/wiki/File:Alma_Redemptoris_Mater.ogg', note: '' },
-    salve: { mp3: C + 'transcoded/4/46/Petits_Chanteurs_de_Passy_-_Salve_Regina_de_Hermann_Contract.ogg/Petits_Chanteurs_de_Passy_-_Salve_Regina_de_Hermann_Contract.ogg.mp3', ogg: C + '4/46/Petits_Chanteurs_de_Passy_-_Salve_Regina_de_Hermann_Contract.ogg',
-      by: 'Les Petits Chanteurs de Passy', lic: BYSA3, page: 'https://commons.wikimedia.org/wiki/File:Petits_Chanteurs_de_Passy_-_Salve_Regina_de_Hermann_Contract.ogg',
-      note: 'Esta gravação usa a melodia solene da Salve Rainha, mais longa e enfeitada que a melodia simples da letra acima.' },
-    avemaria: { mp3: C + 'transcoded/2/23/Schola_Gregoriana-Ave_Maria.ogg/Schola_Gregoriana-Ave_Maria.ogg.mp3', ogg: C + '2/23/Schola_Gregoriana-Ave_Maria.ogg',
-      by: 'Schola Gregoriana do Seminário Palotino de Ołtarzew (Polônia), regência do Pe. Dariusz Smolarek', lic: BYSA3, page: 'https://commons.wikimedia.org/wiki/File:Schola_Gregoriana-Ave_Maria.ogg', note: '' },
-    regina: { mp3: C + 'transcoded/c/c9/Regina_Caeli.wav/Regina_Caeli.wav.mp3', ogg: C + 'transcoded/c/c9/Regina_Caeli.wav/Regina_Caeli.wav.ogg',
-      by: 'Ferdinando Traversa', lic: BYSA4, page: 'https://commons.wikimedia.org/wiki/File:Regina_Caeli.wav', note: '' },
-    tantum: { mp3: C + 'transcoded/7/7f/Tantum_Ergo_I_Gregorian.ogg/Tantum_Ergo_I_Gregorian.ogg.mp3', ogg: C + '7/7f/Tantum_Ergo_I_Gregorian.ogg',
-      by: 'Gareth Hughes (recorte de Richardprins)', lic: BYSA3, page: 'https://commons.wikimedia.org/wiki/File:Tantum_Ergo_I_Gregorian.ogg', note: '' },
-    venicreator: { mp3: C + 'transcoded/0/01/Veni.creator.spiritus.ogg/Veni.creator.spiritus.ogg.mp3', ogg: C + '0/01/Veni.creator.spiritus.ogg',
-      by: 'Membeth', lic: PD, page: 'https://commons.wikimedia.org/wiki/File:Veni.creator.spiritus.ogg', note: 'Gravação curta: só o começo do hino.' }
-  };
   const IN_ARTIFACT = !!(window.claude && typeof window.claude.use === 'function');
-  function showRec(c) {
-    const box = $('cjRec'); if (!box) return;
-    const a = $('cjAudio'); const r = REC[c.id];
+  let cur = null;
+
+  function renderList() {
+    const groups = [];
+    DATA.forEach(c => { let g = groups.find(x => x.name === c.group); if (!g) groups.push(g = { name: c.group, items: [] }); g.items.push(c); });
+    $('cjList').innerHTML = groups.map(g => `<div class="cj-group"><div class="cj-gname">${esc(g.name)}</div>${g.items.map(c =>
+      `<button type="button" class="cj-item" data-id="${c.id}"><strong>${esc(c.title)}</strong><span>${esc(c.when)}</span></button>`).join('')}</div>`).join('');
+  }
+  function choose(id) {
+    const c = DATA.find(x => x.id === id); if (!c) return;
+    const a = $('cjAudio');
     try { a.pause(); } catch (e) {}
+    cur = c;
+    document.querySelectorAll('.cj-item').forEach(b => b.classList.toggle('active', b.dataset.id === id));
+    $('cjTitle').textContent = c.title;
+    $('cjWhen').textContent = c.when;
+    $('cjLyrics').innerHTML = c.la.map((la, i) => `<div class="cj-st"><div class="cj-la" lang="la">${esc(la)}</div><div class="cj-pt">${esc(c.pt[i] || '')}</div></div>`).join('');
+    const r = c.rec;
     a.removeAttribute('src'); a.innerHTML = '';
-    if (!r) { box.hidden = true; try { a.load(); } catch (e) {} return; }
-    box.hidden = false;
     let note = r.note || '';
     if (IN_ARTIFACT) {
       a.hidden = true;
@@ -2626,204 +2335,10 @@
     }
     $('cjRecNote').textContent = note;
     const lic = r.lic[1] ? '<a href="' + r.lic[1] + '" target="_blank" rel="noopener">' + esc(r.lic[0]) + '</a>' : esc(r.lic[0]);
-    $('cjRecCredit').innerHTML = 'Gravação: ' + esc(r.by) + '. Licença: ' + lic + '. Fonte: <a href="' + r.page + '" target="_blank" rel="noopener">Wikimedia Commons</a>. Sem alterações. A gravação é separada do arranjo do Cantando Junto e precisa de internet.';
-  }
-
-  // ------------------------------------------------------------ tocador
-  const st = { cur: null, eng: null, playing: false, ev: [], evi: 0, t0: 0, off: 0, spu: 0.36, speed: 1, melody: true, timer: null, raf: 0, si: -1, vol: 0.8 };
-  const BASE_SPU = 0.36;
-
-  function prepare() {
-    st.ev = Core.expand(st.cur, { melody: st.melody });
-    // marca ligadura (legato) nas vozes de uma nota só
-    const lastEnd = [-1, -1];
-    const monoIdx = [[], []];
-    st.ev.forEach((e, k) => { if (e[2] <= 1) monoIdx[e[2]].push(k); });
-    for (const m of [0, 1]) {
-      const list = monoIdx[m];
-      list.forEach((k, j) => {
-        const e = st.ev[k];
-        const prev = j > 0 ? st.ev[list[j - 1]] : null;
-        const next = j < list.length - 1 ? st.ev[list[j + 1]] : null;
-        e.leg = !!(prev && Math.abs(prev[0] + prev[1] - e[0]) < 0.05);
-        e.gap = !(next && Math.abs(e[0] + e[1] - next[0]) < 0.05);
-      });
-    }
-  }
-  function u2s(u) { return st.t0 + (u - st.off) * st.spu; }
-  function nowU() { return st.eng ? st.off + (st.eng.ctx.currentTime - st.t0) / st.spu : st.off; }
-
-  function tick() {
-    const ctx = st.eng.ctx, horizon = ctx.currentTime + 0.35;
-    while (st.evi < st.ev.length) {
-      const e = st.ev[st.evi];
-      const ts = u2s(e[0]);
-      if (ts > horizon) break;
-      st.evi++;
-      if (e[0] + e[1] < st.off) continue;
-      const start = Math.max(ts, ctx.currentTime + 0.02);
-      const dur = Math.max(0.05, u2s(e[0] + e[1]) - start);
-      if (e[2] <= 1) st.eng.monoNote(e[2], start, dur, e[3], e[4], e.leg && ts >= ctx.currentTime, e.gap);
-      else if (e[2] === 5 && e[0] < st.off - 0.1) continue;
-      else st.eng.polyNote(e[2], start, dur, e[3], e[4]);
-    }
-    if (nowU() > st.cur.end) { stop(true); }
-  }
-
-  function play(fromU) {
-    if (!st.cur) return;
-    if (!st.eng) {
-      try { st.eng = new Engine(); } catch (e) { msg('Não consegui ligar o som neste navegador.'); return; }
-      st.eng.setVolume(st.vol);
-    }
-    if (st.eng.ctx.state === 'suspended') st.eng.ctx.resume();
-    st.eng.silence();
-    prepare();
-    st.spu = BASE_SPU / st.speed;
-    st.off = Math.max(0, fromU == null ? st.off : fromU);
-    st.t0 = st.eng.ctx.currentTime + 0.12;
-    st.evi = 0;
-    while (st.evi < st.ev.length && st.ev[st.evi][0] + st.ev[st.evi][1] < st.off) st.evi++;
-    // volta um pouco para pegar acordes que já estão soando
-    let k = st.evi; while (k > 0 && st.ev[k - 1][0] + 6 > st.off) k--; st.evi = k;
-    st.playing = true;
-    try { const au = $('cjAudio'); au && !au.paused && au.pause(); } catch (e) {}
-    clearInterval(st.timer); st.timer = setInterval(tick, 40); tick();
-    cancelAnimationFrame(st.raf); st.raf = requestAnimationFrame(draw);
-    $('cjPlay').textContent = '⏸ Pausar';
-    $('cjPlay').setAttribute('aria-label', 'Pausar');
-  }
-  function pause() {
-    if (!st.playing) return;
-    st.off = nowU();
-    st.playing = false;
-    clearInterval(st.timer);
-    st.eng && st.eng.silence();
-    $('cjPlay').textContent = '▶ Continuar';
-  }
-  function stop(ended) {
-    st.playing = false; clearInterval(st.timer);
-    st.eng && st.eng.silence();
-    st.off = 0;
-    $('cjPlay').textContent = '▶ Tocar';
-    if (ended) { (st.spans || []).forEach(x => { x.classList.remove('on'); x.classList.add('sung'); }); st.si = -1; $('cjBar').style.width = '100%'; msg('Fim do canto. Amém!'); }
-  }
-
-  // ------------------------------------------------------------ letra
-  function renderLyrics() {
-    const ch = st.cur;
-    let html = '<p class="cj-line">', word = false;
-    ch.syl.forEach((s, i) => {
-      if (s[2]) { if (word) html += '</span>'; word = false; html += '</p><p class="cj-line">'; }
-      if (s[1]) { if (word) html += '</span> '; html += '<span class="cj-w">'; word = true; }
-      html += `<span class="cj-s" data-i="${i}">${esc(s[0])}</span>`;
-    });
-    if (word) html += '</span>';
-    html += '</p>';
-    $('cjLyrics').innerHTML = html;
-    st.spans = Array.from($('cjLyrics').querySelectorAll('.cj-s'));
-    st.si = -1;
-  }
-  function paint(idx, p, all) {
-    const sp = st.spans || [];
-    if (all) { sp.forEach(s => { s.classList.remove('on', 'sung'); s.style.removeProperty('--p'); }); st.si = -1; return; }
-    if (idx !== st.si) {
-      sp.forEach((s, k) => { s.classList.toggle('sung', k < idx); s.classList.toggle('on', k === idx); if (k !== idx) s.style.removeProperty('--p'); });
-      st.si = idx;
-      const el = sp[idx];
-      if (el) {
-        const box = $('cjLyrics'), line = el.parentElement.closest('.cj-line') || el;
-        const top = line.offsetTop - box.clientHeight * 0.35;
-        box.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-      }
-    }
-    if (sp[idx]) sp[idx].style.setProperty('--p', Math.round(p * 100) + '%');
-  }
-  function draw() {
-    if (!st.playing) return;
-    const u = nowU(), syl = st.cur.syl;
-    let i = Math.max(0, st.si);
-    if (i >= syl.length || syl[i][3] > u) i = 0;
-    while (i < syl.length - 1 && syl[i + 1][3] <= u) i++;
-    if (u < syl[0][3]) { paint(-1, 0, true); }
-    else {
-      const s = syl[i];
-      const p = Math.min(1, Math.max(0, (u - s[3]) / Math.max(0.3, s[4] - s[3])));
-      paint(i, p);
-    }
-    const tot = st.cur.end;
-    $('cjBar').style.width = Math.min(100, u / tot * 100) + '%';
-    $('cjTime').textContent = fmt(u * st.spu) + ' / ' + fmt(tot * st.spu);
-    st.raf = requestAnimationFrame(draw);
-  }
-  const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-  function msg(t) { $('cjMsg').textContent = t || ''; }
-
-  // ------------------------------------------------------------ lista e escolha
-  function renderList() {
-    const groups = [];
-    DATA.forEach(c => { let g = groups.find(x => x.name === c.group); if (!g) groups.push(g = { name: c.group, items: [] }); g.items.push(c); });
-    $('cjList').innerHTML = groups.map(g => `<div class="cj-group"><div class="cj-gname">${esc(g.name)}</div>${g.items.map(c =>
-      `<button type="button" class="cj-item" data-id="${c.id}"><strong>${esc(c.title)}${REC[c.id] ? '<span class="cj-mic" title="Tem gravação cantada">🎤</span>' : ''}</strong><span>${esc(c.when)}</span></button>`).join('')}</div>`).join('');
-  }
-  function choose(id, autoplay) {
-    const c = DATA.find(x => x.id === id); if (!c) return;
-    if (st.playing) stop();
-    st.cur = c; st.off = 0;
-    document.querySelectorAll('.cj-item').forEach(b => b.classList.toggle('active', b.dataset.id === id));
-    $('cjTitle').textContent = c.title;
-    $('cjWhen').textContent = c.when;
-    $('cjTr').textContent = c.tr;
-    $('cjSrc').textContent = 'Melodia: canto gregoriano em domínio público' + (c.src.book ? ' (' + c.src.book + ')' : '') + (c.src.mode ? ', modo ' + c.src.mode : '') + '. Arranjo com coro, flauta, órgão, cordas, violoncelo e harpa.';
-    showRec(c);
-    $('cjBar').style.width = '0%';
-    $('cjTime').textContent = '0:00 / ' + fmt(c.end * BASE_SPU / st.speed);
-    msg('');
-    renderLyrics();
+    $('cjRecCredit').innerHTML = 'Gravação: ' + esc(r.by) + '. Licença: ' + lic + '. Fonte: <a href="' + r.page + '" target="_blank" rel="noopener">Wikimedia Commons</a>, sem alterações. Letra em domínio público; tradução feita para este app.';
     try { localStorage.setItem('cj_last', id); } catch (e) {}
-    if (autoplay) play(0);
-    if (window.innerWidth < 900 && st.ready) { const m = document.querySelector('.cj-main'); m && m.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    if (window.innerWidth < 900 && choose.ready) { const m = document.querySelector('.cj-main'); m && m.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   }
-
-  function crc32(b) {
-    let c, crc = 0xffffffff;
-    for (let i = 0; i < b.length; i++) {
-      c = (crc ^ b[i]) & 0xff;
-      for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xedb88320 : c >>> 1;
-      crc = (crc >>> 8) ^ c;
-    }
-    return (crc ^ 0xffffffff) >>> 0;
-  }
-  function zipOne(name, data) { // zip simples (sem compressão) com um arquivo
-    const nm = Array.from(new TextEncoder().encode(name));
-    const crc = crc32(data), n = data.length;
-    const u16 = v => [v & 255, (v >>> 8) & 255], u32 = v => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
-    const local = [0x50, 0x4b, 3, 4, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(n), ...u32(n), ...u16(nm.length), ...u16(0), ...nm];
-    const central = [0x50, 0x4b, 1, 2, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(n), ...u32(n), ...u16(nm.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(0), ...nm];
-    const off = local.length + n;
-    const end = [0x50, 0x4b, 5, 6, ...u16(0), ...u16(0), ...u16(1), ...u16(1), ...u32(central.length), ...u32(off), ...u16(0)];
-    const out = new Uint8Array(off + central.length + end.length);
-    out.set(local, 0); out.set(data, local.length); out.set(central, off); out.set(end, off + central.length);
-    return out;
-  }
-  async function downloadMidi() {
-    if (!st.cur) return;
-    const bytes = Core.toMidi(st.cur, { melody: true, secPerUnit: BASE_SPU / st.speed });
-    const base = st.cur.title.replace(/[^\wÀ-ú ()-]+/g, '').trim();
-    let dl = null;
-    try { if (window.claude && window.claude.use) dl = await window.claude.use('downloads'); } catch (e) { dl = null; }
-    if (dl) {
-      try { await dl.save({ filename: base + ' (MIDI).zip', data: zipOne(base + '.mid', bytes) }); msg('MIDI salvo dentro de um arquivo .zip.'); }
-      catch (e) { msg(e && e.code === 'declined' ? 'Download cancelado.' : 'Não deu para baixar aqui. Os MIDIs também estão no seu Google Drive.'); }
-      return;
-    }
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([bytes], { type: 'audio/midi' }));
-    a.download = base + '.mid';
-    document.body.appendChild(a); a.click(); a.remove();
-    msg('Se o arquivo não baixou, os MIDIs também estão no seu Google Drive, na pasta Cantando Junto - MIDI.');
-  }
-
   function quickLinks() {
     const home = $('tab-frases'); if (!home || $('cjQuick')) return;
     const box = document.createElement('div'); box.id = 'cjQuick'; box.className = 'cj-quick';
@@ -2840,36 +2355,19 @@
     if (!$('cjList')) return;
     quickLinks();
     renderList();
-    $('cjList').addEventListener('click', e => { const b = e.target.closest('.cj-item'); if (b) choose(b.dataset.id, false); });
-    $('cjPlay').addEventListener('click', () => { st.playing ? pause() : play(); });
-    const au = $('cjAudio');
-    if (au) {
-      au.addEventListener('play', () => { if (st.playing) pause(); });
-      au.addEventListener('error', e => { const t = e.target; if (t !== au && t !== au.lastElementChild) return; if (st.cur && REC[st.cur.id]) $('cjRecNote').textContent = 'Não consegui carregar a gravação. Confira se há internet e tente de novo.'; }, true);
-    }
-    $('cjRestart').addEventListener('click', () => { paint(-1, 0, true); play(0); });
-    $('cjLyrics').addEventListener('click', e => {
-      const s = e.target.closest('.cj-s'); if (!s || !st.cur) return;
-      const i = +s.dataset.i; play(Math.max(0, st.cur.syl[i][3] - 0.5));
-    });
-    $('cjSpeed').addEventListener('change', e => {
-      const u = nowU(); st.speed = +e.target.value;
-      if (st.playing) play(u); else $('cjTime').textContent = fmt(st.off * BASE_SPU / st.speed) + ' / ' + fmt(st.cur.end * BASE_SPU / st.speed);
-    });
-    $('cjMelody').addEventListener('change', e => { st.melody = !e.target.checked; if (st.playing) play(nowU()); });
-    $('cjVol').addEventListener('input', e => { st.vol = +e.target.value; st.eng && st.eng.setVolume(st.vol); });
-    $('cjMidi').addEventListener('click', downloadMidi);
-    $('cjTrBtn').addEventListener('click', () => { const t = $('cjTrBox'); const open = t.hasAttribute('hidden'); open ? t.removeAttribute('hidden') : t.setAttribute('hidden', ''); $('cjTrBtn').textContent = open ? 'Esconder tradução' : 'Ver tradução'; });
-    document.addEventListener('keydown', e => {
-      const panel = $('tab-cantos'); if (!panel || !panel.classList.contains('active')) return;
-      if (e.code === 'Space' && !/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)) { e.preventDefault(); st.playing ? pause() : play(); }
-    });
-    // pausa ao sair da aba
-    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => { if (b.dataset.tab !== 'cantos') pause(); }));
+    $('cjList').addEventListener('click', e => { const b = e.target.closest('.cj-item'); if (b) choose(b.dataset.id); });
+    const a = $('cjAudio');
+    a.addEventListener('error', e => { const t = e.target; if (t !== a && t !== a.lastElementChild) return; $('cjRecNote').textContent = 'Não consegui carregar a gravação. Confira se há internet e tente de novo.'; }, true);
+    const show = $('cjShow');
+    let pref = 'both'; try { pref = localStorage.getItem('cj_show') || 'both'; } catch (e) {}
+    show.value = pref;
+    const applyShow = () => { const l = $('cjLyrics'); l.classList.remove('show-both', 'show-pt', 'show-la'); l.classList.add('show-' + show.value); try { localStorage.setItem('cj_show', show.value); } catch (e) {} };
+    show.addEventListener('change', applyShow); applyShow();
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => { if (b.dataset.tab !== 'cantos') { try { a.pause(); } catch (e) {} } }));
     let last = null; try { last = localStorage.getItem('cj_last'); } catch (e) {}
-    choose(DATA.some(c => c.id === last) ? last : (DATA.find(c => c.id === 'salve') || DATA[0]).id, false);
-    st.ready = true;
-    window.CJ = { play, pause, stop, choose, st };
+    choose(DATA.some(c => c.id === last) ? last : (DATA.find(c => c.id === 'salve') || DATA[0]).id);
+    choose.ready = true;
+    window.CJ = { choose, get cur() { return cur; } };
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

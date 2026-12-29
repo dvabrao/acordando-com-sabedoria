@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Bom Dia, Graças a Deus – v2.4.0</title>
-  <meta name="claude:search" content="Aplicativo católico Bom Dia, Graças a Deus para o computador: frase do dia, orações, metas de oração e a seção Cantando Junto, com cantos antigos da Igreja em gravações cantadas de licença livre, com a letra em latim e a tradução em português. Visual em azul e dourado, com tema claro e escuro.">
+  <title>Bom Dia, Graças a Deus – v2.5.0</title>
+  <meta name="claude:search" content="Aplicativo católico Bom Dia, Graças a Deus para o computador: frase do dia, orações, metas de oração e a seção Cantando Junto, com cantos antigos da Igreja em gravações cantadas de licença livre, com a letra em latim e a tradução em português. Bíblia católica completa (Figueiredo) com busca por versículos e Área Kids com histórias narradas. Visual em azul e dourado, com tema claro e escuro.">
   <style>
     :root {
       --bg: #f6f3ec;
@@ -830,7 +830,7 @@
     /* Bottom App Tab Bar */
     .bottom-tabs {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       background: var(--surface);
       border-top: 1px solid var(--border);
       padding: 6px 4px 8px;
@@ -1017,6 +1017,43 @@
       padding: 9px 14px; font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
     .cj-quick button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
+    /* ===== v3.3.0: Bíblia e Área Kids ===== */
+    .bb-sub { display: flex; gap: 8px; margin: 2px 2px 12px; }
+    .bb-sub button { flex: 1; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 9px 12px; font: inherit; font-weight: 700; cursor: pointer; }
+    .bb-sub button.active { background: var(--gold-soft); border-color: var(--gold); }
+    .bb-card[hidden], #bbArea[hidden] { display: none; }
+    .bb-search { display: flex; gap: 8px; }
+    .bb-search input { flex: 1; min-width: 0; }
+    .bb-exs { font-size: 0.75rem; color: var(--text-muted); margin: 6px 0 2px; }
+    .bb-ex { border: none; background: none; color: var(--gold); font: inherit; text-decoration: underline; cursor: pointer; padding: 0 2px; }
+    .bb-msg { font-size: 0.8rem; color: var(--danger, #c0392b); min-height: 1.1em; }
+    .bb-nav { display: flex; gap: 8px; align-items: center; margin: 6px 0 10px; flex-wrap: wrap; }
+    .bb-nav #bbBook { flex: 1; min-width: 150px; }
+    .bb-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .bb-head h2 { font-size: 1.15rem; margin: 0; }
+    .bb-note { font-size: 0.76rem; color: var(--text-muted); margin: 6px 0; }
+    .bb-note:empty { display: none; }
+    .bb-text { font-family: Georgia, "Times New Roman", serif; font-size: 1.08rem; line-height: 1.7; max-height: 60vh; overflow-y: auto; padding: 6px 4px; }
+    .bb-v { margin: 0 0 6px; }
+    .bb-v sup { color: var(--gold); font-weight: 700; font-family: system-ui, sans-serif; font-size: 0.7rem; }
+    .bb-hl { background: var(--gold-soft); border-radius: 6px; padding: 2px 4px; }
+    .bb-loading { color: var(--text-muted); font-style: italic; }
+    .bb-credit { font-size: 0.7rem; color: var(--text-muted); margin-top: 10px; }
+    .bb-credit a { color: inherit; text-decoration: underline; }
+    .kd-intro { font-size: 0.85rem; color: var(--text-muted); margin: 0 2px 10px; }
+    .kd-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .kd-list[hidden], .kd-story[hidden] { display: none; }
+    .kd-card { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 16px; padding: 8px; cursor: pointer; font: inherit; text-align: center; }
+    .kd-card:hover, .kd-card:focus-visible { border-color: var(--gold); outline: none; }
+    .kd-card strong { display: block; font-size: 0.85rem; margin-top: 6px; }
+    .kd-art svg, .kd-big svg { width: 100%; height: auto; display: block; border-radius: 12px; }
+    .kd-big { margin: 10px 0; }
+    .kd-story h2 { font-size: 1.3rem; margin: 4px 0; }
+    .kd-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; }
+    .kd-text p { font-size: 1.12rem; line-height: 1.7; margin: 0 0 10px; }
+    .kd-lesson { background: var(--gold-soft); border-radius: 12px; padding: 10px 12px; font-weight: 700; }
+    @media (min-width: 900px) { .kd-story { max-width: 760px; } .bb-text { max-height: 62vh; } }
+
   </style>
 </head>
 <body>
@@ -1048,7 +1085,7 @@
           <div class="brand-icon">🌅</div>
           <div class="brand-text">
             <h1>Bom Dia, Graças a Deus</h1>
-            <p id="headerSub">3.200 frases • 34 orações • 16 cantos • v2.4.0</p>
+            <p id="headerSub">3.200 frases • 34 orações • Bíblia completa • 16 cantos • v2.5.0</p>
           </div>
         </div>
         <div class="header-btns">
@@ -1170,6 +1207,54 @@
           </div>
         </section>
 
+        <!-- TAB: BÍBLIA E KIDS -->
+        <section id="tab-biblia" class="tab-panel">
+          <div class="bb-sub" role="tablist">
+            <button type="button" data-sub="biblia" class="active">📖 Bíblia completa</button>
+            <button type="button" data-sub="kids">🧒 Área Kids</button>
+          </div>
+
+          <div id="bbArea" class="card bb-card">
+            <form id="bbForm" class="bb-search" autocomplete="off">
+              <input id="bbQ" class="time-input" type="search" inputmode="search" placeholder="Buscar: João 3,16-21" aria-label="Buscar livro, capítulo e versículos">
+              <button class="btn-sm btn-gold" type="submit">Ir</button>
+            </form>
+            <div class="bb-exs">Exemplos: <button type="button" class="bb-ex">João 3,16-21</button> <button type="button" class="bb-ex">Sl 22</button> <button type="button" class="bb-ex">1 Cor 13,4-7</button> <button type="button" class="bb-ex">Mt 5,1-12</button></div>
+            <div id="bbMsg" class="bb-msg"></div>
+            <div class="bb-nav">
+              <select id="bbBook" class="time-input" aria-label="Livro"></select>
+              <select id="bbCap" class="time-input" aria-label="Capítulo"></select>
+              <button id="bbPrev" class="mini-btn" type="button" aria-label="Capítulo anterior">◀</button>
+              <button id="bbNext" class="mini-btn" type="button" aria-label="Próximo capítulo">▶</button>
+            </div>
+            <div class="bb-head">
+              <h2 id="bbTitle"></h2>
+              <button id="bbSpeak" class="btn-sm btn-soft" type="button" data-speak data-label="🔊 Ouvir">🔊 Ouvir</button>
+            </div>
+            <p id="bbNote" class="bb-note"></p>
+            <div id="bbText" class="bb-text"></div>
+            <p class="bb-credit">Bíblia Figueiredo, edição Toma e Lê (<a href="https://tomaele.com.br" target="_blank" rel="noopener">tomaele.com.br</a>). Tradução do Pe. António Pereira de Figueiredo (séc. XVIII), em domínio público; texto estabelecido e com ortografia atualizada pelo Toma e Lê, licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>. Sem alterações no texto.</p>
+          </div>
+
+          <div id="kdArea" class="bb-card" hidden>
+            <p class="kd-intro">Histórias da Bíblia contadas para crianças. Toque numa história para ler e ouvir.</p>
+            <p id="kdNoVoice" class="bb-note" hidden>Este aparelho não tem leitura em voz alta disponível.</p>
+            <div id="kdList" class="kd-list"></div>
+            <div id="kdStory" class="card kd-story" hidden>
+              <button id="kdBack" class="mini-btn" type="button">← Todas as histórias</button>
+              <div id="kdArt" class="kd-big"></div>
+              <h2 id="kdTitle"></h2>
+              <div class="kd-meta"><span id="kdRef"></span>
+                <button id="kdSpeak" class="btn-sm btn-gold" type="button" data-speak data-label="🔊 Ouvir a história">🔊 Ouvir a história</button>
+              </div>
+              <div id="kdText" class="kd-text"></div>
+              <p class="kd-lesson">💛 <span id="kdLesson"></span></p>
+              <button id="kdBible" class="mini-btn" type="button">📖 Ler esta passagem na Bíblia</button>
+              <p class="bb-credit">Histórias recontadas e desenhos feitos para este app.</p>
+            </div>
+          </div>
+        </section>
+
         <!-- TAB 3: METAS & ALERTAS -->
         <section id="tab-metas" class="tab-panel">
           <div id="proactiveMetasSlot"></div>
@@ -1279,7 +1364,7 @@
             <p style="font-size:0.85rem;font-weight:700;color:var(--primary);margin-top:2px;">Frases do dia: <em>Acordando com Sabedoria</em></p>
             <p style="font-size:0.82rem;color:var(--text-muted);margin-top:2px;">Inspirações diárias, momentos de oração e paz em família</p>
             <div style="display:inline-block;margin-top:10px;padding:5px 14px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-size:0.8rem;font-weight:800;">
-              Versão 2.4.0 • Atualizado em 28/12/2026
+              Versão 2.5.0 • Atualizado em 28/12/2026
             </div>
 
             <div class="stats-grid">
@@ -1302,7 +1387,7 @@
             <h2>💌 Elogios ou Sugestões</h2>
             <p class="card-desc">Tem uma frase especial, sugestão de melhoria ou elogio? Fale diretamente com o criador do aplicativo:</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a id="feedbackMailLink" href="mailto:dvabrao@gmail.com?subject=Bom%20Dia%2C%20Gra%C3%A7as%20a%20Deus%20(v2.4.0)%20-%20Elogios%20ou%20Sugest%C3%B5es" class="btn-sm btn-primary" style="text-decoration:none;text-align:center;flex:1;">✉️ Enviar E-mail</a>
+              <a id="feedbackMailLink" href="mailto:dvabrao@gmail.com?subject=Bom%20Dia%2C%20Gra%C3%A7as%20a%20Deus%20(v2.5.0)%20-%20Elogios%20ou%20Sugest%C3%B5es" class="btn-sm btn-primary" style="text-decoration:none;text-align:center;flex:1;">✉️ Enviar E-mail</a>
               <button id="copyEmailBtn" class="btn-sm btn-soft" type="button">📋 Copiar e-mail</button>
             </div>
             <p style="font-size:0.75rem;color:var(--text-muted);margin-top:8px;">Contato: <strong>dvabrao@gmail.com</strong></p>
@@ -1310,6 +1395,7 @@
 
           <div class="card">
             <h2>📋 Histórico de Versões</h2>
+            <p class="card-desc" style="margin-bottom:6px;"><strong>v2.5.0 (29/12/2026):</strong> Nova aba <em>Bíblia</em>: a Bíblia católica completa (73 livros, tradução do Pe. Figueiredo) dentro do app, com busca por livro, capítulo e versículos e leitura em voz alta; e a <em>Área Kids</em>, com 12 histórias da Bíblia para crianças, ilustradas e narradas.</p>
             <p class="card-desc" style="margin-bottom:6px;"><strong>v2.4.0 (28/12/2026):</strong> O <em>Cantando Junto</em> agora tem só gravações cantadas, sem o arranjo e os MIDIs, com a letra em latim e a tradução em português lado a lado; 16 cantos, 10 deles novos.</p>
             <p class="card-desc" style="margin-bottom:6px;"><strong>v2.3.1 (28/12/2026):</strong> O <em>Cantando Junto</em> fica só com os 6 cantos que têm gravação cantada.</p>
             <p class="card-desc" style="margin-bottom:6px;"><strong>v2.3.0 (28/12/2026):</strong> Gravações cantadas, com licença livre, em 6 cantos do <em>Cantando Junto</em> (precisa de internet), com o crédito de cada uma; atalhos para Orações e Cantos na tela inicial.</p>
@@ -1336,6 +1422,10 @@
         <button class="tab-btn" data-tab="cantos" type="button">
           <span class="t-ico">🎶</span>
           <span>Cantando Junto</span>
+        </button>
+        <button class="tab-btn" data-tab="biblia" type="button">
+          <span class="t-ico">📖</span>
+          <span>Bíblia</span>
         </button>
         <button class="tab-btn" data-tab="metas" type="button">
           <span class="t-ico">🔔</span>
@@ -2370,6 +2460,205 @@
     window.CJ = { choose, get cur() { return cur; } };
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+  </script>
+  <!-- Bíblia e Kids -->
+  <script>window.BIBLIA_INDEX = [["GEN","Gênesis",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,20,67,34,35,46,22,35,43,55,32,20,31,29,43,36,30,23,23,57,38,34,34,28,34,31,22,32,25]],["EXO","Êxodo",[22,25,22,31,23,30,25,32,35,29,10,51,22,31,27,36,16,27,25,26,36,31,33,18,40,37,21,43,46,38,18,35,23,35,35,38,29,31,43,36]],["LEV","Levítico",[17,16,17,35,19,30,38,36,24,20,47,8,59,57,33,34,16,30,37,27,24,33,44,23,55,45,34]],["NUM","Números",[54,34,51,49,31,27,89,26,23,36,34,15,34,45,41,50,13,32,22,30,35,41,30,25,18,65,23,31,39,17,54,42,56,29,34,13]],["DEU","Deuteronômio",[46,37,29,49,33,25,26,20,29,22,32,32,18,29,23,22,20,22,21,20,23,30,25,22,19,19,26,68,29,20,30,52,29,12]],["JOS","Josué",[18,24,17,25,16,27,26,35,27,43,23,24,33,15,63,10,18,28,51,9,43,34,16,33]],["JDG","Juízes",[36,23,31,24,32,40,25,35,57,18,40,15,25,20,20,31,13,31,30,48,24]],["RUT","Rute",[22,23,18,22]],["1SA","1 Samuel",[28,36,21,22,12,21,17,22,27,27,15,25,23,52,35,23,58,30,24,43,15,23,28,23,44,25,12,25,11,31,13]],["2SA","2 Samuel",[27,32,39,12,25,23,29,18,13,19,27,31,39,33,37,23,29,33,43,26,22,51,39,25]],["1KI","1 Reis",[53,46,28,34,18,38,51,66,28,29,43,33,34,31,34,34,24,46,21,43,29,54]],["2KI","2 Reis",[18,25,27,44,27,33,20,29,37,36,21,21,25,29,38,20,41,37,37,21,26,20,37,20,30]],["1CH","1 Crônicas",[54,55,24,43,26,81,40,40,44,14,46,40,14,17,29,43,27,17,19,7,30,19,32,31,31,32,34,21,30]],["2CH","2 Crônicas",[17,18,17,22,14,42,22,18,31,19,23,16,22,15,19,14,19,34,11,37,20,12,21,27,28,23,9,27,36,27,21,33,25,33,27,23]],["EZR","Esdras",[11,70,13,24,17,22,28,36,15,44]],["NEH","Neemias",[11,20,31,23,19,19,73,18,38,39,36,46,31]],["TOB","Tobias",[25,23,25,23,28,22,20,24,12,13,21,22,23,17]],["JDT","Judite",[12,18,15,17,29,21,25,34,19,20,21,20,31,18,15,31]],["EST","Ester",[22,23,15,17,14,14,10,17,32,13,12,6,18,19,19,24]],["JOB","Jó",[22,13,26,21,27,30,21,22,35,22,20,25,28,22,35,23,16,21,29,29,34,30,17,25,6,14,23,28,25,31,40,22,33,37,16,33,24,41,35,28,25,16]],["PSA","Salmos",[6,13,9,10,13,11,18,10,39,8,9,6,7,5,10,15,51,15,10,14,32,6,10,22,12,14,9,11,13,25,11,22,23,28,13,40,23,14,18,14,12,5,26,18,12,10,15,21,23,21,11,7,9,24,13,12,12,18,14,9,13,12,11,14,20,8,36,37,6,24,20,28,23,11,13,21,72,13,20,17,8,19,13,14,17,7,19,53,17,16,16,5,23,11,13,12,9,9,5,8,29,22,35,45,48,43,14,31,7,10,10,9,26,9,10,2,29,176,7,8,9,4,8,5,6,5,6,8,8,3,18,3,3,21,26,9,8,24,14,10,8,12,15,21,10,11,9,14,9,6]],["PRO","Provérbios",[33,22,35,27,23,35,27,36,18,32,31,28,25,35,33,33,28,24,29,30,31,29,35,34,28,28,27,28,27,33,31]],["ECC","Eclesiastes",[18,26,22,17,19,11,30,17,18,20,10,14]],["SNG","Cântico dos Cânticos",[16,17,11,16,17,12,13,14]],["WIS","Sabedoria",[16,25,19,20,24,27,30,21,19,21,27,27,19,31,19,29,20,25,20]],["SIR","Eclesiástico",[40,23,34,36,18,37,40,22,25,34,36,19,32,27,22,31,31,33,28,33,31,33,38,47,36,28,33,30,35,27,42,28,33,31,26,28,34,39,41,32,28,26,37,27,31,23,31,28,19,31,38]],["ISA","Isaías",[31,22,26,6,30,13,25,22,21,34,16,6,22,32,9,14,14,7,25,6,17,25,18,23,12,21,13,29,24,33,9,20,24,17,10,22,38,22,8,31,29,25,28,28,26,13,15,22,26,11,23,15,12,17,13,12,21,14,21,22,11,12,19,12,25,24]],["JER","Jeremias",[19,37,25,31,31,30,34,22,26,25,23,17,27,22,21,21,27,23,15,18,14,30,40,10,38,24,22,17,32,24,40,44,26,22,19,32,20,28,18,16,18,22,13,30,5,28,7,47,39,46,64,34]],["LAM","Lamentações",[22,22,66,22,22]],["BAR","Baruc",[22,35,38,37,9,72]],["EZK","Ezequiel",[28,9,27,17,17,14,27,18,11,22,25,28,23,23,8,63,24,32,14,49,32,31,49,27,17,21,36,26,21,26,18,32,33,31,15,38,28,23,29,49,26,20,27,31,25,24,23,35]],["DAN","Daniel",[21,49,100,34,31,28,28,27,27,21,45,13,65,42]],["HOS","Oseias",[11,24,5,19,15,11,16,14,17,15,12,14,15,10]],["JOL","Joel",[20,32,21]],["AMO","Amós",[15,16,15,13,27,15,17,14,15]],["OBA","Abdias",[21]],["JON","Jonas",[16,11,10,11]],["MIC","Miqueias",[16,13,12,13,14,16,20]],["NAM","Naum",[15,13,19]],["HAB","Habacuc",[17,20,19]],["ZEP","Sofonias",[18,15,20]],["HAG","Ageu",[14,24]],["ZEC","Zacarias",[21,13,10,14,11,15,14,23,17,12,17,14,9,21]],["MAL","Malaquias",[14,17,18,6]],["1MA","1 Macabeus",[67,70,60,61,68,63,50,32,73,89,74,54,54,49,41,24]],["2MA","2 Macabeus",[36,33,40,50,27,31,42,36,29,38,38,46,26,46,40]],["MAT","Mateus",[25,23,17,25,48,34,29,34,38,42,30,50,58,36,39,28,26,35,30,34,46,46,39,51,46,75,66,20]],["MRK","Marcos",[45,28,35,40,43,56,37,39,49,52,33,44,37,72,47,20]],["LUK","Lucas",[80,52,38,44,39,49,50,56,62,42,54,59,35,35,32,31,37,43,48,47,38,71,56,53]],["JHN","João",[51,25,36,54,47,72,53,59,41,42,56,50,38,31,27,33,26,40,42,31,25]],["ACT","Atos dos Apóstolos",[26,47,26,37,42,15,59,40,43,48,30,25,52,27,41,40,34,28,40,38,40,30,35,27,27,32,44,31]],["ROM","Romanos",[32,29,31,25,21,23,25,39,33,21,36,21,14,23,33,27]],["1CO","1 Coríntios",[31,16,23,21,13,20,40,13,27,33,34,31,13,40,58,24]],["2CO","2 Coríntios",[23,17,18,18,21,18,16,24,15,18,33,21,13]],["GAL","Gálatas",[24,21,29,31,26,18]],["EPH","Efésios",[23,22,21,32,33,24]],["PHP","Filipenses",[30,30,21,23]],["COL","Colossenses",[29,23,25,18]],["1TH","1 Tessalonicenses",[10,20,13,18,28]],["2TH","2 Tessalonicenses",[12,17,18]],["1TI","1 Timóteo",[20,15,16,16,25,21]],["2TI","2 Timóteo",[18,26,17,22]],["TIT","Tito",[16,15,15]],["PHM","Filêmon",[25]],["HEB","Hebreus",[14,18,19,16,14,20,28,13,28,39,40,29,25]],["JAS","Tiago",[27,26,18,17,20]],["1PE","1 Pedro",[25,25,22,19,14]],["2PE","2 Pedro",[21,22,18]],["1JN","1 João",[10,29,24,21,21]],["2JN","2 João",[13]],["3JN","3 João",[14]],["JUD","Judas",[25]],["REV","Apocalipse",[20,29,22,11,14,17,17,13,21,11,19,18,18,20,8,21,18,24,21,15,27,21]]]; window.BIBLIA_ALIAS = {"gn":"GEN","gen":"GEN","genesis":"GEN","ex":"EXO","exo":"EXO","exodo":"EXO","lev":"LEV","lv":"LEV","levitico":"LEV","num":"NUM","numeros":"NUM","nm":"NUM","dt":"DEU","deut":"DEU","deuteronomio":"DEU","josue":"JOS","jos":"JOS","js":"JOS","juizes":"JDG","jui":"JDG","jz":"JDG","rt":"RUT","rute":"RUT","1sam":"1SA","1rs":"1SA","1sm":"1SA","1samuel":"1SA","2samuel":"2SA","2sam":"2SA","2sm":"2SA","1reis":"1KI","1re":"1KI","2rs":"2KI","2reis":"2KI","2re":"2KI","1cronicas":"1CH","1cr":"1CH","1paralipomenos":"1CH","1par":"1CH","1cro":"1CH","2paralipomenos":"2CH","2par":"2CH","2cronicas":"2CH","2cr":"2CH","2cro":"2CH","esdras":"EZR","esd":"EZR","ne":"NEH","nee":"NEH","neemias":"NEH","tob":"TOB","tobias":"TOB","tb":"TOB","judite":"JDT","jdt":"JDT","jt":"JDT","est":"EST","ester":"EST","job":"JOB","jo":"JHN","salmos":"PSA","sl":"PSA","salmo":"PSA","sal":"PSA","prov":"PRO","proverbios":"PRO","pr":"PRO","eclesiastes":"ECC","coelet":"ECC","ecl":"ECC","ec":"ECC","canticodoscanticos":"SNG","cant":"SNG","ct":"SNG","cantares":"SNG","canticos":"SNG","sabedoria":"WIS","sab":"WIS","sb":"WIS","eclo":"SIR","sir":"SIR","eclesiastico":"SIR","siracida":"SIR","ecli":"SIR","isa":"ISA","isaias":"ISA","is":"ISA","jeremias":"JER","jr":"JER","jer":"JER","lamentacoes":"LAM","lam":"LAM","lm":"LAM","baruc":"BAR","bar":"BAR","br":"BAR","baruque":"BAR","ezequiel":"EZK","eze":"EZK","ez":"EZK","daniel":"DAN","dan":"DAN","dn":"DAN","os":"HOS","oseias":"HOS","joel":"JOL","jl":"JOL","amos":"AMO","am":"AMO","ab":"OBA","abd":"OBA","abdias":"OBA","jonas":"JON","jon":"JON","jn":"JON","miqueias":"MIC","mq":"MIC","miq":"MIC","na":"NAM","naum":"NAM","hab":"HAB","habacuque":"HAB","habacuc":"HAB","sof":"ZEP","sf":"ZEP","sofonias":"ZEP","ag":"HAG","ageu":"HAG","zacarias":"ZEC","zac":"ZEC","zc":"ZEC","mal":"MAL","ml":"MAL","malaquias":"MAL","1mc":"1MA","1macabeus":"1MA","1mac":"1MA","2mc":"2MA","2macabeus":"2MA","2mac":"2MA","mt":"MAT","mat":"MAT","mateus":"MAT","mc":"MRK","mar":"MRK","marcos":"MRK","lucas":"LUK","lc":"LUK","luc":"LUK","joao":"JHN","atos":"ACT","atosdosapostolos":"ACT","at":"ACT","rm":"ROM","romanos":"ROM","rom":"ROM","1corintios":"1CO","1cor":"1CO","1co":"1CO","2corintios":"2CO","2cor":"2CO","2co":"2CO","galatas":"GAL","gl":"GAL","gal":"GAL","ef":"EPH","efesios":"EPH","efe":"EPH","filipenses":"PHP","fil":"PHP","fl":"PHP","cl":"COL","colossenses":"COL","col":"COL","1ts":"1TH","1tessalonicenses":"1TH","1tes":"1TH","2tes":"2TH","2tessalonicenses":"2TH","2ts":"2TH","1tim":"1TI","1timoteo":"1TI","1tm":"1TI","2tm":"2TI","2timoteo":"2TI","2tim":"2TI","tito":"TIT","tit":"TIT","tt":"TIT","flm":"PHM","filemon":"PHM","fm":"PHM","hb":"HEB","hebreus":"HEB","heb":"HEB","tg":"JAS","tiago":"JAS","tia":"JAS","1pedro":"1PE","1pe":"1PE","1pd":"1PE","2pd":"2PE","2pedro":"2PE","2pe":"2PE","1jo":"1JN","1joao":"1JN","2jo":"2JN","2joao":"2JN","3joao":"3JN","3jo":"3JN","jud":"JUD","jd":"JUD","judas":"JUD","apo":"REV","apocalipse":"REV","ap":"REV"}; window.KIDS_DATA = [{"id":"criacao","title":"Deus criou o mundo","ref":"Gênesis 1–2","bref":"GEN 1","svg":"<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Deus criou o mundo\"><rect width=\"320\" height=\"180\" rx=\"16\" fill=\"#cfe8ff\"/><path d=\"M0 140 Q80 125 160 138 T320 135 V180 H0Z\" fill=\"#7cc576\"/><circle cx=\"270\" cy=\"40\" r=\"20\" fill=\"#ffd34d\"/><circle cx=\"60\" cy=\"40\" r=\"14\" fill=\"#fff7c2\"/><g fill=\"#fff\"><circle cx=\"110\" cy=\"30\" r=\"3\"/><circle cx=\"150\" cy=\"22\" r=\"2\"/><circle cx=\"190\" cy=\"34\" r=\"2.5\"/></g><rect x=\"70\" y=\"105\" width=\"8\" height=\"35\" fill=\"#8a5a2b\"/><circle cx=\"74\" cy=\"98\" r=\"20\" fill=\"#3fa34d\"/><circle cx=\"230\" cy=\"130\" r=\"9\" fill=\"#ff7aa8\"/><circle cx=\"250\" cy=\"134\" r=\"7\" fill=\"#ffb347\"/><ellipse cx=\"160\" cy=\"150\" rx=\"18\" ry=\"9\" fill=\"#fff\"/><circle cx=\"174\" cy=\"144\" r=\"6\" fill=\"#fff\"/></svg>","text":["No começo, não existia nada. Só Deus existia, e Deus é amor.","Então Deus disse: \"Que haja luz!\" E a luz apareceu. Depois Deus fez o céu, o mar e a terra.","Deus fez o sol para brilhar de dia, e a lua e as estrelas para enfeitar a noite. Fez as plantas, as flores, os peixes, os passarinhos e todos os bichos.","Por último, Deus fez o homem e a mulher, parecidos com Ele, para cuidarem de tudo com carinho.","Deus olhou para tudo o que tinha feito e viu que era muito bom. No sétimo dia, Ele descansou."],"licao":"Tudo o que existe é presente de Deus. Vamos cuidar da natureza e agradecer!"},{"id":"noe","title":"Noé e a grande arca","ref":"Gênesis 6–9","bref":"GEN 6","svg":"<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Noé e a grande arca\"><rect width=\"320\" height=\"180\" rx=\"16\" fill=\"#cfe8ff\"/><path d=\"M0 120 Q40 110 80 120 T160 120 T240 120 T320 120 V180 H0Z\" fill=\"#3d8fd6\"/><path d=\"M90 110 H230 L215 135 H105 Z\" fill=\"#a0642c\"/><rect x=\"125\" y=\"88\" width=\"70\" height=\"22\" rx=\"4\" fill=\"#c98a4b\"/><circle cx=\"140\" cy=\"98\" r=\"4\" fill=\"#5a3a1a\"/><circle cx=\"160\" cy=\"98\" r=\"4\" fill=\"#5a3a1a\"/><circle cx=\"180\" cy=\"98\" r=\"4\" fill=\"#5a3a1a\"/><g fill=\"none\" stroke-width=\"7\"><path d=\"M40 90 A120 120 0 0 1 280 90\" stroke=\"#ff5a5a\"/><path d=\"M48 90 A112 112 0 0 1 272 90\" stroke=\"#ffb347\"/><path d=\"M56 90 A104 104 0 0 1 264 90\" stroke=\"#ffe066\"/><path d=\"M64 90 A96 96 0 0 1 256 90\" stroke=\"#6cd36c\"/><path d=\"M72 90 A88 88 0 0 1 248 90\" stroke=\"#5aa8ff\"/></g><path d=\"M250 60 l10 -6 l4 8 z\" fill=\"#fff\"/></svg>","text":["Noé era um homem bom, que amava a Deus e fazia o que é certo.","Deus pediu a Noé que construísse uma arca enorme, um barco do tamanho de um prédio. Noé obedeceu, mesmo quando as pessoas riam dele.","Noé levou para dentro da arca a sua família e um casal de cada tipo de bicho. Então choveu, choveu muito, durante quarenta dias e quarenta noites.","Quando a chuva parou, Noé soltou uma pomba. Ela voltou com um raminho de oliveira no bico: a terra estava secando!","Todos saíram da arca e agradeceram a Deus. No céu apareceu um lindo arco-íris, sinal da promessa de Deus de cuidar sempre do mundo."],"licao":"Deus cumpre as suas promessas. Quando obedecemos a Deus, ficamos seguros com Ele."},{"id":"moises","title":"Moisés e o mar aberto","ref":"Êxodo 14","bref":"EXO 14","svg":"<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Moisés e o mar aberto\"><rect width=\"320\" height=\"180\" rx=\"16\" fill=\"#ffe7b8\"/><path d=\"M0 40 C60 60 90 120 120 180 H0Z\" fill=\"#3d8fd6\"/><path d=\"M320 40 C260 60 230 120 200 180 H320Z\" fill=\"#3d8fd6\"/><path d=\"M120 180 C130 120 150 70 160 40 C170 70 190 120 200 180Z\" fill=\"#f2d49b\"/><g transform=\"translate(160 110) scale(1)\"><rect x=\"-10\" y=\"0\" width=\"20\" height=\"34\" rx=\"9\" fill=\"#c0392b\"/><circle cx=\"0\" cy=\"-8\" r=\"9\" fill=\"#f2a65a\"/></g><rect x=\"172\" y=\"88\" width=\"4\" height=\"60\" fill=\"#7a4a1f\"/></svg>","text":["O povo de Deus vivia como escravo no Egito e sofria muito. Deus escolheu Moisés para levar o povo para uma terra livre.","Quando eles saíram, chegaram na beira do mar. Atrás deles vinha o exército do faraó. O povo ficou com medo: \"E agora?\"","Moisés disse: \"Não tenham medo! Deus vai lutar por nós.\" Moisés levantou o seu cajado sobre o mar.","Deus mandou um vento forte, e o mar se abriu em dois, como duas paredes de água! No meio ficou um caminho seco.","O povo atravessou a pé, em segurança, e do outro lado cantou e dançou de alegria, louvando a Deus."],"licao":"Quando parece que não há saída, Deus abre caminhos. Podemos confiar nele."},{"id":"davi","title":"Davi e o gigante","ref":"1 Samuel 17","bref":"1SA 17","svg":"<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Davi e o gigante\"><rect width=\"320\" height=\"180\" rx=\"16\" fill=\"#cfe8ff\"/><path d=\"M0 140 Q80 125 160 138 T320 135 V180 H0Z\" fill=\"#7cc576\"/><g transform=\"translate(90 108) scale(0.8)\"><rect x=\"-10\" y=\"0\" width=\"20\" height=\"34\" rx=\"9\" fill=\"#2e86de\"/><circle cx=\"0\" cy=\"-8\" r=\"9\" fill=\"#f2a65a\"/></g><g transform=\"translate(225 70)\"><rect x=\"-18\" y=\"0\" width=\"36\" height=\"72\" rx=\"14\" fill=\"#7f8c8d\"/><circle cx=\"0\" cy=\"-14\" r=\"16\" fill=\"#e0a370\"/><rect x=\"-20\" y=\"-32\" width=\"40\" height=\"12\" rx=\"4\" fill=\"#95a5a6\"/></g><circle cx=\"140\" cy=\"95\" r=\"4\" fill=\"#555\"/><path d=\"M100 108 q10 -14 20 -6\" stroke=\"#7a4a1f\" stroke-width=\"3\" fill=\"none\"/></svg>","text":["Davi era um menino pastor. Ele cuidava das ovelhas do seu pai e cantava para Deus no campo.","Um dia, apareceu um gigante chamado Golias. Ele era enorme e gritava, desafiando o povo de Deus. Todos os soldados tinham medo.","Davi disse: \"Eu vou! Deus me ajudou a proteger minhas ovelhas, e Ele vai me ajudar agora.\"","Davi não usou armadura nem espada. Pegou só a sua funda e cinco pedrinhas lisas do riacho.","Ele girou a funda, a pedrinha voou e acertou a testa do gigante. Golias caiu! Davi venceu porque confiou em Deus."],"licao":"Não importa o tamanho do problema: com Deus, até os pequenos são corajosos."},{"id":"daniel","title":"Daniel na cova dos leões","ref":"Daniel 6","bref":"DAN 6","svg":"<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Daniel na cova dos leões\"><rect width=\"320\" height=\"180\" rx=\"16\" fill=\"#b9a27a\"/><rect x=\"20\" y=\"20\" width=\"280\" height=\"140\" rx=\"20\" fill=\"#8a7350\"/><g transform=\"translate(160 92) scale(1)\"><rect x=\"-10\" y=\"0\" width=\"20\" height=\"34\" rx=\"9\" fill=\"#16a085\"/><circle cx=\"0\" cy=\"-8\" r=\"9\" fill=\"#f2a65a\"/></g><g fill=\"#e5a33b\"><circle cx=\"85\" cy=\"120\" r=\"22\"/><circle cx=\"240\" cy=\"118\" r=\"22\"/></g><g fill=\"#c97f1e\"><circle cx=\"85\" cy=\"120\" r=\"14\"/><circle cx=\"240\" cy=\"118\" r=\"14\"/></g><circle cx=\"230\" cy=\"40\" r=\"10\" fill=\"#fff8c4\"/><path d=\"M220 28 l-30 60\" stroke=\"#fff8c4\" stroke-width=\"3\" opacity=\".6\"/></svg>","text":["Daniel amava a Deus e rezava três vezes por dia, na janela da sua casa.","Alguns homens invejosos fizeram o rei criar uma lei: ninguém podia rezar a Deus, só ao rei. Quem desobedecesse seria jogado na cova dos leões.","Daniel continuou rezando a Deus, como sempre. Então ele foi jogado na cova, com os leões famintos.","O rei ficou a noite toda sem dormir, preocupado. De manhã cedinho, correu até a cova e chamou: \"Daniel!\"","\"Estou bem, ó rei! Deus mandou o seu anjo, e ele fechou a boca dos leões.\" O rei ficou feliz e mandou que todos respeitassem o Deus de Daniel."],"licao":"Rezar todos os dias nos deixa firmes. Deus protege quem é fiel a Ele."},{"id":"jonas","title":"Jonas e o peixe grande","ref":"Jonas 1–3","bref":"JON 1","svg":"<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Jonas e o peixe grande\"><rect width=\"320\" height=\"180\" rx=\"16\" fill=\"#2f7fc1\"/><g fill=\"#9ad0ff\" opacity=\".5\"><circle cx=\"40\" cy=\"40\" r=\"5\"/><circle cx=\"60\" cy=\"70\" r=\"3\"/><circle cx=\"280\" cy=\"50\" r=\"4\"/></g><ellipse cx=\"160\" cy=\"105\" rx=\"95\" ry=\"45\" fill=\"#5c6bc0\"/><path d=\"M250 105 l45 -30 v60 z\" fill=\"#5c6bc0\"/><circle cx=\"105\" cy=\"92\" r=\"7\" fill=\"#fff\"/><circle cx=\"105\" cy=\"92\" r=\"3\" fill=\"#222\"/><path d=\"M75 115 q20 12 40 0\" stroke=\"#333\" stroke-width=\"3\" fill=\"none\"/><g transform=\"translate(165 90) scale(0.7)\"><rect x=\"-10\" y=\"0\" width=\"20\" height=\"34\" rx=\"9\" fill=\"#e67e22\"/><circle cx=\"0\" cy=\"-8\" r=\"9\" fill=\"#f2a65a\"/></g></svg>","text":["Deus pediu a Jonas: \"Vá à cidade de Nínive e diga ao povo que mude de vida.\" Mas Jonas não quis ir e fugiu num navio para longe.","No mar veio uma tempestade muito forte. Jonas sabia que era por causa dele e pediu aos marinheiros que o jogassem na água.","Deus mandou um peixe enorme, que engoliu Jonas. Lá dentro, durante três dias, Jonas rezou e pediu perdão a Deus.","O peixe soltou Jonas na praia. Desta vez Jonas obedeceu e foi a Nínive.","O povo de Nínive ouviu, se arrependeu e mudou de vida. E Deus, cheio de amor, perdoou a cidade inteira."],"licao":"Deus sempre nos dá uma nova chance. Ele gosta de perdoar."},{"id":"natal","title":"Jesus nasceu!","ref":"Lucas 2","bref":"LUK 2","svg":"<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Jesus nasceu!\"><rect width=\"320\" height=\"180\" rx=\"16\" fill=\"#1d2a52\"/><polygon points=\"160,18 166,34 183,34 169,44 174,60 160,50 146,60 151,44 137,34 154,34\" fill=\"#ffd34d\"/><path d=\"M160 60 L160 95\" stroke=\"#ffd34d\" stroke-width=\"2\" opacity=\".5\"/><path d=\"M90 170 V110 L160 80 L230 110 V170Z\" fill=\"#7a5230\"/><rect x=\"135\" y=\"135\" width=\"50\" height=\"22\" rx=\"4\" fill=\"#d9a441\"/><circle cx=\"160\" cy=\"132\" r=\"9\" fill=\"#f6c99a\"/><g transform=\"translate(115 128) scale(0.8)\"><rect x=\"-10\" y=\"0\" width=\"20\" height=\"34\" rx=\"9\" fill=\"#2e86de\"/><circle cx=\"0\" cy=\"-8\" r=\"9\" fill=\"#f2a65a\"/></g><g transform=\"translate(205 128) scale(0.8)\"><rect x=\"-10\" y=\"0\" width=\"20\" height=\"34\" rx=\"9\" fill=\"#8e6b3d\"/><circle cx=\"0\" cy=\"-8\" r=\"9\" fill=\"#f2a65a\"/></g></svg>","text":["Maria e José viajaram até a cidade de Belém. Não havia lugar para eles em nenhuma casa.","Então ficaram num lugar simples, onde os animais dormiam. Ali nasceu Jesus, o Filho de Deus! Maria o enrolou em panos e o deitou numa manjedoura.","Perto dali, pastores cuidavam das ovelhas durante a noite. De repente, um anjo apareceu e disse: \"Não tenham medo! Nasceu o Salvador!\"","Muitos anjos cantaram: \"Glória a Deus no céu, e paz na terra!\"","Os pastores correram até Belém, encontraram o menino e voltaram contando a todos a boa notícia, cheios de alegria."],"licao":"Jesus veio ao mundo de um jeito simples, para ficar pertinho de nós."},{"id":"tempestade","title":"Jesus acalma a tempestade","ref":"Marcos 4,35-41","bref":"MRK 4","svg":"<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Jesus acalma a tempestade\"><rect width=\"320\" height=\"180\" rx=\"16\" fill=\"#5d6d7e\"/><path d=\"M0 120 Q30 95 60 120 T120 120 T180 120 T240 120 T320 118 V180 H0Z\" fill=\"#2e5d8a\"/><path d=\"M95 118 H225 L210 140 H110Z\" fill=\"#a0642c\"/><rect x=\"158\" y=\"55\" width=\"4\" height=\"63\" fill=\"#5a3a1a\"/><path d=\"M162 58 L205 100 H162Z\" fill=\"#ecf0f1\"/><g transform=\"translate(130 92) scale(0.75)\"><rect x=\"-10\" y=\"0\" width=\"20\" height=\"34\" rx=\"9\" fill=\"#ffffff\"/><circle cx=\"0\" cy=\"-8\" r=\"9\" fill=\"#f2a65a\"/></g><path d=\"M40 30 l15 20 l-8 0 l12 20\" stroke=\"#ffe066\" stroke-width=\"3\" fill=\"none\"/></svg>","text":["Jesus e os seus amigos entraram num barco para atravessar um lago. Jesus estava cansado e dormiu.","De repente, veio um vento forte e ondas enormes. A água entrava no barco! Os amigos ficaram com muito medo.","Eles acordaram Jesus: \"Mestre, nós vamos afundar!\"","Jesus se levantou e falou com o vento e com o mar: \"Silêncio! Acalme-se!\" E tudo ficou calmo, bem calminho.","Jesus perguntou: \"Por que vocês ficaram com medo? Confiem em mim.\" Os amigos ficaram admirados: até o vento e o mar obedecem a Jesus!"],"licao":"Quando temos medo, podemos chamar Jesus. Ele está sempre no nosso barco."},{"id":"paes","title":"Cinco pães e dois peixes","ref":"João 6,1-14","bref":"JHN 6","svg":"<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Cinco pães e dois peixes\"><rect width=\"320\" height=\"180\" rx=\"16\" fill=\"#cfe8ff\"/><path d=\"M0 140 Q80 125 160 138 T320 135 V180 H0Z\" fill=\"#7cc576\"/><rect x=\"115\" y=\"110\" width=\"90\" height=\"28\" rx=\"12\" fill=\"#c98a4b\"/><g fill=\"#e8b46a\"><ellipse cx=\"130\" cy=\"108\" rx=\"13\" ry=\"8\"/><ellipse cx=\"150\" cy=\"104\" rx=\"13\" ry=\"8\"/><ellipse cx=\"170\" cy=\"108\" rx=\"13\" ry=\"8\"/><ellipse cx=\"190\" cy=\"104\" rx=\"13\" ry=\"8\"/><ellipse cx=\"160\" cy=\"96\" rx=\"13\" ry=\"8\"/></g><g fill=\"#7fb3d5\"><path d=\"M60 120 q15 -12 30 0 q-15 12 -30 0z M90 120 l8 -7 v14z\"/><path d=\"M230 120 q15 -12 30 0 q-15 12 -30 0z M260 120 l8 -7 v14z\"/></g><g transform=\"translate(160 40) scale(0.7)\"><rect x=\"-10\" y=\"0\" width=\"20\" height=\"34\" rx=\"9\" fill=\"#ffffff\"/><circle cx=\"0\" cy=\"-8\" r=\"9\" fill=\"#f2a65a\"/></g></svg>","text":["Uma multidão enorme seguia Jesus para ouvir suas palavras. Ficou tarde, e todos estavam com fome.","Os amigos de Jesus disseram: \"Não temos comida para tanta gente!\"","Um menino tinha cinco pães e dois peixinhos, e ofereceu tudo a Jesus.","Jesus agradeceu a Deus, partiu os pães e os peixes, e mandou distribuir. E a comida foi dando, dando... deu para todo mundo, mais de cinco mil pessoas!","No final, ainda sobraram doze cestos cheios. Tudo começou com o que um menino teve coragem de repartir."],"licao":"Quando repartimos o pouco que temos, Jesus faz coisas grandes."},{"id":"ovelha","title":"A ovelha perdida","ref":"Lucas 15,1-7","bref":"LUK 15","svg":"<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A ovelha perdida\"><rect width=\"320\" height=\"180\" rx=\"16\" fill=\"#cfe8ff\"/><path d=\"M0 140 Q80 125 160 138 T320 135 V180 H0Z\" fill=\"#7cc576\"/><g fill=\"#fff\"><circle cx=\"70\" cy=\"128\" r=\"12\"/><circle cx=\"100\" cy=\"132\" r=\"12\"/><circle cx=\"85\" cy=\"118\" r=\"12\"/></g><g fill=\"#333\"><circle cx=\"58\" cy=\"126\" r=\"5\"/><circle cx=\"112\" cy=\"130\" r=\"5\"/></g><g transform=\"translate(220 90) scale(1)\"><rect x=\"-10\" y=\"0\" width=\"20\" height=\"34\" rx=\"9\" fill=\"#8e6b3d\"/><circle cx=\"0\" cy=\"-8\" r=\"9\" fill=\"#f2a65a\"/></g><g transform=\"translate(220 80)\"><circle cx=\"0\" cy=\"0\" r=\"13\" fill=\"#fff\"/><circle cx=\"12\" cy=\"-2\" r=\"5\" fill=\"#333\"/></g><rect x=\"240\" y=\"80\" width=\"4\" height=\"60\" fill=\"#7a4a1f\"/></svg>","text":["Jesus contou uma história: um pastor tinha cem ovelhas e cuidava de todas com muito amor.","Um dia, uma ovelhinha se afastou e se perdeu. O pastor contou: noventa e nove... faltava uma!","Ele deixou as outras em lugar seguro e saiu procurando por montes e vales, chamando a ovelhinha pelo nome.","Quando encontrou, não brigou com ela. Colocou-a nos ombros, todo feliz, e voltou para casa.","Ele chamou os amigos: \"Façam festa comigo! Encontrei a minha ovelha perdida!\" Jesus disse que Deus é assim: fica muito feliz quando alguém volta para Ele."],"licao":"Cada um de nós é muito importante para Deus. Ele nunca desiste de ninguém."},{"id":"samaritano","title":"O bom samaritano","ref":"Lucas 10,25-37","bref":"LUK 10","svg":"<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"O bom samaritano\"><rect width=\"320\" height=\"180\" rx=\"16\" fill=\"#f7dfb0\"/><path d=\"M0 130 H320 V180 H0Z\" fill=\"#d8b77a\"/><g transform=\"translate(110 105) scale(1)\"><rect x=\"-10\" y=\"0\" width=\"20\" height=\"34\" rx=\"9\" fill=\"#27ae60\"/><circle cx=\"0\" cy=\"-8\" r=\"9\" fill=\"#f2a65a\"/></g><rect x=\"150\" y=\"122\" width=\"50\" height=\"14\" rx=\"7\" fill=\"#e8c39e\"/><circle cx=\"205\" cy=\"128\" r=\"8\" fill=\"#f2a65a\"/><path d=\"M150 129 h50\" stroke=\"#fff\" stroke-width=\"4\"/><g transform=\"translate(260 100)\"><rect x=\"-20\" y=\"0\" width=\"40\" height=\"22\" rx=\"10\" fill=\"#a9927a\"/><circle cx=\"24\" cy=\"-2\" r=\"9\" fill=\"#a9927a\"/></g></svg>","text":["Um homem viajava por uma estrada quando foi atacado por ladrões. Eles levaram tudo e o deixaram machucado no chão.","Passou por ali um homem importante do templo, viu o ferido e foi embora. Passou outro, e também não parou.","Então passou um samaritano, um homem de outro povo. Ele sentiu pena, parou e cuidou das feridas do homem.","Colocou o ferido no seu burrinho, levou-o para uma hospedaria e pagou para que cuidassem dele até ficar bom.","Jesus perguntou: \"Qual deles foi o próximo do homem ferido?\" E ensinou: \"Vá e faça você também o mesmo.\""],"licao":"Ser bom é ajudar quem precisa, seja quem for."},{"id":"pascoa","title":"Jesus está vivo!","ref":"Mateus 28","bref":"MAT 28","svg":"<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Jesus está vivo!\"><rect width=\"320\" height=\"180\" rx=\"16\" fill=\"#cfe8ff\"/><path d=\"M0 140 Q80 125 160 138 T320 135 V180 H0Z\" fill=\"#7cc576\"/><circle cx=\"270\" cy=\"40\" r=\"20\" fill=\"#ffd34d\"/><path d=\"M60 140 Q60 70 140 70 Q220 70 220 140Z\" fill=\"#a8a29e\"/><path d=\"M110 140 Q110 105 140 105 Q170 105 170 140Z\" fill=\"#44403c\"/><circle cx=\"245\" cy=\"125\" r=\"22\" fill=\"#d6d3d1\"/><g stroke=\"#ffd34d\" stroke-width=\"3\"><path d=\"M270 12 v10\"/><path d=\"M296 40 h-10\"/><path d=\"M288 20 l-7 7\"/></g><g fill=\"#ff7aa8\"><circle cx=\"40\" cy=\"150\" r=\"5\"/><circle cx=\"290\" cy=\"155\" r=\"5\"/></g></svg>","text":["Jesus amou tanto as pessoas que deu a sua vida por nós na cruz. Seus amigos ficaram muito tristes.","O corpo de Jesus foi colocado num túmulo, e uma pedra grande fechou a entrada.","No domingo bem cedinho, algumas mulheres foram ao túmulo. A pedra estava rolada, e o túmulo estava vazio!","Um anjo disse: \"Não tenham medo! Jesus não está aqui. Ele ressuscitou, como tinha dito!\"","As mulheres correram para contar a todos. Jesus está vivo! E está sempre conosco, todos os dias."],"licao":"A Páscoa é a festa da vida: o amor de Jesus é mais forte que tudo."}];</script>
+  <script>
+(function () {
+  'use strict';
+  const IDX = window.BIBLIA_INDEX || [];   // [code, nome, [versos por capítulo]]
+  const AL = window.BIBLIA_ALIAS || {};
+  const KIDS = window.KIDS_DATA || [];
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+  const BOOKS = {}; IDX.forEach((b, i) => { BOOKS[b[0]] = { code: b[0], nome: b[1], caps: b[2], i }; });
+  const cache = {}; const waiting = {};
+
+  // ---------------------------------------------------------------- carregar um livro (um arquivo por livro)
+  window.BIBLIA_LIVRO = function (code, data) { cache[code] = data; (waiting[code] || []).forEach(f => f.ok(data)); delete waiting[code]; };
+  function loadBook(code) {
+    if (cache[code]) return Promise.resolve(cache[code]);
+    return new Promise((ok, fail) => {
+      if (waiting[code]) { waiting[code].push({ ok, fail }); return; }
+      waiting[code] = [{ ok, fail }];
+      const s = document.createElement('script');
+      s.src = 'biblia/' + code + '.js';
+      s.onerror = () => { (waiting[code] || []).forEach(f => f.fail(new Error('load'))); delete waiting[code]; s.remove(); };
+      document.head.appendChild(s);
+    });
+  }
+
+  // ---------------------------------------------------------------- voz
+  const TTS = {
+    native: !!(window.AndroidBridge && typeof window.AndroidBridge.speak === 'function'),
+    onEnd: null, speaking: false, voice: null,
+    pickVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const vs = speechSynthesis.getVoices().filter(v => /^pt/i.test(v.lang));
+      if (!vs.length) return null;
+      const br = vs.filter(v => /pt[-_]BR/i.test(v.lang));
+      const pool = br.length ? br : vs;
+      const fem = /francisca|luciana|maria|vit[oó]ria|thalita|leila|helena|camila|fernanda|raquel|female|feminin|mulher|google portugu[eê]s do brasil/i;
+      const male = /daniel|ant[oô]nio|ricardo|felipe|fabio|f[aá]bio|humberto|donato|male|masculin|homem/i;
+      const score = v => (fem.test(v.name) ? 4 : 0) + (male.test(v.name) ? -5 : 0) + (/natural|neural|online|enhanced|premium/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
+      return pool.slice().sort((a, b) => score(b) - score(a))[0];
+    },
+    available() { return this.native || ('speechSynthesis' in window); },
+    speak(text, onEnd) {
+      this.stop(); this.onEnd = onEnd || null; this.speaking = true;
+      if (this.native) { try { window.AndroidBridge.speak(text); } catch (e) { this.done(); } return; }
+      if (!('speechSynthesis' in window)) { this.done(); return; }
+      const parts = text.match(/[^.!?;:]+[.!?;:]*\s*/g) || [text];
+      const chunks = []; let cur = '';
+      parts.forEach(p => { if ((cur + p).length > 220) { if (cur) chunks.push(cur); cur = p; } else cur += p; }); if (cur) chunks.push(cur);
+      const v = this.voice || (this.voice = this.pickVoice());
+      chunks.forEach((c, i) => {
+        const u = new SpeechSynthesisUtterance(c.trim());
+        u.lang = 'pt-BR'; if (v) u.voice = v; u.rate = 0.95; u.pitch = 1.0;
+        if (i === chunks.length - 1) { u.onend = () => this.done(); u.onerror = () => this.done(); }
+        speechSynthesis.speak(u);
+      });
+    },
+    stop() {
+      if (this.native) { try { window.AndroidBridge.stopSpeaking(); } catch (e) {} }
+      else if ('speechSynthesis' in window) { try { speechSynthesis.cancel(); } catch (e) {} }
+      this.speaking = false;
+    },
+    done() { this.speaking = false; const f = this.onEnd; this.onEnd = null; f && f(); }
+  };
+  window.BD_TTS_DONE = () => TTS.done();
+  if ('speechSynthesis' in window) { try { speechSynthesis.onvoiceschanged = () => { TTS.voice = TTS.pickVoice(); }; } catch (e) {} }
+  function bindSpeak(btn, getText) {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.on === '1') { TTS.stop(); resetBtn(btn); return; }
+      document.querySelectorAll('[data-speak]').forEach(resetBtn);
+      const t = getText(); if (!t) return;
+      btn.dataset.on = '1'; btn.textContent = '⏸ Parar leitura';
+      TTS.speak(t, () => resetBtn(btn));
+    });
+  }
+  function resetBtn(b) { b.dataset.on = '0'; b.textContent = b.dataset.label; }
+
+  // ---------------------------------------------------------------- referência: "João 3,16-21", "Jo 3:16", "1 Cor 13", "Sl 22"
+  function parseRef(q) {
+    const raw = q.trim(); if (!raw) return null;
+    const m = raw.match(/^\s*([1-3]?\s*[^\d\s][^\d]*?)\s*(\d+)?\s*(?:[,:.]\s*(\d+)\s*(?:[-–]\s*(\d+))?)?\s*$/);
+    if (!m) return null;
+    let key = norm(m[1]);
+    let code = /^j[óò]$/i.test(m[1].trim()) ? 'JOB' : AL[key];
+    if (!code) { const k = Object.keys(AL).find(a => a.length >= 3 && a.startsWith(key)); code = k && AL[k]; }
+    if (!code || !BOOKS[code]) return null;
+    const b = BOOKS[code];
+    let cap = m[2] ? +m[2] : 1; if (b.caps.length === 1 && m[2] && !m[3]) { /* livro de um capítulo: "Judas 3" = versículo */ }
+    cap = Math.min(Math.max(cap, 1), b.caps.length);
+    let v1 = m[3] ? +m[3] : 0, v2 = m[4] ? +m[4] : v1;
+    if (v1) { const max = b.caps[cap - 1]; v1 = Math.min(Math.max(1, v1), max); v2 = Math.min(Math.max(v1, v2), max); }
+    return { code, cap, v1, v2 };
+  }
+
+  // ---------------------------------------------------------------- Bíblia
+  const st = { code: 'JHN', cap: 1, v1: 0, v2: 0 };
+  function fillBooks() {
+    const sel = $('bbBook');
+    sel.innerHTML = '<optgroup label="Antigo Testamento">' + IDX.slice(0, 46).map(b => `<option value="${b[0]}">${esc(b[1])}</option>`).join('') + '</optgroup>' +
+      '<optgroup label="Novo Testamento">' + IDX.slice(46).map(b => `<option value="${b[0]}">${esc(b[1])}</option>`).join('') + '</optgroup>';
+  }
+  function fillCaps() {
+    const b = BOOKS[st.code]; $('bbCap').innerHTML = b.caps.map((n, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
+    $('bbCap').value = String(st.cap);
+  }
+  function refLabel() { const b = BOOKS[st.code]; return b.nome + ' ' + st.cap + (st.v1 ? ',' + st.v1 + (st.v2 > st.v1 ? '-' + st.v2 : '') : ''); }
+  function show() {
+    const b = BOOKS[st.code];
+    $('bbBook').value = st.code; fillCaps();
+    $('bbTitle').textContent = refLabel();
+    $('bbText').innerHTML = '<p class="bb-loading">Abrindo ' + esc(b.nome) + '…</p>';
+    $('bbNote').textContent = st.code === 'PSA' ? 'Os Salmos seguem a numeração da Vulgata: em muitos, o número aqui é um a menos que nas Bíblias de hoje (o Salmo 23 "O Senhor é meu pastor" é o Salmo 22 aqui).' : '';
+    loadBook(st.code).then(data => {
+      const vs = data[st.cap - 1] || [];
+      const a = st.v1 || 1, z = st.v1 ? st.v2 : vs.length;
+      $('bbText').innerHTML = vs.map((t, i) => {
+        const n = i + 1, inR = st.v1 && n >= a && n <= z;
+        return `<p class="bb-v${inR ? ' bb-hl' : ''}" id="bbv${n}"><sup>${n}</sup> ${esc(t)}</p>`;
+      }).join('');
+      if (st.v1) { const el = $('bbv' + a); el && el.scrollIntoView({ block: 'center' }); }
+      else { const box = $('bbText'); box.scrollTop = 0; }
+      $('bbPrev').disabled = st.cap <= 1 && b.i === 0;
+      $('bbNext').disabled = st.cap >= b.caps.length && b.i === IDX.length - 1;
+      try { localStorage.setItem('bb_last', JSON.stringify(st)); } catch (e) {}
+    }).catch(() => { $('bbText').innerHTML = '<p class="bb-loading">Não consegui abrir este livro agora. Confira a internet e tente de novo.</p>'; });
+  }
+  function go(code, cap, v1, v2) { TTS.stop(); document.querySelectorAll('[data-speak]').forEach(resetBtn); Object.assign(st, { code, cap, v1: v1 || 0, v2: v2 || 0 }); show(); }
+  function readText() {
+    const data = cache[st.code]; if (!data) return '';
+    const vs = data[st.cap - 1] || []; const a = st.v1 || 1, z = st.v1 ? st.v2 : vs.length;
+    const b = BOOKS[st.code]; const lab = b.nome + ', capítulo ' + st.cap + (st.v1 ? (st.v2 > st.v1 ? ', versículos ' + st.v1 + ' a ' + st.v2 : ', versículo ' + st.v1) : '');
+    return lab + '. ' + vs.slice(a - 1, z).join(' ');
+  }
+
+  // ---------------------------------------------------------------- Kids
+  function renderKids() {
+    $('kdList').innerHTML = KIDS.map(k => `<button type="button" class="kd-card" data-id="${k.id}"><span class="kd-art">${k.svg}</span><strong>${esc(k.title)}</strong></button>`).join('');
+  }
+  function openKid(id) {
+    const k = KIDS.find(x => x.id === id); if (!k) return;
+    TTS.stop(); document.querySelectorAll('[data-speak]').forEach(resetBtn);
+    $('kdList').hidden = true; $('kdStory').hidden = false;
+    $('kdArt').innerHTML = k.svg; $('kdTitle').textContent = k.title; $('kdRef').textContent = k.ref;
+    $('kdText').innerHTML = k.text.map(p => `<p>${esc(p)}</p>`).join('');
+    $('kdLesson').textContent = k.licao;
+    $('kdStory').dataset.id = id; $('kdStory').dataset.bref = k.bref;
+    const c = $('appContent'); c && c.scrollTo({ top: 0 });
+  }
+
+  function sub(which) {
+    document.querySelectorAll('.bb-sub button').forEach(b => b.classList.toggle('active', b.dataset.sub === which));
+    $('bbArea').hidden = which !== 'biblia'; $('kdArea').hidden = which !== 'kids';
+    TTS.stop(); document.querySelectorAll('[data-speak]').forEach(resetBtn);
+    try { localStorage.setItem('bb_sub', which); } catch (e) {}
+  }
+  window.BD_BIBLIA_SUB = sub;
+
+  function quickLinks() {
+    const box = $('cjQuick'); if (!box || box.querySelector('[data-go="biblia"]')) return;
+    box.insertAdjacentHTML('beforeend', '<button type="button" data-go="biblia">📖 Bíblia</button><button type="button" data-go="biblia" data-sub="kids">🧒 Kids</button>');
+    box.addEventListener('click', e => { const b = e.target.closest('button[data-go="biblia"]'); if (b) sub(b.dataset.sub || 'biblia'); }, true);
+  }
+
+  function init() {
+    if (!$('bbArea')) return;
+    fillBooks();
+    let last = null; try { last = JSON.parse(localStorage.getItem('bb_last') || 'null'); } catch (e) {}
+    if (last && BOOKS[last.code]) Object.assign(st, last);
+    $('bbBook').addEventListener('change', e => go(e.target.value, 1));
+    $('bbCap').addEventListener('change', e => go(st.code, +e.target.value));
+    $('bbPrev').addEventListener('click', () => { const b = BOOKS[st.code]; if (st.cap > 1) go(st.code, st.cap - 1); else if (b.i > 0) { const p = IDX[b.i - 1]; go(p[0], p[2].length); } });
+    $('bbNext').addEventListener('click', () => { const b = BOOKS[st.code]; if (st.cap < b.caps.length) go(st.code, st.cap + 1); else if (b.i < IDX.length - 1) go(IDX[b.i + 1][0], 1); });
+    $('bbForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const r = parseRef($('bbQ').value);
+      if (!r) { $('bbMsg').textContent = 'Não entendi a referência. Exemplos: João 3,16-21 · Sl 22 · 1 Cor 13,4-7'; return; }
+      $('bbMsg').textContent = ''; go(r.code, r.cap, r.v1, r.v2);
+    });
+    document.querySelectorAll('.bb-ex').forEach(b => b.addEventListener('click', () => { $('bbQ').value = b.textContent; $('bbForm').requestSubmit ? $('bbForm').requestSubmit() : $('bbForm').dispatchEvent(new Event('submit')); }));
+    const sp = $('bbSpeak'), ks = $('kdSpeak');
+    if (!TTS.available()) { sp.hidden = true; ks.hidden = true; $('kdNoVoice').hidden = false; }
+    bindSpeak(sp, readText);
+    bindSpeak(ks, () => { const k = KIDS.find(x => x.id === $('kdStory').dataset.id); return k ? k.title + '. ' + k.text.join(' ') + ' ' + k.licao : ''; });
+    renderKids();
+    $('kdList').addEventListener('click', e => { const b = e.target.closest('.kd-card'); if (b) openKid(b.dataset.id); });
+    $('kdBack').addEventListener('click', () => { TTS.stop(); resetBtn(ks); $('kdStory').hidden = true; $('kdList').hidden = false; });
+    $('kdBible').addEventListener('click', () => { const r = ($('kdStory').dataset.bref || '').split(' '); sub('biblia'); go(r[0], +r[1] || 1); });
+    document.querySelectorAll('.bb-sub button').forEach(b => b.addEventListener('click', () => sub(b.dataset.sub)));
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => { if (b.dataset.tab !== 'biblia') { TTS.stop(); document.querySelectorAll('[data-speak]').forEach(resetBtn); } }));
+    let s = 'biblia'; try { s = localStorage.getItem('bb_sub') || 'biblia'; } catch (e) {}
+    sub(s); show(); quickLinks();
+    window.BIBLIA = { parseRef, go, loadBook, st, TTS, openKid, sub };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else setTimeout(init, 0);
 })();
 
   </script>

@@ -11,8 +11,8 @@ android {
         applicationId = "com.daniel.acordandocomsabedoria"
         minSdk = 24
         targetSdk = 35
-        versionCode = 240
-        versionName = "2.4.0"
+        versionCode = 250
+        versionName = "2.5.0"
     }
 
     buildTypes {

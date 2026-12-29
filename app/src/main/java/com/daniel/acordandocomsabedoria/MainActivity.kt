@@ -9,7 +9,10 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import android.webkit.JavascriptInterface
+import java.util.Locale
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
@@ -28,6 +31,57 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
     private var pageLoaded = false
+    private var tts: TextToSpeech? = null
+    private var ttsReady = false
+
+    private fun ttsDone() {
+        runOnUiThread { if (::webView.isInitialized) webView.evaluateJavascript("window.BD_TTS_DONE&&window.BD_TTS_DONE()", null) }
+    }
+
+    // Leitura em voz alta da Bíblia e da Área Kids: voz feminina em português do Brasil, quando o aparelho tiver
+    private fun setupTts() {
+        tts = TextToSpeech(this) { status ->
+            val t = tts
+            if (status == TextToSpeech.SUCCESS && t != null) {
+                val br = Locale("pt", "BR")
+                t.language = br
+                try {
+                    val vs = t.voices?.filter { it.locale.language == "pt" && it.locale.country.equals("BR", true) }.orEmpty()
+                    val female = vs.filter { v -> v.name.contains("female", true) || v.name.contains("-afs", true) || v.name.contains("-pte", true) }
+                    val pick = female.firstOrNull { !it.isNetworkConnectionRequired } ?: female.firstOrNull()
+                    if (pick != null) t.voice = pick
+                } catch (e: Exception) { }
+                t.setSpeechRate(0.95f)
+                t.setPitch(1.0f)
+                t.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                    override fun onStart(utteranceId: String?) {}
+                    override fun onDone(utteranceId: String?) { if (utteranceId == "bd_end") ttsDone() }
+                    @Deprecated("Deprecated in Java")
+                    override fun onError(utteranceId: String?) { if (utteranceId == "bd_end") ttsDone() }
+                    override fun onError(utteranceId: String?, errorCode: Int) { if (utteranceId == "bd_end") ttsDone() }
+                })
+                ttsReady = true
+            }
+        }
+    }
+
+    private fun splitForTts(text: String): List<String> {
+        val parts = Regex("[^.!?;:]+[.!?;:]*\\s*").findAll(text).map { it.value }.toList().ifEmpty { listOf(text) }
+        val out = mutableListOf<String>()
+        val cur = StringBuilder()
+        for (p in parts) {
+            if (cur.length + p.length > 1500 && cur.isNotEmpty()) { out.add(cur.toString()); cur.setLength(0) }
+            cur.append(p)
+        }
+        if (cur.isNotEmpty()) out.add(cur.toString())
+        return out
+    }
+
+    override fun onDestroy() {
+        tts?.stop()
+        tts?.shutdown()
+        super.onDestroy()
+    }
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -91,6 +145,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        setupTts()
         webView.addJavascriptInterface(AndroidBridge(), "AndroidBridge")
         val open = intent?.getStringExtra("open").orEmpty()
         webView.loadUrl("file:///android_asset/index.html?android=1" + if (open.isNotEmpty()) "&open=$open" else "")
@@ -121,6 +176,24 @@ class MainActivity : AppCompatActivity() {
     }
 
     inner class AndroidBridge {
+        @JavascriptInterface
+        fun speak(text: String) {
+            runOnUiThread {
+                val t = tts
+                if (t == null || !ttsReady) { ttsDone(); return@runOnUiThread }
+                t.stop()
+                val chunks = splitForTts(text)
+                chunks.forEachIndexed { i, c ->
+                    t.speak(c, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, if (i == chunks.size - 1) "bd_end" else "bd_$i")
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun stopSpeaking() {
+            runOnUiThread { tts?.stop() }
+        }
+
         @JavascriptInterface
         fun saveSchedule(configJson: String) {
             AlarmScheduler.saveAndSchedule(this@MainActivity, configJson)
